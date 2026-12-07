@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import CclLayout, { ProductCover, TechLogo, ServiceArt, scrollToId } from './CclLayout.jsx';
 import { IMG, CONTACT, TECH, TECH_BY_KEY, PRODUCTS, SERVICES, ENGAGEMENTS, GROUP, projectsFor, productPath, techPath, servicePath } from './computerData.js';
+import Marquee from '../../Marquee.jsx';
 
 /* Figures from the CCL company profile */
 const STATS = [
@@ -700,8 +701,7 @@ const Computer = () => {
 
         <div className="ccl-tech-rows">
           {TECH_ROWS.map((row) => (
-            <div key={row.dir} className={`ccl-tech-row ccl-tech-row-${row.dir}`}>
-              <div className="ccl-tech-track">
+            <Marquee key={row.dir} wrapClassName="ccl-mq" className={`ccl-tech-row ccl-tech-row-${row.dir}`} trackClassName="ccl-tech-track" direction={row.dir} duration={45} copies={COPIES} label="Technologies">
                 {Array.from({ length: COPIES }).flatMap((_, c) => row.items.map((t) => {
                   const count = projectsFor(t.key).length;
                   const dup = c > 0;
@@ -720,8 +720,7 @@ const Computer = () => {
                     </Link>
                   );
                 }))}
-              </div>
-            </div>
+              </Marquee>
           ))}
         </div>
       </section>

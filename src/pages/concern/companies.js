@@ -18,7 +18,7 @@ export const ZIPPER = {
   suffix: 'Zipper & Accessories',
   home: '/cza',
   contactPath: '/cza/contact',
-  facebook: 'https://www.facebook.com/profile.php?id=61597043462089',
+  facebook: 'https://www.facebook.com/ConvinceZipperAccessoriesLtd',
   nav: [
     { to: '/cza', label: 'Home' },
     { to: '/cza/products', label: 'Products' },
@@ -32,7 +32,7 @@ export const DYEING = {
   suffix: 'Dyeing Industries',
   home: '/cdl',
   contactPath: '/cdl/contact',
-  facebook: 'https://www.facebook.com/profile.php?id=61597296651054',
+  facebook: 'https://www.facebook.com/ConvinceDyeingIndustriesLtd',
   nav: [
     { to: '/cdl', label: 'Home' },
     { to: '/cdl/products', label: 'Products' },

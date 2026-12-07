@@ -71,12 +71,6 @@ const Shell = ({ company, children, flush = false }) => {
             </div>
             <div className="aps-topbar__links">
               <Link to="/">Convince Group</Link>
-              <span className="aps-topbar__sep" />
-              {SOCIAL.slice(0, 3).map((s) => (
-                <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label}>
-                  <i className={`fab ${s.icon}`} />
-                </a>
-              ))}
             </div>
           </div>
         </div>

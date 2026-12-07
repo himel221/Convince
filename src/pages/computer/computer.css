@@ -673,13 +673,17 @@
   display: flex;
   flex-direction: column;
   gap: 14px;
+}
+/* fade protita row te (arrow button jeno fade na hoy); motion: src/Marquee.jsx */
+.ccl-tech-row {
+  overflow: hidden;
+  padding: 8px 0;
   mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
-.ccl-tech-row { overflow: hidden; padding: 8px 0; }
-.ccl-tech-track { display: flex; width: max-content; animation: cclMarqueeRtl 45s linear infinite; }
-.ccl-tech-row-ltr .ccl-tech-track { animation-name: cclMarqueeLtr; }
-.ccl-tech-row:hover .ccl-tech-track { animation-play-state: paused; }
+.ccl-tech-track { display: flex; width: max-content; }
+/* CCL er arrow button hover e brand blue */
+.ccl-mq { --mq-accent: var(--ccl-blue); --mq-accent-ink: #fff; }
 .ccl-tech-tile {
   position: relative;
   flex-shrink: 0;
@@ -716,8 +720,6 @@
 }
 .ccl-tech-tile:hover .ccl-tech-count { background: var(--ccl-blue); color: #fff; }
 
-@keyframes cclMarqueeRtl { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-@keyframes cclMarqueeLtr { from { transform: translateX(-50%); } to { transform: translateX(0); } }
 
 /* ---------- Contact ---------- */
 .ccl-contact { background: linear-gradient(135deg, var(--ccl-ink) 0%, #0b2a55 100%); color: #fff; overflow: hidden; }
@@ -998,10 +1000,6 @@
 }
 
 /* ---------- Responsive: marquee + sub pages ---------- */
-@media (prefers-reduced-motion: reduce) {
-  .ccl-tech-row { overflow-x: auto; }
-}
-
 @media (max-width: 960px) {
   .ccl-sub-hero { padding: 92px 0 44px; }
   .ccl-sub-hero-inner { grid-template-columns: minmax(0, 1fr); gap: 32px; }
@@ -2207,17 +2205,18 @@
   flex-direction: column;
   gap: 18px;
   padding: 6px 0;
+}
+.ccl-ab-marquee-row {
+  overflow: hidden;
+  padding: 6px 0 10px;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
 }
-.ccl-ab-marquee-row { overflow: hidden; padding: 6px 0 10px; }
 .ccl-ab-marquee-track {
   display: flex;
   width: max-content;
-  animation: cclMarqueeRtl 70s linear infinite;
+  /* motion: src/Marquee.jsx (auto + manual) */
 }
-.ccl-ab-marquee-row.is-ltr .ccl-ab-marquee-track { animation-name: cclMarqueeLtr; }
-.ccl-ab-marquee-row:hover .ccl-ab-marquee-track { animation-play-state: paused; }
 
 .ccl-ab-logo-card {
   flex: 0 0 240px;
@@ -2282,9 +2281,6 @@
 .ccl-ab-sectors i { color: var(--ccl-blue); font-size: .76rem; }
 .ccl-ab-sectors em { font: 600 .7rem/1 var(--ccl-mono); font-style: normal; padding: 3px 7px; border-radius: 999px; background: var(--ccl-tint); color: var(--ccl-muted); }
 
-@media (prefers-reduced-motion: reduce) {
-  .ccl-ab-marquee-row { overflow-x: auto; }
-}
 @media (max-width: 600px) {
   .ccl-ab-marquee { gap: 10px; }
   .ccl-ab-logo-card { flex-basis: 200px; margin-right: 12px; padding: 16px 14px 14px; }

@@ -161,11 +161,6 @@
 }
 .ap-stat span { font-size: 0.85rem; color: var(--ap-muted); }
 
-@keyframes apMarquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-
 /* ================= ABOUT ================= */
 .ap-about {
   display: grid;
@@ -320,9 +315,8 @@
 .ap-products__track {
   display: flex;
   width: max-content;
-  animation: apMarquee 45s linear infinite;
+  /* motion: src/Marquee.jsx (auto + manual) */
 }
-.ap-products:hover .ap-products__track { animation-play-state: paused; }
 .ap-product {
   width: 280px;
   flex-shrink: 0;
@@ -953,7 +947,6 @@
   .ap-hero__title,
   .ap-hero__text,
   .ap-hero__actions { animation: none; }
-  .ap-products__track { animation-duration: 120s; }
 }
 
 /* ================= SHARED EXTRAS (Zipper / Dyeing home) ================= */

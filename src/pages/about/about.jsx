@@ -5,6 +5,7 @@ import useReveal from '../useReveal.js';
 import './about.css'; // purono global class (companies / home page o use kore) - rakha holo
 import '../corporate.css';
 import './about-page.css';
+import Marquee from '../../Marquee.jsx';
 
 const IMG = (name) => process.env.PUBLIC_URL + '/images/' + name;
 
@@ -262,15 +263,13 @@ const About = () => {
               <h2 className="cg-title">Trusted by global brands</h2>
             </div>
           </div>
-          <div className="ab-marquee" aria-label="Client brands">
-            <div className="ab-marquee__track">
+          <Marquee className="ab-marquee" trackClassName="ab-marquee__track" duration={45} label="Client brands">
               {[...CLIENTS, ...CLIENTS].map((logo, i) => (
                 <div key={`${logo}-${i}`} className="ab-marquee__item" aria-hidden={i >= CLIENTS.length}>
                   <img src={IMG(logo)} alt={i < CLIENTS.length ? logo.split('.')[0] : ''} loading="lazy" />
                 </div>
               ))}
-            </div>
-          </div>
+            </Marquee>
         </section>
 
         {/* ---------- CTA ---------- */}

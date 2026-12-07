@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import CclLayout, { scrollToId } from './CclLayout.jsx';
+import Marquee from '../../Marquee.jsx';
 import {
   IMG, ABOUT, CLIENTS, CLIENT_SECTORS, CLIENT_COUNT, MANAGEMENT, PRODUCTS, SERVICES, productPath, servicePath,
 } from './computerData.js';
@@ -262,11 +263,9 @@ const ComputerAbout = () => {
 
         <div className="ccl-ab-marquee" aria-label="Client logos">
           {CLIENT_ROWS.map((row) => (
-            <div key={row.dir} className={`ccl-ab-marquee-row is-${row.dir}`}>
-              <ul className="ccl-ab-marquee-track">
+            <Marquee key={row.dir} as="ul" wrapClassName="ccl-mq" className={`ccl-ab-marquee-row is-${row.dir}`} trackClassName="ccl-ab-marquee-track" direction={row.dir} duration={70} label="Client logos">
                 {[0, 1].flatMap((copy) => row.items.map((c) => <ClientCard key={`${copy}-${c.slug}`} c={c} hidden={copy === 1} />))}
-              </ul>
-            </div>
+              </Marquee>
           ))}
         </div>
 

@@ -597,12 +597,7 @@
   display: flex;
   gap: 20px;
   width: max-content;
-  animation: abMarquee 45s linear infinite;
-}
-.ab-marquee:hover .ab-marquee__track { animation-play-state: paused; }
-@keyframes abMarquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(calc(-50% - 10px)); }
+  /* motion: src/Marquee.jsx (auto + manual) */
 }
 .ab-marquee__item {
   flex: 0 0 auto;

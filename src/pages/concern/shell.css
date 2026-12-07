@@ -338,8 +338,6 @@ body {
 .aps-topbar a:hover { color: #fff; }
 .aps-topbar i { color: var(--ap-blue-light); font-size: 0.78rem; }
 .aps-topbar__links { gap: 16px; }
-.aps-topbar__links i { color: inherit; }
-.aps-topbar__sep { width: 1px; height: 14px; background: rgba(255, 255, 255, 0.18); }
 
 .aps-bar {
   background: #000;

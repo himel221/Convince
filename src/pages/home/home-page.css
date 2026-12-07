@@ -271,12 +271,7 @@
   display: flex;
   gap: 24px;
   width: max-content;
-  animation: hmMarquee 60s linear infinite;
-}
-.hm-marquee:hover .hm-marquee__track { animation-play-state: paused; }
-@keyframes hmMarquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(calc(-50% - 12px)); }
+  /* motion: src/Marquee.jsx (auto + manual) */
 }
 .hm-product {
   flex: 0 0 260px;

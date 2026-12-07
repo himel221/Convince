@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import Base2 from './base2.jsx';
 import useReveal from '../useReveal.js';
 import '../concern/home.css';
+import Marquee from '../../Marquee.jsx';
 
 const IMG = (name) => process.env.PUBLIC_URL + '/images/' + name;
 
@@ -231,8 +232,7 @@ const Zippers = () => {
             </div>
           </div>
 
-          <div className="ap-products cg-reveal">
-            <div className="ap-products__track">
+          <Marquee wrapClassName="cg-reveal" className="ap-products" trackClassName="ap-products__track" duration={45} label="Our products">
               {[...PRODUCTS, ...PRODUCTS].map((p, i) => (
                 <div
                   key={`${p.name}-${i}`}
@@ -253,8 +253,7 @@ const Zippers = () => {
                   </div>
                 </div>
               ))}
-            </div>
-          </div>
+            </Marquee>
         </section>
 
         {/* ================= PRODUCTION CAPACITY ================= */}

@@ -199,7 +199,7 @@ const CclLayout = ({ children }) => {
               <span><i className="fas fa-clock" /> {CONTACT.hours}</span>
               <span><i className="fas fa-location-dot" /> Rupnagar, Dhaka 1216</span>
               <span className="ccl-topbar-social">
-                <a href="https://www.facebook.com/profile.php?id=61596872169422" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i className="fab fa-facebook-f" /></a>
+                <a href="https://www.facebook.com/ConvinceComputerLtd" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i className="fab fa-facebook-f" /></a>
                 <a href="https://linkedin.com/company/convincegroup" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i className="fab fa-linkedin-in" /></a>
               </span>
             </div>
@@ -344,7 +344,7 @@ const CclLayout = ({ children }) => {
               <li><i className="fas fa-globe" /><a href={CONTACT.website} target="_blank" rel="noopener noreferrer">{CONTACT.website.replace(/^https?:\/\//, '').replace(/\/$/, '')}</a></li>
             </ul>
             <div className="ccl-social">
-              <a href="https://www.facebook.com/profile.php?id=61596872169422" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i className="fab fa-facebook-f" /></a>
+              <a href="https://www.facebook.com/ConvinceComputerLtd" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i className="fab fa-facebook-f" /></a>
               <a href="https://linkedin.com/company/convincegroup" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i className="fab fa-linkedin-in" /></a>
             </div>
           </div>

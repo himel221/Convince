@@ -6,6 +6,7 @@ import { ALL_PRODUCTS } from '../products/productsData.js';
 import './home.css'; // purono global class (onno page o use kore) - rakha holo
 import '../corporate.css';
 import './home-page.css';
+import Marquee from '../../Marquee.jsx';
 
 const IMG = (name) => process.env.PUBLIC_URL + '/images/' + encodeURI(name);
 
@@ -253,8 +254,7 @@ const Home = () => {
               </Link>
             </div>
           </div>
-          <div className="hm-marquee">
-            <div className="hm-marquee__track">
+          <Marquee className="hm-marquee" trackClassName="hm-marquee__track" duration={60} label="Featured products">
               {[...FEATURED, ...FEATURED].map((p, i) => (
                 <Link
                   key={`${p.code}-${i}`}
@@ -272,8 +272,7 @@ const Home = () => {
                   </div>
                 </Link>
               ))}
-            </div>
-          </div>
+            </Marquee>
         </section>
 
         {/* ---------- Sustainability (short) -> /sustainability ---------- */}

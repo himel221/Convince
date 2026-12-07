@@ -1,0 +1,73 @@
+/* ==================================================================
+   marquee.css — Marquee.jsx (auto + manual scroll strip)
+   Page er nijer class (mask, gap, card style) viewport/track e thake;
+   ekhane shudhu behaviour ar arrow button.
+   Button rong page theke bodlano jay: --mq-accent, --mq-accent-ink
+   ================================================================== */
+
+.mq {
+  position: relative;
+  --mq-accent: #000;
+  --mq-accent-ink: #fff;
+}
+
+.mq__viewport {
+  overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y;      /* vertical page scroll browser er, horizontal swipe amader */
+  user-select: none;
+  -webkit-user-select: none;
+}
+.mq__viewport:active { cursor: grabbing; }
+.mq__viewport img { -webkit-user-drag: none; pointer-events: none; }
+
+.mq__track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: none !important;   /* purono CSS marquee animation bondho, JS chalay */
+}
+
+/* ---------- Arrow buttons ---------- */
+.mq__btn {
+  position: absolute;
+  top: 50%;
+  z-index: 3;
+  width: 46px;
+  height: 46px;
+  margin-top: -23px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: #fff;
+  color: #000;
+  display: grid;
+  place-items: center;
+  font-size: 0.9rem;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
+  transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease, opacity 0.25s ease;
+}
+.mq__btn--prev { left: 16px; }
+.mq__btn--next { right: 16px; }
+.mq__btn:hover {
+  background: var(--mq-accent);
+  color: var(--mq-accent-ink);
+  border-color: var(--mq-accent);
+  transform: scale(1.06);
+}
+.mq__btn:focus-visible {
+  outline: 3px solid var(--mq-accent);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  /* desktop e strip er upor mouse nile button gulo beshi sposhto */
+  .mq__btn { opacity: 0.85; }
+  .mq:hover .mq__btn { opacity: 1; }
+}
+
+@media (max-width: 600px) {
+  .mq__btn { width: 38px; height: 38px; margin-top: -19px; font-size: 0.8rem; }
+  .mq__btn--prev { left: 8px; }
+  .mq__btn--next { right: 8px; }
+}
