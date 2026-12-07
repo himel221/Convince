@@ -1,417 +1,314 @@
-import React, { useEffect, useRef } from 'react';
+import React from 'react';
+import { Link } from 'react-router-dom';
 import Base from '../base.jsx';
-import './companies.css';
+import useReveal from '../useReveal.js';
+import { CATEGORIES, IMG } from '../products/productsData.js';
+import './companies.css'; // purono global class - rakha holo
+import '../corporate.css';
+import './companies-page.css';
+
+const COMPANIES = [
+  {
+    id: 'apparels',
+    no: '01',
+    name: 'Convince Apparels Ltd.',
+    short: 'Apparels',
+    icon: 'fa-shirt',
+    img: 'sweater1.jpg',
+    category: 'apparels',
+    link: '/cal',
+    contact: '/cal/contact',
+    focus: 'Knitwear manufacturing',
+    headline: 'Export-oriented knitwear, built on automation',
+    description:
+      'A fully automated, Jacquard-based ready-made garments unit producing 100% export-oriented sweaters, pullovers, zipper and button cardigans, ponchos and vests for international fashion brands.',
+    metrics: [
+      { label: 'Established', value: '1988' },
+      { label: 'Employees', value: '3,500+' },
+      { label: 'Capacity', value: '1.5M units/month' },
+    ],
+    specialties: ['Sweaters', 'Cardigans', 'Pullovers', 'Ponchos', 'Vests'],
+  },
+  {
+    id: 'zipper',
+    no: '02',
+    name: 'Convince Zipper & Accessories Ltd.',
+    short: 'Zipper & Accessories',
+    icon: 'fa-grip-lines-vertical',
+    img: 'zipper.jpg',
+    category: 'zipper',
+    link: '/cza',
+    contact: '/cza/contact',
+    focus: 'Zippers & garment trims',
+    headline: 'Certified zippers and trims, made in-house',
+    description:
+      'A vertically integrated zipper manufacturing unit producing vislon, nylon and metal zippers certified by leading testing institutions such as SGS and OEKO-TEX, along with tapes, cords and garment accessories.',
+    metrics: [
+      { label: 'Established', value: '1988' },
+      { label: 'Employees', value: '900+' },
+      { label: 'Capacity', value: '5M pcs/month' },
+    ],
+    specialties: ['Vislon Zippers', 'Nylon Zippers', 'Metal Zippers', 'Tapes & Cords', 'Accessories'],
+  },
+  {
+    id: 'dyeing',
+    no: '03',
+    name: 'Convince Dyeing Industries Ltd.',
+    short: 'Dyeing',
+    icon: 'fa-palette',
+    img: 'dyeing.jpg',
+    category: 'dyeing',
+    link: '/cdl',
+    contact: '/cdl/contact',
+    focus: 'Yarn dyeing',
+    headline: 'Precise colour, at industrial scale',
+    description:
+      'An acrylic yarn dyeing unit equipped with a modern laboratory for precise colour matching and testing, with a dyeing capacity of 40,000 lbs per day and a focus on responsible processes.',
+    metrics: [
+      { label: 'Established', value: '1988' },
+      { label: 'Employees', value: '600+' },
+      { label: 'Capacity', value: '40,000 lbs/day' },
+    ],
+    specialties: ['Acrylic Yarn Dyeing', 'Colour Matching', 'Lab Testing', 'Bulk Dyeing'],
+  },
+  {
+    id: 'computer',
+    no: '04',
+    name: 'Convince Computer Ltd.',
+    short: 'Computer',
+    icon: 'fa-laptop-code',
+    img: 'CCL.jpg',
+    category: 'software',
+    link: '/ccl',
+    contact: '/ccl',
+    focus: 'Software & ERP',
+    headline: 'Software that runs modern businesses',
+    description:
+      'A multifaceted custom software development firm focused on Enterprise Resource Planning (ERP) systems, HR and payroll, web and mobile applications, and IT consultancy for every type of business.',
+    metrics: [
+      { label: 'Established', value: '2000' },
+      { label: 'Team', value: '100+' },
+      { label: 'Delivered', value: '100+ projects' },
+    ],
+    specialties: ['ERP Systems', 'HR & Payroll', 'Web Development', 'Mobile Apps', 'IT Consultancy'],
+  },
+];
+
+// Protita company r 3 ta product picture (Products page er data theke)
+const productsFor = (categoryId) =>
+  (CATEGORIES.find((c) => c.id === categoryId)?.products || []).filter((p) => p.img).slice(0, 3);
+
+const BENEFITS = [
+  { icon: 'fa-bolt', title: 'Shorter lead times', text: 'Coordinated scheduling across dyeing, knitting and trims removes waiting between suppliers.' },
+  { icon: 'fa-circle-check', title: 'End-to-end quality', text: 'One quality standard and full traceability at every stage of production.' },
+  { icon: 'fa-coins', title: 'Cost efficiency', text: 'Shared resources and in-house inputs keep costs competitive for our buyers.' },
+];
 
 const Companies = () => {
-  // Refs for scroll animation sections
-  const heroRef = useRef(null);
-  const statsRef = useRef(null);
-  const companiesRef = useRef(null);
-  const clientsRef = useRef(null);
-  const overviewRef = useRef(null);
-  const integrationRef = useRef(null);
-  const ctaRef = useRef(null);
+  useReveal();
 
-  // Companies data with enhanced professional details
-  const companies = [
-    {
-      id: 1,
-      name: 'CONVINCE APPARELS LTD.',
-      shortName: 'APPARELS',
-      fullDescription: 'Fully automated Jacquard based ready-made garments manufacturing unit producing 100% export-oriented sweaters, pullovers, zipper/button cardigans, ponchos, and vests.',
-      description: 'State-of-the-art RMG manufacturing facility with advanced automation and export-focused production capabilities.',
-      specialties: ['Sweaters', 'Cardigans', 'Pullovers', 'Ponchos', 'Vests'],
-      established: '1988',
-      employees: '3,500+',
-      capacity: '1.5M units/month',
-      image: 'https://media.licdn.com/dms/image/v2/C560BAQFZAxs8Bqz0Kg/company-logo_200_200/company-logo_200_200/0/1630646160525/convincegroup_logo?e=2147483647&v=beta&t=2QFHX_rmruXYIquP1uFeL-QcpgG1NhPA1Shdz0Ot9cs',
-      gradient: 'linear-gradient(135deg, #0a2472, #0e4b8f)',
-      icon: '🏭',
-      color: '#0a2472',
-      link: '/apparels' // Add link for each company
-    },
-    {
-      id: 2,
-      name: 'CONVINCE ZIPPER & ACCESSORIES LTD.',
-      shortName: 'ZIPPER',
-      fullDescription: 'Vertically integrated Zipper Manufacturing unit producing vislon, nylon, and metal zippers certified by top testing institutions such as SGS and Oeko Tex Bangladesh.',
-      description: 'Vertically integrated zipper manufacturing with international certifications and global quality standards.',
-      specialties: ['Vislon Zippers', 'Nylon Zippers', 'Metal Zippers', 'Garments Accessories'],
-      established: '1988',
-      employees: '900+',
-      capacity: '5M pcs/month',
-      image: 'https://media.licdn.com/dms/image/v2/C560BAQFZAxs8Bqz0Kg/company-logo_200_200/company-logo_200_200/0/1630646160525/convincegroup_logo?e=2147483647&v=beta&t=2QFHX_rmruXYIquP1uFeL-QcpgG1NhPA1Shdz0Ot9cs',
-      gradient: 'linear-gradient(135deg, #4a1d96, #6d28d9)',
-      icon: '⚙️',
-      color: '#4a1d96',
-      link: '/zippers'
-    },
-    {
-      id: 3,
-      name: 'CONVINCE DYEING INDUSTRIES LTD.',
-      shortName: 'DYEING',
-      fullDescription: 'Acrylic Yarn Dyeing unit equipped with modern laboratory facilities, having dyeing capacity of 40,000lbs per day with precision color matching and eco-friendly processes.',
-      description: 'Advanced acrylic yarn dyeing facility with precision color matching and eco-friendly processes.',
-      specialties: ['Acrylic Yarn Dyeing', 'Color Matching', 'Lab Testing', 'Bulk Dyeing'],
-      established: '1988',
-      employees: '600+',
-      capacity: '40,000 lbs/day',
-      image: 'https://media.licdn.com/dms/image/v2/C560BAQFZAxs8Bqz0Kg/company-logo_200_200/company-logo_200_200/0/1630646160525/convincegroup_logo?e=2147483647&v=beta&t=2QFHX_rmruXYIquP1uFeL-QcpgG1NhPA1Shdz0Ot9cs',
-      gradient: 'linear-gradient(135deg, #b45309, #d97706)',
-      icon: '🎯',
-      color: '#b45309',
-      link: '/dyeing'
-    },
-    {
-      id: 4,
-      name: 'CONVINCE COMPUTER LTD.',
-      shortName: 'COMPUTER',
-      fullDescription: 'Multifaceted Custom Software development firm with a focus on developing Enterprise Resources Planning (ERP) systems for all types of businesses and digital transformation.',
-      description: 'Enterprise software development firm specializing in ERP solutions and digital transformation.',
-      specialties: ['ERP Systems', 'Web Development', 'Mobile Apps', 'IT Consultancy', 'Cloud Solutions'],
-      established: '2000',
-      employees: '100+',
-      capacity: '100+ projects delivered',
-      image: 'https://media.licdn.com/dms/image/v2/C560BAQFZAxs8Bqz0Kg/company-logo_200_200/company-logo_200_200/0/1630646160525/convincegroup_logo?e=2147483647&v=beta&t=2QFHX_rmruXYIquP1uFeL-QcpgG1NhPA1Shdz0Ot9cs',
-      gradient: 'linear-gradient(135deg, #047857, #059669)',
-      icon: '💻',
-      color: '#047857',
-      link: 'https://www.convincebd.com/'
-    }
-  ];
-
-  // Professional group statistics
-  const groupStats = [
-    { label: 'Total Employees', value: '4,100+', subtext: 'Skilled Workforce', icon: '👥' },
-    { label: 'Group Companies', value: '4', subtext: 'Integrated Units', icon: '🏢' },
-    { label: 'Established', value: '1988', subtext: 'Years of Excellence', icon: '📅' },
-    { label: 'Export Markets', value: '25+', subtext: 'Global Presence', icon: '🌍' }
-  ];
-
-  // Function to handle view details click - opens in new tab
-  const handleViewDetails = (link) => {
-    // Construct full URL using current origin
-    const fullUrl = window.location.origin + link;
-    window.open(fullUrl, '_blank', 'noopener,noreferrer');
-  };
-
-  // Scroll animation effect with Intersection Observer
-  useEffect(() => {
-    // Options for Intersection Observer
-    const options = {
-      threshold: 0.15,
-      rootMargin: '0px 0px -50px 0px'
-    };
-
-    // Callback for Intersection Observer
-    const handleIntersect = (entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('section-visible');
-        }
-      });
-    };
-
-    // Create observer
-    const observer = new IntersectionObserver(handleIntersect, options);
-
-    // Observe main sections
-    const sections = [
-      statsRef.current,
-      companiesRef.current,
-      clientsRef.current,
-      overviewRef.current,
-      integrationRef.current,
-      ctaRef.current
-    ].filter(ref => ref);
-
-    sections.forEach(section => {
-      if (section) observer.observe(section);
-    });
-
-    // Observe cards for animations
-    const statCards = document.querySelectorAll('.stat-card');
-    statCards.forEach(card => observer.observe(card));
-
-    const companyCards = document.querySelectorAll('.company-card');
-    companyCards.forEach(card => observer.observe(card));
-
-    const clientItems = document.querySelectorAll('.client-item');
-    clientItems.forEach(item => observer.observe(item));
-
-    const capabilityItems = document.querySelectorAll('.capability-item');
-    capabilityItems.forEach(item => observer.observe(item));
-
-    const showcaseItems = document.querySelectorAll('.showcase-item');
-    showcaseItems.forEach(item => observer.observe(item));
-
-    const flowNodes = document.querySelectorAll('.flow-node');
-    flowNodes.forEach(node => observer.observe(node));
-
-    const benefitCards = document.querySelectorAll('.benefit-card');
-    benefitCards.forEach(card => observer.observe(card));
-
-
-
-    // Scroll progress handler
-    const handleScroll = () => {
-      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      const scrolled = (winScroll / height) * 100;
-      const progressElement = document.getElementById('scrollProgress');
-      if (progressElement) {
-        progressElement.style.width = scrolled + '%';
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    
-    // Cleanup
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      observer.disconnect();
-      const progressElement = document.getElementById('scrollProgress');
-      if (progressElement && progressElement.parentNode) {
-        progressElement.parentNode.removeChild(progressElement);
-      }
-    };
-  }, []);
+  const hero = (
+    <section className="cg-hero">
+      <img className="cg-hero__bg" src={IMG('yarn.jpg')} alt="" aria-hidden="true" />
+      <div className="cg-hero__shade" />
+      <div className="cg-hero__frame" aria-hidden="true">CG</div>
+      <div className="cg-wrap cg-hero__inner">
+        <ol className="cg-crumbs">
+          <li><Link to="/">Home</Link></li>
+          <li><i className="fas fa-chevron-right" /></li>
+          <li>Companies</li>
+        </ol>
+        <span className="cg-eyebrow">Our Companies</span>
+        <h1 className="cg-hero__title">Four Companies, <span>One Vision</span></h1>
+        <p className="cg-hero__text">
+          From coloured yarn to finished garments, trims and enterprise software, each Convince
+          company leads in its field, and together they form one integrated value chain.
+        </p>
+        <div className="cg-hero__actions">
+          <a href="#company-profiles" className="cg-btn cg-btn--light">
+            Explore Companies <i className="fas fa-arrow-down" />
+          </a>
+          <Link to="/contact" className="cg-btn cg-btn--ghost">Partner With Us</Link>
+        </div>
+      </div>
+    </section>
+  );
 
   return (
-    <Base>
-      {/* Scroll Progress Indicator */}
-      <div id="scrollProgress" className="scroll-progress"></div>
-
-      {/* Hero Section */}
-      <section className="companies-hero" ref={heroRef}>
-        <div className="hero-overlay"></div>
-        <div className="container">
-          <div className="hero-content">
-            <span className="hero-subtitle">CONVINCE GROUP</span>
-            <h1>Our Companies</h1>
-            <p className="hero-description">Driving excellence across textiles, accessories, dyeing, and technology through vertical integration and innovation since 1988.</p>
-            <div className="hero-stats-mini">
-              <div className="mini-stat">
-                <span className="mini-stat-value">35+</span>
-                <span className="mini-stat-label">Years of Excellence</span>
-              </div>
-              <div className="mini-stat">
-                <span className="mini-stat-value">4</span>
-                <span className="mini-stat-label">Strategic Units</span>
-              </div>
-              <div className="mini-stat">
-                <span className="mini-stat-value">25+</span>
-                <span className="mini-stat-label">Export Countries</span>
-              </div>
+    <Base hero={hero} flush>
+      <div className="cg-page co-page">
+        {/* ---------- Quick jump ---------- */}
+        <nav className="co-jump" aria-label="Jump to company">
+          <div className="cg-wrap">
+            <div className="co-jump__grid">
+              {COMPANIES.map((c, i) => (
+                <a key={c.id} href={`#${c.id}`} className="co-jump__item cg-reveal" style={{ '--cg-delay': `${i * 0.06}s` }}>
+                  <span className="co-jump__icon"><i className={`fas ${c.icon}`} /></span>
+                  <span className="co-jump__text">
+                    <small>Company {c.no}</small>
+                    <strong>{c.short}</strong>
+                  </span>
+                  <i className="fas fa-arrow-down co-jump__arrow" />
+                </a>
+              ))}
             </div>
           </div>
-        </div>
-      </section>
+        </nav>
 
-      {/* Group Stats Section */}
-      <section className="group-stats section-fade-in" ref={statsRef}>
-        <div className="container">
-          <div className="stats-grid">
-            {groupStats.map((stat, index) => (
-              <div key={index} className="stat-card">
-                <div className="stat-icon-wrapper">
-                  <span className="stat-icon">{stat.icon}</span>
-                </div>
-                <div className="stat-content">
-                  <div className="stat-value">{stat.value}</div>
-                  <div className="stat-label">{stat.label}</div>
-                  <div className="stat-subtext">{stat.subtext}</div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+        {/* ---------- Company profiles ---------- */}
+        <section className="cg-section co-profiles" id="company-profiles">
+          <div className="cg-wrap">
+            <div className="cg-head cg-head--center cg-reveal">
+              <span className="cg-eyebrow">Company Profiles</span>
+              <h2 className="cg-title">Strategic business units</h2>
+              <p className="cg-lead">Integrated operations delivering excellence across the value chain.</p>
+            </div>
 
-      {/* Companies Grid Section */}
-      <section className="companies-grid-section section-fade-in" ref={companiesRef}>
-        <div className="container">
-          <div className="section-header">
-            <h2 className="section-title">Strategic Business Units</h2>
-            <p className="section-subtitle">Integrated operations delivering excellence across the value chain</p>
-          </div>
-          
-          <div className="companies-grid">
-            {companies.map((company) => (
-              <div key={company.id} className="company-card">
-                <div className="card-header" style={{ background: company.gradient }}>
-                  <div className="company-icon-large">{company.icon}</div>
-                  <div className="company-code">{company.shortName}</div>
-                </div>
-                
-                <div className="card-body">
-                  <h4 className="company-nam">{company.name}</h4>
-                  <p className="company-desc">{company.description}</p>
-                  
-                  <div className="company-metrics">
-                    <div className="metric">
-                      <span className="metric-label">Est.</span>
-                      <span className="metric-value">{company.established}</span>
+            {COMPANIES.map((c, i) => {
+              const items = productsFor(c.category);
+              return (
+                <article key={c.id} id={c.id} className={`co-profile ${i % 2 ? 'co-profile--flip' : ''}`}>
+                  <div className="co-profile__media cg-reveal">
+                    <div className="co-profile__img">
+                      <img src={IMG(c.img)} alt={c.name} loading="lazy" />
+                      <span className="co-profile__no">{c.no}</span>
                     </div>
-                    <div className="metric-divider"></div>
-                    <div className="metric">
-                      <span className="metric-label">Employees</span>
-                      <span className="metric-value">{company.employees}</span>
-                    </div>
-                    <div className="metric-divider"></div>
-                    <div className="metric">
-                      <span className="metric-label">Capacity</span>
-                      <span className="metric-value">{company.capacity}</span>
-                    </div>
+                    {items.length > 0 && (
+                      <div className="co-profile__thumbs">
+                        {items.map((p) => (
+                          <Link key={p.code} to={c.category === 'software' ? (p.link || c.link) : `/products`} className="co-thumb" title={p.name}>
+                            <img src={IMG(p.img)} alt={p.name} loading="lazy" />
+                            <span>{p.name}</span>
+                          </Link>
+                        ))}
+                      </div>
+                    )}
                   </div>
 
-                  <div className="specialties">
-                    <h5>Key Specialties</h5>
-                    <div className="specialty-tags">
-                      {company.specialties.slice(0, 3).map((specialty, idx) => (
-                        <span key={idx} className="specialty-tag">{specialty}</span>
+                  <div className="co-profile__body cg-reveal" style={{ '--cg-delay': '0.12s' }}>
+                    <span className="co-profile__tag"><i className={`fas ${c.icon}`} /> {c.focus}</span>
+                    <h3>{c.name}</h3>
+                    <p className="co-profile__headline">{c.headline}</p>
+                    <p className="co-profile__desc">{c.description}</p>
+
+                    <dl className="co-metrics">
+                      {c.metrics.map((m) => (
+                        <div key={m.label}>
+                          <dt>{m.label}</dt>
+                          <dd>{m.value}</dd>
+                        </div>
                       ))}
-                      {company.specialties.length > 3 && (
-                        <span className="specialty-tag more">+{company.specialties.length - 3}</span>
-                      )}
+                    </dl>
+
+                    <ul className="co-specs">
+                      {c.specialties.map((s) => <li key={s}><i className="fas fa-check" /> {s}</li>)}
+                    </ul>
+
+                    <div className="co-profile__actions">
+                      <Link to={c.link} className="cg-btn cg-btn--dark">
+                        Visit Company <i className="fas fa-arrow-right" />
+                      </Link>
+                      <Link to={c.contact} className="cg-btn cg-btn--outline">Contact</Link>
                     </div>
                   </div>
-
-                  <button 
-                    className="view-details-btn"
-                    onClick={() => handleViewDetails(company.link)}
-                  >
-                    View Details
-                    <svg className="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                      <path d="M5 12h14M12 5l7 7-7 7"/>
-                    </svg>
-                  </button>
-                </div>
-              </div>
-            ))}
+                </article>
+              );
+            })}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Group Overview Section */}
-      <section className="group-overview section-fade-in" ref={overviewRef}>
-        <div className="container">
-          <div className="overview-wrapper">
-            <div className="overview-content">
-              <div className="overview-header">
-                <span className="overview-badge">About Us</span>
-                <h2 className="overview-title">Convince Group</h2>
-                <p className="overview-subtitle">A diversified industrial conglomerate driving Bangladesh's manufacturing and technology sectors</p>
-              </div>
-
-              <div className="overview-text">
-                <p className="overview-paragraph">Founded in 1988, Convince Group has evolved into a vertically integrated industrial powerhouse, with strategic investments across ready-made garments (RMG), garments accessories, yarn dyeing, and information technology. Our four specialized business units work in synergy to deliver comprehensive solutions to global markets.</p>
-                
-                <div className="capability-grid">
-                  <div className="capability-item">
-                    <div className="capability-icon">🏭</div>
-                    <div className="capability-content">
-                      <h4>Manufacturing Excellence</h4>
-                      <p>State-of-the-art facilities with combined 4,100+ skilled workforce</p>
-                    </div>
-                  </div>
-                  <div className="capability-item">
-                    <div className="capability-icon">🔗</div>
-                    <div className="capability-content">
-                      <h4>Vertical Integration</h4>
-                      <p>End-to-end control from raw materials to finished products</p>
-                    </div>
-                  </div>
-                  <div className="capability-item">
-                    <div className="capability-icon">🌐</div>
-                    <div className="capability-content">
-                      <h4>Global Reach</h4>
-                      <p>Exporting to 25+ countries across Asia, Europe, and North America</p>
-                    </div>
-                  </div>
-                  <div className="capability-item">
-                    <div className="capability-icon">✓</div>
-                    <div className="capability-content">
-                      <h4>Certified Quality</h4>
-                      <p>ISO, Oeko-Tex, and SGS certified processes and products</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
+        {/* ---------- Integration ---------- */}
+        <section className="cg-section cg-section--dark">
+          <div className="cg-wrap">
+            <div className="cg-head cg-head--center cg-reveal">
+              <span className="cg-eyebrow">Vertical Integration</span>
+              <h2 className="cg-title">How our companies work together</h2>
+              <p className="cg-lead">Seamless coordination across our business units creates efficiency and control that single suppliers can&apos;t match.</p>
             </div>
 
-            <div className="overview-sidebar">
-              <div className="company-showcase">
-                {companies.map((company) => (
-                  <div key={company.id} className="showcase-item" style={{ borderLeftColor: company.color }}>
-                    <span className="showcase-icon">{company.icon}</span>
-                    <div className="showcase-info">
-                      <h4>{company.shortName}</h4>
-                      <p>{company.employees} employees</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+            <ol className="co-flow">
+              {[COMPANIES[2], COMPANIES[0], COMPANIES[1], COMPANIES[3]].map((c, i) => (
+                <li key={c.id} className="co-flow__node cg-reveal" style={{ '--cg-delay': `${i * 0.1}s` }}>
+                  <span className="co-flow__icon"><i className={`fas ${c.icon}`} /></span>
+                  <strong>{c.short}</strong>
+                  <small>{['Colours the yarn', 'Knits the garment', 'Supplies the trims', 'Connects it all'][i]}</small>
+                </li>
+              ))}
+            </ol>
 
-      {/* Integration Section */}
-      <section className="integration-section section-fade-in" ref={integrationRef}>
-        <div className="container">
-          <div className="integration-header">
-            <h2 className="section-title">Vertical Integration Model</h2>
-            <p className="integration-description">Seamless coordination across our business units creates unmatched efficiency and quality control</p>
-          </div>
-          
-          <div className="integration-diagram">
-            <div className="flow-container">
-              {companies.map((company) => (
-                <div key={company.id} className="flow-node" style={{ borderColor: company.color }}>
-                  <div className="flow-icon-wrapper" style={{ background: company.gradient }}>
-                    {company.icon}
-                  </div>
-                  <div className="flow-label">{company.shortName}</div>
-                  <div className="flow-desc">{company.employees} employees</div>
+            <div className="co-benefits">
+              {BENEFITS.map((b, i) => (
+                <div key={b.title} className="co-benefit cg-reveal" style={{ '--cg-delay': `${i * 0.1}s` }}>
+                  <i className={`fas ${b.icon}`} />
+                  <h4>{b.title}</h4>
+                  <p>{b.text}</p>
                 </div>
               ))}
             </div>
+          </div>
+        </section>
 
-            <div className="integration-benefits">
-              <div className="benefit-card">
-                <div className="benefit-icon">⚡</div>
-                <h4>Streamlined Operations</h4>
-                <p>Reduced lead times through coordinated production scheduling</p>
+        {/* ---------- Comparison table ---------- */}
+        <section className="cg-section">
+          <div className="cg-wrap">
+            <div className="cg-head cg-head--center cg-reveal">
+              <span className="cg-eyebrow">At a Glance</span>
+              <h2 className="cg-title">Our companies side by side</h2>
+            </div>
+            <div className="co-table-wrap cg-reveal">
+              <table className="co-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Company</th>
+                    <th scope="col">Focus</th>
+                    <th scope="col">Established</th>
+                    <th scope="col">People</th>
+                    <th scope="col">Capacity</th>
+                    <th scope="col"><span className="co-sr">Link</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {COMPANIES.map((c) => (
+                    <tr key={c.id}>
+                      <th scope="row">
+                        <span className="co-table__icon"><i className={`fas ${c.icon}`} /></span>
+                        {c.name}
+                      </th>
+                      <td data-label="Focus">{c.focus}</td>
+                      <td data-label="Established">{c.metrics[0].value}</td>
+                      <td data-label="People">{c.metrics[1].value}</td>
+                      <td data-label="Capacity">{c.metrics[2].value}</td>
+                      <td>
+                        <Link to={c.link} className="co-table__link" aria-label={`Visit ${c.name}`}>
+                          Visit <i className="fas fa-arrow-right" />
+                        </Link>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        {/* ---------- CTA ---------- */}
+        <section className="cg-section cg-section--tight">
+          <div className="cg-wrap">
+            <div className="cg-cta cg-reveal">
+              <div>
+                <h2>Partner with Convince Group</h2>
+                <p>Use our integrated capabilities for your next season, order or software project.</p>
               </div>
-              <div className="benefit-card">
-                <div className="benefit-icon">✓</div>
-                <h4>Quality Assurance</h4>
-                <p>End-to-end quality control at every stage</p>
-              </div>
-              <div className="benefit-card">
-                <div className="benefit-icon">💰</div>
-                <h4>Cost Efficiency</h4>
-                <p>Optimized resource utilization across the value chain</p>
+              <div className="cg-cta__actions">
+                <Link to="/contact" className="cg-btn cg-btn--light">
+                  Contact Our Team <i className="fas fa-arrow-right" />
+                </Link>
+                <Link to="/products" className="cg-btn cg-btn--ghost">View Products</Link>
               </div>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="companies-cta section-fade-in" ref={ctaRef}>
-        <div className="container">
-          <div className="cta-content">
-            <h2>Partner with Convince Group</h2>
-            <p>Leverage our integrated capabilities for your next project</p>
-            <div className="cta-buttons">
-              <button className="cta-primary">Contact Our Team</button>
-              <button className="cta-secondary">Download Brochure</button>
-            </div>
-          </div>
-        </div>
-      </section>
+        </section>
+      </div>
     </Base>
   );
 };

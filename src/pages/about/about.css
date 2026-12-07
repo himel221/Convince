@@ -527,3 +527,11 @@ img {
   max-width: 100%;
   height: auto;
 }
+/* Inline link to a company page (e.g. Convince Computer) */
+.about-company-link {
+  color: #0091e0;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.about-company-link:hover { color: #0074b8; }

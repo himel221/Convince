@@ -1,7 +1,11 @@
-import { Routes, Route } from 'react-router-dom';  // Remove Router import
+import { useEffect } from 'react';
+import { Routes, Route, Navigate, useLocation, useParams } from 'react-router-dom';
+import JustifyText from './JustifyText.js';
+import PageMeta from './PageMeta.js';
 import Home from './pages/home/home.jsx';
 import About from './pages/about/about.jsx';
 import Companies from './pages/company/companies.jsx';
+import Sustainability from './pages/sustainability/sustainability.jsx';
 import Contact from './pages/home/contact.jsx'
 import Product from './pages/products/products.jsx';
 import Apparels from './pages/apparels/apparels.jsx';
@@ -16,30 +20,90 @@ import Dbuyers from './pages/dyeing/dbuyers.jsx';
 import Acontact from './pages/apparels/acontact.jsx'
 import Zcontact from './pages/zippers/zcontact.jsx'
 import Dcontact from './pages/dyeing/dcontact.jsx'
+import Computer from './pages/computer/computer.jsx';
+import ComputerProduct from './pages/computer/computerProduct.jsx';
+import ComputerTech from './pages/computer/computerTech.jsx';
+import ComputerService from './pages/computer/computerService.jsx';
+import ComputerAbout from './pages/computer/computerAbout.jsx';
+
+// Purono company URL -> notun company-code URL (cal / cza / cdl)
+const LEGACY_PATHS = {
+  '/apparels': '/cal',
+  '/aproducts': '/cal/products',
+  '/abuyers': '/cal/buyers',
+  '/acontact': '/cal/contact',
+  '/zippers': '/cza',
+  '/zproducts': '/cza/products',
+  '/zbuyers': '/cza/buyers',
+  '/zcontact': '/cza/contact',
+  '/dyeing': '/cdl',
+  '/dproducts': '/cdl/products',
+  '/dbuyers': '/cdl/buyers',
+  '/dcontact': '/cdl/contact',
+};
+
+// Page change hole top e scroll kore
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+}
+
+// Purono /computer link gulo notun /ccl e pathay
+function LegacyCcl({ kind }) {
+  const { key } = useParams();
+  const { hash } = useLocation();
+  return <Navigate to={kind ? `/ccl/${kind}/${key}` : `/ccl${hash}`} replace />;
+}
 
 function App() {
   return (
-    <Routes>  {/* No Router wrapper */}
+    <>
+    <ScrollToTop />
+    <JustifyText />
+    <PageMeta />
+    <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/home" element={<Home />} />
       <Route path="/about" element={<About />} />
       <Route path="/companies" element={<Companies/>}/>
+      <Route path="/sustainability" element={<Sustainability/>}/>
       <Route path="/contact" element={<Contact/>}/>
       <Route path="/products" element={<Product/>}/>
-      <Route path="/apparels" element={<Apparels/>}/>
-      <Route path="/dyeing" element={<Dyeing/>}/>
-      <Route path="/computer" element={<Apparels/>}/>
-      <Route path="/zippers" element={<Zippers/>}/>
-      <Route path="/zproducts" element={<Products/>}/>
-      <Route path="/zbuyers" element={<Buyers/>}/>
-      <Route path="/aproducts" element={<Aproducts/>}/>
-      <Route path="/abuyers" element={<Abuyers/>}/>
-      <Route path="/acontact" element={<Acontact/>}/>
-      <Route path="/zcontact" element={<Zcontact/>}/>
-      <Route path="/dproducts" element={<Dproducts/>}/>
-      <Route path="/dbuyers" element={<Dbuyers/>}/>
-      <Route path="/dcontact" element={<Dcontact/>}/>
+      <Route path="/ccl" element={<Computer/>}/>
+      <Route path="/ccl/about" element={<ComputerAbout/>}/>
+      <Route path="/ccl/product/:key" element={<ComputerProduct/>}/>
+      <Route path="/ccl/tech/:key" element={<ComputerTech/>}/>
+      <Route path="/ccl/service/:key" element={<ComputerService/>}/>
+      <Route path="/computer" element={<LegacyCcl/>}/>
+      <Route path="/computer/product/:key" element={<LegacyCcl kind="product"/>}/>
+      <Route path="/computer/tech/:key" element={<LegacyCcl kind="tech"/>}/>
+      <Route path="/computer/service/:key" element={<LegacyCcl kind="service"/>}/>
+      {/* Convince Apparels Ltd. (CAL) */}
+      <Route path="/cal" element={<Apparels/>}/>
+      <Route path="/cal/products" element={<Aproducts/>}/>
+      <Route path="/cal/buyers" element={<Abuyers/>}/>
+      <Route path="/cal/contact" element={<Acontact/>}/>
+      {/* Convince Zipper & Accessories Ltd. (CZA) */}
+      <Route path="/cza" element={<Zippers/>}/>
+      <Route path="/cza/products" element={<Products/>}/>
+      <Route path="/cza/buyers" element={<Buyers/>}/>
+      <Route path="/cza/contact" element={<Zcontact/>}/>
+      {/* Convince Dyeing Industries Ltd. (CDL) */}
+      <Route path="/cdl" element={<Dyeing/>}/>
+      <Route path="/cdl/products" element={<Dproducts/>}/>
+      <Route path="/cdl/buyers" element={<Dbuyers/>}/>
+      <Route path="/cdl/contact" element={<Dcontact/>}/>
+      {/* Purono URL (bookmark / share kora link) notun URL e redirect */}
+      {Object.entries(LEGACY_PATHS).map(([from, to]) => (
+        <Route key={from} path={from} element={<Navigate to={to} replace />} />
+      ))}
+      {/* Unknown URL hole home e pathabe (blank / 404 page dekhabe na) */}
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
+    </>
   );
 }
 

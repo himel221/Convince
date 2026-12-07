@@ -11,3 +11,10 @@ code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
 }
+
+/* Justified text e word er majhe boro gap komate (JustifyText.js er sathe) */
+p, li, blockquote {
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}

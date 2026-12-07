@@ -1,490 +1,353 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import Base from '../base.jsx';
-import './home.css';
+import useReveal from '../useReveal.js';
+import { ALL_PRODUCTS } from '../products/productsData.js';
+import './home.css'; // purono global class (onno page o use kore) - rakha holo
+import '../corporate.css';
+import './home-page.css';
+
+const IMG = (name) => process.env.PUBLIC_URL + '/images/' + encodeURI(name);
+
+const COMPANIES = [
+  {
+    no: '01',
+    name: 'Convince Apparels Ltd.',
+    short: 'Apparels',
+    img: 'sweater1.jpg',
+    icon: 'fa-shirt',
+    link: '/cal',
+    tagline: 'Export-quality knitwear on fully automated Jacquard machines.',
+    desc: 'Sweaters, pullovers, cardigans, ponchos and vests for leading global fashion brands.',
+  },
+  {
+    no: '02',
+    name: 'Convince Zipper & Accessories Ltd.',
+    short: 'Zipper & Accessories',
+    img: 'zipper.jpg',
+    icon: 'fa-grip-lines-vertical',
+    link: '/cza',
+    tagline: 'Vislon, nylon and metal zippers certified by SGS and OEKO-TEX.',
+    desc: 'Vertically integrated zipper production plus tapes, cords and garment trims.',
+  },
+  {
+    no: '03',
+    name: 'Convince Dyeing Industries Ltd.',
+    short: 'Dyeing',
+    img: 'dyeing.jpg',
+    icon: 'fa-palette',
+    link: '/cdl',
+    tagline: 'Vibrant, consistent colour with 40,000 lbs/day capacity.',
+    desc: 'Acrylic yarn dyeing backed by a modern laboratory and strict shade control.',
+  },
+  {
+    no: '04',
+    name: 'Convince Computer Ltd.',
+    short: 'Computer',
+    img: 'CCL.jpg',
+    icon: 'fa-laptop-code',
+    link: '/ccl',
+    tagline: 'ERP and custom software that runs modern businesses.',
+    desc: 'HR, payroll, access control and enterprise solutions for every type of business.',
+  },
+];
+
+const STATS = [
+  { value: 35, suffix: '+', label: 'Years of Excellence', icon: 'fa-award' },
+  { value: 4, suffix: '', label: 'Strategic Units', icon: 'fa-industry' },
+  { value: 25, suffix: '+', label: 'Export Countries', icon: 'fa-earth-asia' },
+  { value: 8000, suffix: '+', label: 'Skilled Employees', icon: 'fa-users' },
+];
+
+const HIGHLIGHTS = [
+  { icon: 'fa-link', title: 'Vertically integrated', text: 'From dyed yarn to finished garment, under one group.' },
+  { icon: 'fa-certificate', title: 'Certified quality', text: 'Internationally recognised compliance and testing.' },
+  { icon: 'fa-earth-asia', title: 'Global partners', text: 'Trusted by fashion brands in 25+ countries.' },
+];
+
+const SUS_PILLARS = [
+  { icon: 'fa-solar-panel', title: 'Energy', text: 'Lower CO₂ through efficient machinery' },
+  { icon: 'fa-droplet', title: 'Water', text: 'Less water, treated before discharge' },
+  { icon: 'fa-recycle', title: 'Recycling', text: 'Waste reuse & recycled fibres' },
+];
+
+const NEWS = [
+  { title: 'BAYLA Ceremony', tag: 'Recognition', image: 'growth.jpg' },
+  { title: 'Interview on News24', tag: 'Media', image: 'news24.jpg' },
+  { title: 'BGAPMEA Meeting', tag: 'Industry', image: 'meeting.jpg' },
+  { title: 'Garmentech 2020', tag: 'Exhibition', image: 'tech.jpg' },
+];
+
+// Products marquee: protita category theke kichu product (image ache emon)
+const FEATURED = ['apparels', 'zipper', 'dyeing', 'software']
+  .flatMap((id) => ALL_PRODUCTS.filter((p) => p.categoryId === id && p.img).slice(0, 4));
+
+/* Number count-up jokhon screen e ase */
+const CountUp = ({ value, suffix }) => {
+  const ref = useRef(null);
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return undefined;
+    let raf;
+    const io = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      io.disconnect();
+      const start = performance.now();
+      const dur = 1600;
+      const tick = (t) => {
+        const p = Math.min(Math.max((t - start) / dur, 0), 1);
+        setN(Math.round(value * (1 - Math.pow(1 - p, 3))));
+        if (p < 1) raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+    }, { threshold: 0.4 });
+    io.observe(el);
+    return () => { io.disconnect(); cancelAnimationFrame(raf); };
+  }, [value]);
+  return <span ref={ref}>{n.toLocaleString()}{suffix}</span>;
+};
 
 const Home = () => {
-  // Scroll Animation 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('active');
-          }
-        });
-      },
-      { threshold: 0.2, rootMargin: '0px' }
-    );
-
-    const sections = document.querySelectorAll(
-      '.about, .card-container .card, .chairman-container, .product-card-moving, .stats-card, .stats-section, .news-card'
-    );
-    
-    sections.forEach((section) => {
-      observer.observe(section);
-    });
-
-    return () => {
-      sections.forEach((section) => {
-        observer.unobserve(section);
-      });
-    };
-  }, []);
-
-  const images = [
-    { url: process.env.PUBLIC_URL + '/images/sweater1.jpg', title: "CONVINCE APPARELS LTD" },
-    { url: process.env.PUBLIC_URL + '/images/zipper.jpg', title: "CONVINCE ZIPPER & ACCESSORIES LTD" },
-    { url: process.env.PUBLIC_URL + '/images/dyeing.jpg', title: "CONVINCE DYEING INDS. LTD" },
-    { url: process.env.PUBLIC_URL + '/images/CCL.jpg', title: "CONVINCE COMPUTER LTD" },
-  ];
-
-  // Navigation handlers for company pages - Opens in new tab with full URL
-  const navigateToCompany = (companyPath) => {
-    // Get the current origin (domain) and construct the full URL
-    const fullUrl = window.location.origin + companyPath;
-    window.open(fullUrl, '_blank', 'noopener,noreferrer');
-  };
-
-  // Product Data with Categories
-  const productCategories = [
-    {
-      name: "APPAREL PRODUCTS",
-      images: [
-        { url: process.env.PUBLIC_URL + '/images/vests.jpg', name: 'VESTS' },
-        { url: process.env.PUBLIC_URL + '/images/pullovers.jpg', name: 'PULLOVERS' },
-        { url: process.env.PUBLIC_URL + '/images/sweater.jpg', name: 'ORIENTED SWEATERS' },
-        { url: process.env.PUBLIC_URL + '/images/ponchos.jpg', name: 'PONCHOS' },
-      ]
-    },
-    {
-      name: "ZIPPER & ACCESSORIES PRODUCTS",
-      images: [
-        { url: process.env.PUBLIC_URL + '/images/nylon.jpg', name: 'NYLON' },
-        { url: process.env.PUBLIC_URL + '/images/metal zippers.jpg', name: 'METAL ZIPPERS' },
-        { url: process.env.PUBLIC_URL + '/images/vislon.jpg', name: 'VISLON' },
-        { url: process.env.PUBLIC_URL + '/images/nylon-fabrics.jpg', name: 'NYLON FABRICS' },
-      ]
-    },
-    {
-      name: "DYEING PRODUCTS",
-      images: [
-        { url: process.env.PUBLIC_URL + '/images/DYEING!.jpg', name: 'FABRIC DYEING' },
-        { url: process.env.PUBLIC_URL + '/images/yarn.jpg', name: 'YARN DYEING' },
-        { url: process.env.PUBLIC_URL + '/images/germents.jpg', name: 'GARMENT DYEING' },
-        { url: process.env.PUBLIC_URL + '/images/Dyeing1.jpg', name: 'DYEING FABRIC' },
-      ]
-    },
-    {
-      name: "COMPUTER PRODUCTS",
-      images: [
-        { url: process.env.PUBLIC_URL + '/images/ACM.jpg', name: 'ACCESS CONTROL MODULE' },
-        { url: process.env.PUBLIC_URL + '/images/HRM.jpg', name: 'HR MANAGEMENT MODULE' },
-        { url: process.env.PUBLIC_URL + '/images/PAYROLL.jpg', name: 'PAYROLL MANAGEMENT MODULE' },
-        { url: process.env.PUBLIC_URL + '/images/GRATUITY.jpg', name: 'GRATUITY MODULE' },
-      ]
-    }
-  ];
-
-  // News & Events Data
-  const newsEvents = [
-    {
-      id: 1,
-      title: "BAYLA Ceremony",
-      image: process.env.PUBLIC_URL + '/images/growth.jpg',
-      link: "/news/annual-awards-2025",
-      
-    },
-    {
-      id: 2,
-      title: "Interview on News24",
-      image: process.env.PUBLIC_URL + '/images/news24.jpg',
-      link: "/news/new-dyeing-facility",
-      
-    },
-    {
-      id: 3,
-      title: "BGAPMEA Meeting",
-      image: process.env.PUBLIC_URL + '/images/meeting.jpg',
-      link: "/news/textile-expo-2025",
-      
-    },
-    {
-      id: 4,
-      title: "Garmentech 2020",
-      image: process.env.PUBLIC_URL + '/images/tech.jpg',
-      link: "/news/sustainability-initiative",
-      
-    }
-  ];
-
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [animationClass, setAnimationClass] = useState('');
+  useReveal();
+  const [slide, setSlide] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const total = COMPANIES.length;
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setAnimationClass('exit');
-      setTimeout(() => {
-        setCurrentIndex((prevIndex) => 
-          prevIndex === images.length - 1 ? 0 : prevIndex + 1
-        );
-        setAnimationClass('enter');
-      }, 500);
-      
-      setTimeout(() => {
-        setAnimationClass('');
-      }, 1000);
-    }, 4000);
+    if (paused) return undefined;
+    const id = setInterval(() => setSlide((s) => (s + 1) % total), 6000);
+    return () => clearInterval(id);
+  }, [paused, total, slide]);
 
-    return () => clearInterval(interval);
-  }, [images.length]);
+  const hero = (
+    <section
+      className="hm-hero"
+      aria-roledescription="carousel"
+      aria-label="Convince Group companies"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+    >
+      {COMPANIES.map((c, i) => (
+        <div key={c.no} className={`hm-slide ${i === slide ? 'is-active' : ''}`} aria-hidden={i !== slide}>
+          <img className="hm-slide__img" src={IMG(c.img)} alt={c.name} />
+          <div className="hm-slide__shade" />
+          <div className="cg-wrap hm-slide__content">
+            <span className="cg-eyebrow">Convince Group · {c.short}</span>
+            <h1 className="hm-slide__title">{c.name}</h1>
+            <p className="hm-slide__text">{c.tagline}</p>
+            <div className="cg-hero__actions">
+              <Link to={c.link} className="cg-btn cg-btn--light" tabIndex={i === slide ? 0 : -1}>
+                Explore Company <i className="fas fa-arrow-right" />
+              </Link>
+              <Link to="/contact" className="cg-btn cg-btn--ghost" tabIndex={i === slide ? 0 : -1}>
+                Contact Us
+              </Link>
+            </div>
+          </div>
+        </div>
+      ))}
 
-  const nextSlide = () => {
-    setAnimationClass('exit');
-    setTimeout(() => {
-      setCurrentIndex((prevIndex) => 
-        prevIndex === images.length - 1 ? 0 : prevIndex + 1
-      );
-      setAnimationClass('enter');
-    }, 500);
-    
-    setTimeout(() => {
-      setAnimationClass('');
-    }, 1000);
-  };
-
-  const prevSlide = () => {
-    setAnimationClass('exit');
-    setTimeout(() => {
-      setCurrentIndex((prevIndex) => 
-        prevIndex === 0 ? images.length - 1 : prevIndex - 1
-      );
-      setAnimationClass('enter');
-    }, 500);
-    
-    setTimeout(() => {
-      setAnimationClass('');
-    }, 1000);
-  };
-
-  const goToSlide = (index) => {
-    if (index === currentIndex) return;
-    
-    setAnimationClass('exit');
-    setTimeout(() => {
-      setCurrentIndex(index);
-      setAnimationClass('enter');
-    }, 500);
-    
-    setTimeout(() => {
-      setAnimationClass('');
-    }, 1000);
-  };
-
-  // News click handler - opens in new tab
-  const handleNewsClick = (link) => {
-    const fullUrl = window.location.origin + link;
-    window.open(fullUrl, '_blank', 'noopener,noreferrer');
-  };
-
-  // all product for moving animation
-  const getAllProducts = () => {
-    let allProducts = [];
-    productCategories.forEach(category => {
-      category.images.forEach(product => {
-        allProducts.push({
-          ...product,
-          category: category.name
-        });
-      });
-    });
-    return allProducts;
-  };
-
-  const allProducts = getAllProducts();
+    </section>
+  );
 
   return (
-    <Base>
-      {/* Hero Slider Section */}
-      <div className='content'>
-        <div className="slider-container">
-          <div className="slider-wrapper">
-            {images.map((item, index) => (
-              <div 
-                key={index} 
-                className={`slide ${index === currentIndex ? 'active' : ''} 
-                  ${index === currentIndex ? animationClass : ''}`}
-              >
-                <div className="image-wrapper">
-                  <img 
-                    src={item.url} 
-                    alt={item.title}
-                    className="slide-image"
-                  />
-                  <div className="image-overlay"></div>
-                </div>
-                <div className="slide-content">
-                  <h2 className="slide-title">{item.title}</h2>
-                </div>
+    <Base hero={hero} flush>
+      <div className="cg-page hm-page">
+        {/* ---------- Welcome / short intro ---------- */}
+        <section className="cg-section">
+          <div className="cg-wrap hm-intro">
+            <div className="hm-intro__text cg-reveal">
+              <span className="cg-eyebrow">Welcome to Convince Group</span>
+              <h2 className="cg-title">A diversified industrial group, building excellence since 1988</h2>
+              <p className="cg-lead">
+                Convince Group brings together ready-made garments, garment accessories, yarn dyeing
+                and ICT. One group with one standard of quality, serving buyers around the world.
+              </p>
+              <ul className="hm-highlights">
+                {HIGHLIGHTS.map((h) => (
+                  <li key={h.title}>
+                    <i className={`fas ${h.icon}`} />
+                    <div>
+                      <strong>{h.title}</strong>
+                      <span>{h.text}</span>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+              <Link to="/about" className="cg-btn cg-btn--dark">
+                More About Us <i className="fas fa-arrow-right" />
+              </Link>
+            </div>
+            <div className="hm-intro__media cg-reveal" style={{ '--cg-delay': '0.15s' }}>
+              <img src={IMG('germents.jpg')} alt="Garment production at Convince Group" />
+              <div className="hm-intro__est">
+                <span>Established</span>
+                <strong>1988</strong>
               </div>
-            ))}
-            
-            <button className="slider-button prev" onClick={prevSlide}>
-              &#10094;
-            </button>
-            <button className="slider-button next" onClick={nextSlide}>
-              &#10095;
-            </button>
+            </div>
+          </div>
+        </section>
 
-            <div className="slider-dots">
-              {images.map((_, index) => (
-                <span
-                  key={index}
-                  className={`dot ${index === currentIndex ? 'active' : ''}`}
-                  onClick={() => goToSlide(index)}
-                />
+        {/* ---------- Companies ---------- */}
+        <section className="cg-section cg-section--alt">
+          <div className="cg-wrap">
+            <div className="cg-head cg-head--split cg-reveal">
+              <div>
+                <span className="cg-eyebrow">Our Companies</span>
+                <h2 className="cg-title">Four specialists, one group</h2>
+                <p className="cg-lead">Explore the companies that make up Convince Group.</p>
+              </div>
+              <Link to="/companies" className="cg-btn cg-btn--outline">
+                All Companies <i className="fas fa-arrow-right" />
+              </Link>
+            </div>
+            <div className="hm-companies">
+              {COMPANIES.map((c, i) => (
+                <Link key={c.no} to={c.link} className="hm-company cg-reveal" style={{ '--cg-delay': `${i * 0.08}s` }}>
+                  <div className="hm-company__img">
+                    <img src={IMG(c.img)} alt={c.name} loading="lazy" />
+                    <span className="hm-company__no">{c.no}</span>
+                  </div>
+                  <div className="hm-company__body">
+                    <span className="hm-company__icon"><i className={`fas ${c.icon}`} /></span>
+                    <h3>{c.name}</h3>
+                    <p>{c.desc}</p>
+                    <span className="hm-company__more">Explore <i className="fas fa-arrow-right" /></span>
+                  </div>
+                </Link>
               ))}
             </div>
           </div>
-        </div>
-      </div>
+        </section>
 
-      {/* Our Companies Section with Clickable Cards - Opens in New Tab */}
-      <section className="company-cards-section">
-        <h2 className="about">Our Companies</h2>
-        <div className="card-container">
-          <div 
-            className="card clickable-card" 
-            onClick={() => navigateToCompany('/apparels')}
-            role="button"
-            tabIndex={0}
-            onKeyPress={(e) => e.key === 'Enter' && navigateToCompany('/apparels')}
-          >
-          <img  src={process.env.PUBLIC_URL + '/images/sweater1.jpg'} alt="Apparel Ltd" style={{height:150, width:250}}
-/>
-            <h3>CONVINCE APPARELS LIMITED</h3>
-            <p>Leading manufacturer of high-quality apparel and fashion garments for the global fashion industry.</p>
-            <div className="card-footer">
-              <span className="learn-more">Learn More →</span>
+        {/* ---------- At a glance ---------- */}
+        <section className="cg-section cg-section--dark hm-glance">
+          <div className="cg-wrap">
+            <div className="cg-head cg-head--center cg-reveal">
+              <span className="cg-eyebrow">At a Glance</span>
+              <h2 className="cg-title">Numbers that define us</h2>
+            </div>
+            <div className="cg-stats">
+              {STATS.map((s, i) => (
+                <div key={s.label} className="cg-stat cg-reveal" style={{ '--cg-delay': `${i * 0.1}s` }}>
+                  <i className={`fas ${s.icon} hm-stat__icon`} />
+                  <div className="cg-stat__num"><CountUp value={s.value} suffix={s.suffix} /></div>
+                  <div className="cg-stat__label">{s.label}</div>
+                </div>
+              ))}
             </div>
           </div>
-          
-          <div 
-            className="card clickable-card" 
-            onClick={() => navigateToCompany('/zippers')}
-            role="button"
-            tabIndex={0}
-            onKeyPress={(e) => e.key === 'Enter' && navigateToCompany('zippers')}
-          >
-            <img src={process.env.PUBLIC_URL + '/images/zipper.jpg'} alt="Zipper Ltd" style={{height:150, width:250}}/>
-            <h3>CONVINCE ZIPPER & ACCESSORIES LIMITED</h3>
-            <p>Specializing in innovative zipper solutions for various applications, including apparel and luggage.</p>
-            <div className="card-footer">
-              <span className="learn-more">Learn More →</span>
-            </div>
-          </div>
-          
-          <div 
-            className="card clickable-card" 
-            onClick={() => navigateToCompany('/dyeing')}
-            role="button"
-            tabIndex={0}
-            onKeyPress={(e) => e.key === 'Enter' && navigateToCompany('dyeing')}
-          >
-            <img src={process.env.PUBLIC_URL + '/images/dyeing.jpg'} alt="Dyeing Ltd" style={{height:150, width:250}}/>
-            <h3>CONVINCE DYEING INDS. LIMITED</h3>
-            <p>Providing high-quality dyeing services for textiles, ensuring vibrant colors and excellent fabric care.</p>
-            <div className="card-footer">
-              <span className="learn-more">Learn More →</span>
-            </div>
-          </div>
-          
-          <div 
-            className="card clickable-card" 
-            onClick={() => navigateToCompany('https://www.convincebd.com/')}
-            role="button"
-            tabIndex={0}
-            onKeyPress={(e) => e.key === 'Enter' && navigateToCompany('https://www.convincebd.com/')}
-          >
-            <img src={process.env.PUBLIC_URL + '/images/CCL.jpg'} alt="Computer Ltd" style={{height:150, width:250}}/>
-            <h3>CONVINCE COMPUTER LIMITED</h3>
-            <p>Offering a wide range of computer products and services, including hardware, software, and IT solutions.</p>
-            <div className="card-footer">
-              <span className="learn-more">Learn More →</span>
-            </div>
-          </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Continuous Moving Products Section - Right to Left */}
-      <section className="products-section">
-        <h2 className="about">Our Products</h2>
-        <div className="product-slider-container">
-          <div className="product-grid-moving">
-            {/* প্রথম সেট - সব প্রোডাক্ট */}
-            {allProducts.map((product, index) => (
-              <div key={index} className="product-card-moving">
-                <div className="product-image-wrapper">
-                  <img 
-                    src={product.url} 
-                    alt={product.name}
-                    className="product-image"
-                  />
-                </div>
-                <div className="product-info">
-                  <h3 className="product-name">{product.name}</h3>
-                  <p className="product-category">{product.category}</p>
-                </div>
+        {/* ---------- Products ---------- */}
+        <section className="cg-section hm-products">
+          <div className="cg-wrap">
+            <div className="cg-head cg-head--split cg-reveal">
+              <div>
+                <span className="cg-eyebrow">Our Products</span>
+                <h2 className="cg-title">Made by Convince, worn and used worldwide</h2>
               </div>
-            ))}
-            
-            {/* ডুপ্লিকেট সেট - সিমলেস লুপের জন্য */}
-            {allProducts.map((product, index) => (
-              <div key={`duplicate-${index}`} className="product-card-moving">
-                <div className="product-image-wrapper">
-                  <img 
-                    src={product.url} 
-                    alt={product.name}
-                    className="product-image"
-                  />
-                </div>
-                <div className="product-info">
-                  <h3 className="product-name">{product.name}</h3>
-                  <p className="product-category">{product.category}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* AT a Glance */}
-      <h2 className="about">At A Glance</h2>
-      <div className="stats-gridd">
-        <div className="stats-card">
-          <div className="stats-icon">🏆</div>
-          <div className="stats-number">35+</div>
-          <div className="stats-label">YEARS OF EXCELLENCE</div>
-        </div>
-
-        <div className="stats-card">
-          <div className="stats-icon">🏭</div>
-          <div className="stats-number">4</div>
-          <div className="stats-label">STRATEGIC UNITS</div>
-        </div>
-
-        <div className="stats-card">
-          <div className="stats-icon">🌍</div>
-          <div className="stats-number">25+</div>
-          <div className="stats-label">EXPORT COUNTRIES</div>
-        </div>
-        
-        <div className="stats-card">
-          <div className="stats-icon">👥</div>
-          <div className="stats-number">8000+</div>
-          <div className="stats-label">Skilled Employees</div>
-        </div>
-      </div>
-
-      {/* Chairman Message Section - Left-Right Layout */}
-      <h2 className="about">Message from Managing Director</h2>
-      <div className="chairman-container">
-        {/* Left Side - Chairman Card */}
-        <div className="chairman-card">
-          <img 
-            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_B2Eieb1y-98NDXDRNLSfFicgTSO24lCtag&s" 
-            alt="Chairman" 
-            className="chairman-image"
-          />
-          <h3>Rafez Alam Chowdhury</h3>
-          <div className="chairman-title">Managing Director</div>
-        </div>
-
-        {/* Right Side - Message Card */}
-        <div className="chairman-message-card">
-          <div className="quote-icon">"</div>
-          <div className="message-content">
-            <p className="message-text">
-              As we navigate through an era of unprecedented technological advancement and
-               global change, our commitment to excellence remains unwavering. At Convince
-                Group, we believe that true success comes from creating lasting value for
-                 our clients, our people, and the communities we serve.
-            </p>
-            <p className="message-text">
-             Our journey over the past decade has been remarkable, marked by continuous growth,
-              innovation, and the trust of our valued clients. I am immensely proud of our team's
-               dedication and the impact we've made together. As we look to the future, we remain 
-               committed to pushing boundaries, embracing challenges, and turning possibilities into
-                realities.
-            </p>
-            <div className="message-footer">
-              <div className="signature">RAFEZ ALAM CHOWDHURY</div>
-              <div className="signature-title">Managing Director, Convince Group</div>
+              <Link to="/products" className="cg-btn cg-btn--dark">
+                View All Products <i className="fas fa-arrow-right" />
+              </Link>
             </div>
           </div>
-        </div>
-      </div>
-
-      {/* News & Events Section - Moving Right to Left */}
-       <h2 className="about">News & Events</h2>
-      
-      <div className="news-section">
-        <div className="news-slider-container">
-          <div className="news-grid-moving">
-            {/* First set - all news items */}
-            {newsEvents.map((news) => (
-              <div 
-                key={news.id} 
-                className="news-card"
-                onClick={() => handleNewsClick(news.link)}
-                role="button"
-                tabIndex={0}
-                onKeyPress={(e) => e.key === 'Enter' && handleNewsClick(news.link)}
-              >
-                <div className="news-image-wrapper">
-                  <img 
-                    src={news.image} 
-                    alt={news.title}
-                    className="news-image"
-                  />
-                  <div className="news-overlay">
-                    <span className="news-read-more">Read More →</span>
+          <div className="hm-marquee">
+            <div className="hm-marquee__track">
+              {[...FEATURED, ...FEATURED].map((p, i) => (
+                <Link
+                  key={`${p.code}-${i}`}
+                  to={p.link}
+                  className="hm-product"
+                  aria-hidden={i >= FEATURED.length}
+                  tabIndex={i >= FEATURED.length ? -1 : 0}
+                >
+                  <div className="hm-product__img">
+                    <img src={process.env.PUBLIC_URL + '/images/' + encodeURI(p.img)} alt={p.name} loading="lazy" />
                   </div>
-                </div>
-                <div className="news-info">
-                  <h3 className="news-title">{news.title}</h3>
-                  <p className="news-date">{news.date}</p>
-                </div>
-              </div>
-            ))}
-            
-            {/* Duplicate set - for seamless loop */}
-            {newsEvents.map((news) => (
-              <div 
-                key={`duplicate-${news.id}`} 
-                className="news-card"
-                onClick={() => handleNewsClick(news.link)}
-                role="button"
-                tabIndex={0}
-                onKeyPress={(e) => e.key === 'Enter' && handleNewsClick(news.link)}
-              >
-                <div className="news-image-wrapper">
-                  <img 
-                    src={news.image} 
-                    alt={news.title}
-                    className="news-image"
-                  />
-                  <div className="news-overlay">
-                    <span className="news-read-more">Read More →</span>
+                  <div className="hm-product__body">
+                    <span>{p.categoryName}</span>
+                    <h3>{p.name}</h3>
                   </div>
-                </div>
-                <div className="news-info">
-                  <h3 className="news-title">{news.title}</h3>
-                  <p className="news-date">{news.date}</p>
-                </div>
-              </div>
-            ))}
+                </Link>
+              ))}
+            </div>
           </div>
-        </div>
+        </section>
+
+        {/* ---------- Sustainability (short) -> /sustainability ---------- */}
+        <section className="cg-section cg-section--alt">
+          <div className="cg-wrap hm-sus">
+            <div className="hm-sus__media cg-reveal">
+              <img src={IMG('sus-hero.jpg')} alt="Sustainability at Convince Group" loading="lazy" />
+              <div className="hm-sus__badge">
+                <i className="fas fa-leaf" />
+                <span>Certified recycled &amp;<br />organic programmes</span>
+              </div>
+            </div>
+            <div className="hm-sus__text cg-reveal" style={{ '--cg-delay': '0.12s' }}>
+              <span className="cg-eyebrow">Sustainability</span>
+              <h2 className="cg-title">Growing responsibly, for people and planet</h2>
+              <p className="cg-lead">
+                We believe great manufacturing must also be responsible manufacturing. Across our
+                companies we invest in cleaner processes, safer workplaces and sustainable materials.
+              </p>
+              <div className="hm-sus__pillars">
+                {SUS_PILLARS.map((p) => (
+                  <div key={p.title}>
+                    <i className={`fas ${p.icon}`} />
+                    <strong>{p.title}</strong>
+                    <span>{p.text}</span>
+                  </div>
+                ))}
+              </div>
+              <Link to="/sustainability" className="cg-btn cg-btn--dark">
+                Our Sustainability Approach <i className="fas fa-arrow-right" />
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* ---------- CTA ---------- */}
+        <section className="cg-section cg-section--tight">
+          <div className="cg-wrap">
+            <div className="cg-cta cg-reveal">
+              <div>
+                <h2>Looking for a reliable manufacturing partner?</h2>
+                <p>Talk to our team about knitwear, zippers and trims, dyeing capacity or business software.</p>
+              </div>
+              <div className="cg-cta__actions">
+                <Link to="/contact" className="cg-btn cg-btn--light">
+                  Get in Touch <i className="fas fa-arrow-right" />
+                </Link>
+                <Link to="/about" className="cg-btn cg-btn--ghost">About Us</Link>
+              </div>
+            </div>
+          </div>
+        </section>
+        {/* ---------- News & events (footer er thik upore) ---------- */}
+        <section className="cg-section cg-section--alt hm-news-section">
+          <div className="cg-wrap">
+            <div className="cg-head cg-head--center cg-reveal">
+              <span className="cg-eyebrow">News &amp; Events</span>
+              <h2 className="cg-title">Latest from Convince Group</h2>
+            </div>
+            <div className="hm-news">
+              {NEWS.map((n, i) => (
+                <article key={n.title} className={`hm-news__card cg-reveal ${i === 0 ? 'hm-news__card--lead' : ''}`} style={{ '--cg-delay': `${i * 0.08}s` }}>
+                  <img src={IMG(n.image)} alt={n.title} loading="lazy" />
+                  <div className="hm-news__shade" />
+                  <div className="hm-news__body">
+                    <span>{n.tag}</span>
+                    <h3>{n.title}</h3>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
       </div>
     </Base>
   );
