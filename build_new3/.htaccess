@@ -1,0 +1,12 @@
+# React (BrowserRouter) SPA fallback for Apache / cPanel / LiteSpeed hosting.
+# Page refresh korle ba direct URL (/about, /companies ...) open korle 404 na diye index.html serve korbe.
+Options -MultiViews
+RewriteEngine On
+
+# Real file / folder thakle (js, css, images) shetai serve korbe
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Baki shob request index.html e jabe
+RewriteRule ^ index.html [L]

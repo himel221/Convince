@@ -1,0 +1,158 @@
+/* ==================================================================
+   page-transition.css — page bodlanor animation (src/PageTransition.jsx)
+   Company intro (splash.css) er moto: diagonal panel + kalo-shada logo fill.
+   ================================================================== */
+.pt {
+  position: fixed;
+  inset: 0;
+  z-index: 9000; /* header er upore, splash (10000) er niche */
+  pointer-events: none;
+  visibility: hidden;
+  font-family: 'Poppins', sans-serif;
+  color: #fff;
+}
+.pt--closing,
+.pt--opening { visibility: visible; }
+.pt--closing { pointer-events: auto; } /* bondho hobar somoy arekta click na pore */
+
+/* ---------- Duita diagonal panel (splash er moto kata) ---------- */
+.pt__half {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 45%, #1b1b1b 0%, #080808 55%, #000 100%);
+  will-change: transform;
+}
+.pt__half::after { /* halka grid - splash er moto texture */
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 72px 72px;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 20%, transparent 70%);
+  mask-image: radial-gradient(ellipse at center, #000 20%, transparent 70%);
+}
+/* A te 1px beshi: dui bhager majhe kata dag dekha jay na */
+.pt__half--a {
+  clip-path: polygon(0 0, calc(62% + 1px) 0, calc(38% + 1px) 100%, 0 100%);
+  transform: translate(-75%, -14%);
+}
+.pt__half--b {
+  clip-path: polygon(62% 0, 100% 0, 100% 100%, 38% 100%);
+  transform: translate(75%, 14%);
+}
+/* Bondho: du kona theke majhe */
+.pt--closing .pt__half {
+  transform: none;
+  transition: transform 0.52s cubic-bezier(0.76, 0, 0.24, 1);
+}
+/* Khola: abar diagonally du dike */
+.pt--opening .pt__half {
+  transition: transform 0.76s cubic-bezier(0.77, 0, 0.18, 1);
+}
+
+/* ---------- Majhe logo + naam ---------- */
+.pt__center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24px;
+  text-align: center;
+  opacity: 0;
+  transform: scale(0.94);
+  transition: opacity 0.25s ease, transform 0.3s ease;
+}
+.pt--closing .pt__center {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.3s 0.3s ease, transform 0.45s 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Logo: ghost (halka) + fill (niche theke upore bhore uthe), shob kalo-shada */
+.pt__logo {
+  position: relative;
+  width: 88px;
+  height: 88px;
+  border-radius: 22px;
+  filter: grayscale(1) contrast(1.1);
+}
+.pt__logo > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: inherit;
+}
+.pt__logo-ghost { opacity: 0.16; }
+.pt__logo-fill { clip-path: inset(100% 0 0 0); }
+.pt--closing .pt__logo-fill { animation: ptFill 0.6s 0.35s cubic-bezier(0.65, 0, 0.35, 1) both; }
+.pt--opening .pt__logo-fill { clip-path: none; }
+/* Fill er upor dik e shada line */
+.pt__logo::after {
+  content: '';
+  position: absolute;
+  left: -12px;
+  right: -12px;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.9), transparent);
+  opacity: 0;
+}
+.pt--closing .pt__logo::after { animation: ptScan 0.6s 0.35s cubic-bezier(0.65, 0, 0.35, 1) both; }
+/* Shada background er logo (CCL): shada tile e kalo-shada logo */
+.pt__logo--light > img { background: #fff; padding: 11px; }
+
+/* Company logo file na thakle code diye mark */
+.pt__mark {
+  display: grid;
+  place-items: center;
+  border: 2px solid #fff;
+  background: #000;
+  color: #fff;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.pt__name {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.pt__name strong {
+  font-size: clamp(1rem, 2vw, 1.35rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.26em;
+  margin-right: -0.26em; /* letter-spacing er jonno center thik */
+  text-transform: uppercase;
+}
+.pt__name span {
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.5em;
+  margin-right: -0.5em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+@keyframes ptFill { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes ptScan {
+  0% { bottom: 0; opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { bottom: 100%; opacity: 0; }
+}
+
+@media (max-width: 576px) {
+  .pt__logo { width: 70px; height: 70px; border-radius: 18px; }
+  .pt__mark { font-size: 1.1rem; }
+  .pt__name strong { letter-spacing: 0.16em; margin-right: -0.16em; }
+}

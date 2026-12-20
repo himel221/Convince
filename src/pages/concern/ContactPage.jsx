@@ -1,8 +1,8 @@
 // ContactPage.jsx - Concern (Apparels / Zipper ...) er shared contact page
 // Company-specific text `config` prop theke ashe; `Base` = oi company r header/footer.
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
 import useReveal from '../useReveal.js';
+import HeroSlider from '../../HeroSlider.jsx';
 import './contact.css';
 
 const IMG = (name) => process.env.PUBLIC_URL + '/images/' + name;
@@ -90,31 +90,12 @@ const ContactPage = ({ Base, config }) => {
     <Base flush>
       <div className="aps-page ac-page">
         {/* ================= HERO ================= */}
-        <section className="ac-hero">
-          <img className="ac-hero__bg" src={IMG('contact-hero.jpg')} alt="" aria-hidden="true" />
-          <div className="ac-hero__shade" />
-          <div className="aps-wrap ac-hero__inner">
-            <ol className="ac-crumbs">
-              <li><Link to={config.home}>{config.shortName}</Link></li>
-              <li><i className="fas fa-chevron-right" /></li>
-              <li>Contact Us</li>
-            </ol>
-            <span className="aps-eyebrow ac-hero__eyebrow">Contact Us</span>
-            <h1 className="ac-hero__title">{config.heroTitle[0]} <span>{config.heroTitle[1]}</span></h1>
-            <p className="ac-hero__text">
-              Get in touch with our team for inquiries, support, or collaboration. We&apos;ll respond to your
-              inquiry within 24 hours.
-            </p>
-            <div className="ac-hero__actions">
-              <a href="#ac-form" className="aps-btn aps-btn--light">
-                Send a Message <i className="fas fa-arrow-right" />
-              </a>
-              <a href={telHref(INFO.phones[0])} className="aps-btn aps-btn--ghost">
-                <i className="fas fa-phone" /> Call Us
-              </a>
-            </div>
-          </div>
-        </section>
+        <HeroSlider
+          label={`Contact ${config.shortName}`}
+          slides={config.heroSlides}
+          sentence={config.heroSentence}
+          overlap
+        />
 
         {/* ================= QUICK CARDS ================= */}
         <section className="ac-quick">

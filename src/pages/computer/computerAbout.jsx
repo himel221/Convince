@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import CclLayout, { scrollToId } from './CclLayout.jsx';
+import HeroSlider from '../../HeroSlider.jsx';
 import Marquee from '../../Marquee.jsx';
 import {
   IMG, ABOUT, CLIENTS, CLIENT_SECTORS, CLIENT_COUNT, MANAGEMENT, PRODUCTS, SERVICES, productPath, servicePath,
@@ -129,44 +130,13 @@ const ComputerAbout = () => {
   return (
     <CclLayout>
       {/* ===== Hero ===== */}
-      <section className="ccl-sub-hero ccl-ab-hero">
-        <div className="ccl-hero-grid" aria-hidden="true" />
-        <div className="ccl-hero-glow ccl-hero-glow-a" aria-hidden="true" />
-        <div className="ccl-container">
-          <nav className="ccl-crumbs" aria-label="Breadcrumb">
-            <Link to="/ccl">Convince Computer</Link>
-            <i className="fas fa-chevron-right" />
-            <span aria-current="page">About Us</span>
-          </nav>
-
-          <div className="ccl-sub-hero-inner">
-            <div className="ccl-sub-hero-copy">
-              <span className="ccl-slide-tag">About Us</span>
-              <h1 className="ccl-sub-title">About Convince <span className="ccl-grad-text">Computer Ltd.</span></h1>
-              <div className="ccl-sub-lead">
-                A multifaceted IT solutions company, established in April 2000, enabling businesses to leverage
-                leading-edge technology for a sustainable competitive advantage.
-              </div>
-              <div className="ccl-hero-actions">
-                <a href="#clients" onClick={go('clients')} className="ccl-btn ccl-btn-primary ccl-btn-lg">
-                  Our clients <i className="fas fa-arrow-down" />
-                </a>
-                <a href="#management" onClick={go('management')} className="ccl-btn ccl-btn-ghost ccl-btn-lg">
-                  Management team
-                </a>
-              </div>
-            </div>
-            <div className="ccl-sub-hero-media ccl-ab-hero-media">
-              <img src={IMG('ccl-hero-team.jpg')} alt="Software team at work" />
-              <div className="ccl-ab-hero-card">
-                <span className="ccl-ab-hero-card-k">Since</span>
-                <b>April 2000</b>
-                <span>Dhaka, Bangladesh</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <HeroSlider
+        label="About Convince Computer Ltd."
+        slides={['ccl-hero-team.jpg', 'ccl-hero-people.jpg', 'ccl-hero-cloud.jpg']}
+        sentence="Since 2000 we have been turning business needs into usable solutions"
+        underHeader
+        overlap
+      />
 
       {/* ===== Key facts ===== */}
       <div className="ccl-container">

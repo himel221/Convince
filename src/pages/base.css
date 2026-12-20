@@ -552,15 +552,18 @@ img { max-width: 100%; display: block; }
     padding: 0;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
-    transform: translateX(100%);
-    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    /* translateX diye screen er baire pathano jabe na: phone e page chowra hoye jay.
+       html e overflow clip o na: tahole shob position: sticky bhenge jay. */
+    clip-path: inset(0 0 0 100%);
+    visibility: hidden; /* bondho drawer e focus jabe na */
+    transition: clip-path 0.35s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.35s;
     z-index: 999;
     box-shadow: -10px 0 40px rgba(0, 0, 0, 0.8);
     border-left: 1px solid rgba(255, 255, 255, 0.2);
     display: flex;
   }
 
-  .header-menu.open { transform: translateX(0); }
+  .header-menu.open { clip-path: inset(0 0 0 -50px); visibility: visible; }
 
   .mobile-drawer-header {
     display: flex;

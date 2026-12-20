@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import Base from '../base.jsx';
 import useReveal from '../useReveal.js';
+import HeroSlider from '../../HeroSlider.jsx';
 import { CATEGORIES, IMG } from '../products/productsData.js';
 import './companies.css'; // purono global class - rakha holo
 import '../corporate.css';
@@ -108,30 +109,12 @@ const Companies = () => {
   useReveal();
 
   const hero = (
-    <section className="cg-hero">
-      <img className="cg-hero__bg" src={IMG('yarn.jpg')} alt="" aria-hidden="true" />
-      <div className="cg-hero__shade" />
-      <div className="cg-hero__frame" aria-hidden="true">CG</div>
-      <div className="cg-wrap cg-hero__inner">
-        <ol className="cg-crumbs">
-          <li><Link to="/">Home</Link></li>
-          <li><i className="fas fa-chevron-right" /></li>
-          <li>Companies</li>
-        </ol>
-        <span className="cg-eyebrow">Our Companies</span>
-        <h1 className="cg-hero__title">Four Companies, <span>One Vision</span></h1>
-        <p className="cg-hero__text">
-          From coloured yarn to finished garments, trims and enterprise software, each Convince
-          company leads in its field, and together they form one integrated value chain.
-        </p>
-        <div className="cg-hero__actions">
-          <a href="#company-profiles" className="cg-btn cg-btn--light">
-            Explore Companies <i className="fas fa-arrow-down" />
-          </a>
-          <Link to="/contact" className="cg-btn cg-btn--ghost">Partner With Us</Link>
-        </div>
-      </div>
-    </section>
+    <HeroSlider
+      label="Our companies"
+      slides={['blended-yarn-dyeing.webp', 'pullovers.jpg', '1.jpg', 'ccl-hero-code.jpg']}
+      sentence="Four companies move with one vision, from coloured yarn to finished garments and software"
+      overlap
+    />
   );
 
   return (

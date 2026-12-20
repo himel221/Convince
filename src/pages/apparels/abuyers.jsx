@@ -5,7 +5,7 @@ import BuyersPage from '../concern/BuyersPage.jsx';
 
 const IMG = (name) => process.env.PUBLIC_URL + '/images/' + name;
 
-const BUYERS = [
+export const BUYERS = [
   { id: 1, name: 'LERROS', logo: IMG('lerros.jpg'), country: 'Germany', region: 'Europe', partnershipYear: '2015', description: 'Leading fashion retailer in Europe specializing in casual wear', products: 'Sweaters, Vests, Knitwear' },
   { id: 2, name: 'OVS', logo: IMG('ovs.png'), country: 'Italy', region: 'Europe', partnershipYear: '2016', description: 'Italian retail giant with extensive fashion portfolio', products: 'Full range of apparel' },
   { id: 3, name: "O'STIN", logo: IMG('ostin.jpg'), country: 'Russia', region: 'Europe', partnershipYear: '2018', description: 'Russian fashion manufacturing excellence', products: 'Sweaters, Cardigans, Ponchos' },
@@ -49,11 +49,8 @@ const SALES_URL =
 const CONFIG = {
   home: '/cal',
   shortName: 'Convince Apparels',
-  heroImage: IMG('vests.jpg'),
-  frame: 'CA',
-  heroTitle: ['Our Global', 'Apparel Buyers'],
-  heroText:
-    "We take pride in serving some of the world's most prestigious fashion brands and retailers. Our commitment to quality knitwear, reliability, and innovation has earned us the trust of industry leaders across the globe.",
+  heroSlides: ['tshirt2.jpg', 'pullovers.jpg', 'appreal.jpg'],
+  heroSentence: "We are proud to knit for some of the world's most trusted fashion brands",
   buyers: BUYERS,
   regions: ['all', 'Europe'],
   stats: STATS,

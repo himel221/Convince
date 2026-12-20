@@ -28,7 +28,9 @@
   --ap-shadow: 0 10px 30px rgba(0, 0, 0, 0.07);
   --ap-shadow-lg: 0 24px 50px rgba(0, 0, 0, 0.14);
   --ap-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --aps-header-h: 116px;
+  /* Convince Group er main header (.header) er shoman: 82px, scroll e 62px */
+  --aps-header-h: 82px;
+  --aps-header-scrolled: 62px; /* scroll korle header er uchchota */
 }
 
 /* ===== Global resets (other apparels pages rely on these) ===== */
@@ -149,90 +151,7 @@ body {
 .aps-section--dark { background: #000; color: rgba(255, 255, 255, 0.75); }
 .aps-section--dark .aps-title { color: #fff; }
 .aps-section--dark .aps-eyebrow { color: rgba(255, 255, 255, 0.75); }
-
-.aps-hero {
-  position: relative;
-  min-height: clamp(380px, 46vw, 520px);
-  display: flex;
-  align-items: center;
-  color: #fff;
-  background: #000;
-  overflow: hidden;
-  isolation: isolate;
-}
-.aps-hero__bg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: -2;
-  animation: apsHeroZoom 16s ease-out both;
-}
-@keyframes apsHeroZoom { from { transform: scale(1.08); } to { transform: scale(1); } }
-.aps-hero__shade {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    linear-gradient(90deg, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.6) 50%, rgba(0, 0, 0, 0.2) 100%),
-    linear-gradient(0deg, rgba(0, 0, 0, 0.5) 0%, transparent 45%);
-}
-.aps-hero__frame {
-  position: absolute;
-  right: 7%;
-  top: 50%;
-  width: clamp(150px, 20vw, 280px);
-  aspect-ratio: 1;
-  transform: translateY(-50%);
-  border: 2px solid rgba(255, 255, 255, 0.22);
-  display: grid;
-  place-items: center;
-  font-size: clamp(2.6rem, 6vw, 5rem);
-  font-weight: 700;
-  letter-spacing: 0.15em;
-  color: rgba(255, 255, 255, 0.12);
-  pointer-events: none;
-  z-index: -1;
-}
-.aps-hero__frame::after {
-  content: '';
-  position: absolute;
-  inset: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-.aps-hero__inner { padding-top: 72px; padding-bottom: 72px; animation: apsFadeUp 0.9s var(--ap-ease) both; }
-.aps-hero__inner > * { max-width: 680px; }
-.aps-hero .aps-eyebrow { color: rgba(255, 255, 255, 0.75); }
-.aps-hero__title {
-  font-size: clamp(2.1rem, 5vw, 3.6rem);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  margin-bottom: 20px;
-}
-.aps-hero__title span { color: transparent; -webkit-text-stroke: 1.5px #fff; }
-.aps-hero__text {
-  font-size: clamp(1rem, 1.5vw, 1.1rem);
-  line-height: 1.8;
-  color: rgba(255, 255, 255, 0.78);
-  margin-bottom: 32px;
-}
-.aps-hero__actions { display: flex; gap: 14px; flex-wrap: wrap; }
 @keyframes apsFadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
-
-.aps-crumbs {
-  list-style: none;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 0.82rem;
-  color: rgba(255, 255, 255, 0.6);
-  margin-bottom: 26px;
-}
-.aps-crumbs a { color: rgba(255, 255, 255, 0.85); text-decoration: none; }
-.aps-crumbs a:hover { color: #fff; }
-.aps-crumbs i { font-size: 0.6rem; }
 
 /* Black stats band */
 .aps-stats {
@@ -271,7 +190,6 @@ body {
 
 @media (max-width: 900px) {
   .aps-section { padding: 76px 0; }
-  .aps-hero__frame { display: none; }
   .aps-stats { grid-template-columns: repeat(2, 1fr); }
   .aps-stat + .aps-stat { border-left: none; }
   .aps-stat:nth-child(even) { border-left: 1px solid rgba(255, 255, 255, 0.14); }
@@ -286,9 +204,6 @@ body {
   .aps-cta__inner { padding: 36px 24px; }
   .aps-cta__actions .aps-btn { flex: 1; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .aps-hero__bg, .aps-hero__inner { animation: none; }
-}
 
 /* ==================================================================
    HEADER
@@ -302,43 +217,6 @@ body {
   font-family: 'Poppins', sans-serif;
 }
 
-.aps-topbar {
-  background: var(--ap-navy);
-  color: rgba(255, 255, 255, 0.7);
-  font-size: 0.8rem;
-  max-height: 40px;
-  overflow: hidden;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-  transition: max-height 0.35s var(--ap-ease), opacity 0.3s ease;
-}
-.aps-header.is-scrolled .aps-topbar { max-height: 0; opacity: 0; }
-
-.aps-topbar__inner {
-  height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-.aps-topbar__info,
-.aps-topbar__links {
-  display: flex;
-  align-items: center;
-  gap: 22px;
-}
-.aps-topbar a,
-.aps-topbar span {
-  color: inherit;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  transition: color 0.2s ease;
-}
-.aps-topbar a:hover { color: #fff; }
-.aps-topbar i { color: var(--ap-blue-light); font-size: 0.78rem; }
-.aps-topbar__links { gap: 16px; }
-
 .aps-bar {
   background: #000;
   backdrop-filter: blur(12px);
@@ -350,14 +228,14 @@ body {
   box-shadow: 0 12px 30px rgba(2, 6, 23, 0.35);
 }
 .aps-bar__inner {
-  height: 76px;
+  height: 81px; /* + 1px border = 82px, main header er moto */
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
   transition: height 0.3s var(--ap-ease);
 }
-.aps-header.is-scrolled .aps-bar__inner { height: 68px; }
+.aps-header.is-scrolled .aps-bar__inner { height: 61px; }
 
 .aps-brand {
   display: flex;
@@ -442,6 +320,40 @@ body {
 .aps-nav__link.is-active::after { transform: scaleX(1); }
 .aps-nav__link.is-active { color: #fff; }
 .aps-nav__cta { padding: 9px 20px; font-size: 0.84rem; }
+.aps-nav__group {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 22px;
+  border-left: 1px solid rgba(255, 255, 255, 0.18);
+  color: #fff;
+  text-decoration: none;
+  line-height: 1.15;
+  transition: opacity 0.2s ease;
+}
+.aps-nav__group img {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+.aps-nav__group span { display: flex; flex-direction: column; font-size: 0.84rem; font-weight: 600; }
+.aps-nav__group small {
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+.aps-nav__group:hover { opacity: 0.8; }
+.aps-nav__link { white-space: nowrap; }
+/* Majhari screen e jayga kom: shudhu Group logo (title e naam) */
+@media (max-width: 1240px) and (min-width: 901px) {
+  .aps-nav { gap: 18px; }
+  .aps-nav__link { padding: 10px 12px; }
+  .aps-nav__group { padding-left: 16px; }
+  .aps-nav__group span { display: none; }
+}
 
 .aps-burger {
   display: none;
@@ -629,9 +541,6 @@ body {
 }
 
 @media (max-width: 900px) {
-  :root { --aps-header-h: 108px; }
-  .aps-topbar__hide-sm { display: none !important; }
-  .aps-bar__inner { height: 68px; }
   /* backdrop-filter fixed drawer er containing block banay, tai mobile e off */
   .aps-bar { backdrop-filter: none; background: var(--ap-navy); }
 
@@ -665,19 +574,33 @@ body {
   .aps-nav__link:hover { background: rgba(255, 255, 255, 0.06); }
   .aps-nav__link.is-active { box-shadow: inset 3px 0 0 var(--ap-blue-light); }
   .aps-burger { position: relative; z-index: 1002; }
+  .aps-nav__group {
+    padding: 14px 16px;
+    border-left: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+}
+
+/* Main header er 768px rule er moto */
+@media (max-width: 768px) {
+  :root { --aps-header-h: 67px; --aps-header-scrolled: 61px; }
+  .aps-bar__inner { height: 66px; }
+  .aps-header.is-scrolled .aps-bar__inner { height: 60px; }
+  .aps-brand__logo { height: 45px; }
+  .aps-header.is-scrolled .aps-brand__logo { height: 40px; }
+  .aps-brand__text strong { font-size: 1.2rem; }
+  .aps-brand__text small { font-size: 0.8rem; }
 }
 
 @media (max-width: 600px) {
-  :root { --aps-header-h: 68px; }
-  .aps-topbar { display: none; }
   .aps-wrap { padding-left: 18px; padding-right: 18px; }
   .aps-brand { gap: 10px; }
-  .aps-brand__logo,
-  .aps-header.is-scrolled .aps-brand__logo { height: 40px; }
-  .aps-brand__text strong,
-  .aps-header.is-scrolled .aps-brand__text strong { font-size: 1.15rem; }
-  .aps-brand__text small,
-  .aps-header.is-scrolled .aps-brand__text small { font-size: 0.8rem; }
+  .aps-brand__logo { height: 40px; }
+  .aps-header.is-scrolled .aps-brand__logo { height: 36px; }
+  .aps-brand__text strong { font-size: 1.05rem; }
+  .aps-header.is-scrolled .aps-brand__text strong { font-size: 0.95rem; }
+  .aps-brand__text small { font-size: 0.72rem; letter-spacing: 0.5px; }
+  .aps-header.is-scrolled .aps-brand__text small { font-size: 0.65rem; }
   .aps-footer__grid { grid-template-columns: 1fr; gap: 36px; padding-top: 56px; }
   .aps-footer__bottom-inner { justify-content: center; text-align: center; }
   .aps-totop { right: 16px; bottom: 16px; }

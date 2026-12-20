@@ -61,10 +61,8 @@ const CONFIG = {
   home: '/cal',
   shortName: 'Convince Apparels',
   contactPath: '/cal/contact',
-  heroImage: IMG('sweater1.jpg'),
-  frame: 'CA',
-  heroTitle: ['Our Apparel', 'Collection'],
-  heroText: 'Discover our comprehensive range of high-quality knitwear, sweaters, vests, and garment accessories',
+  heroSlides: ['appreal.jpg', 'pullovers.jpg', 'sweater2.jpg'],
+  heroSentence: 'We craft sweaters, vests and knitwear that carry comfort into every season',
   categories: CATEGORIES,
   // Home page er product nam -> category
   matchCategory: (name) => {

@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import Base from '../base.jsx';
 import useReveal from '../useReveal.js';
+import HeroSlider from '../../HeroSlider.jsx';
 import '../corporate.css';
 import './sustainability.css';
 
@@ -9,12 +10,6 @@ const IMG = (name) => process.env.PUBLIC_URL + '/images/' + encodeURI(name);
 
 /* Hero er highlight card.
    Convince er nijer verified figure (jemon energy/water saving %) thakle ekhane boshao. */
-const HIGHLIGHTS = [
-  { value: '6', label: 'Certifications & Standards' },
-  { value: 'OCS · RCS', label: 'Certified Sustainable Materials' },
-  { value: 'SGS · OEKO-TEX', label: 'Tested & Certified Trims' },
-];
-
 /* Environment initiatives (structure: etafil.com/sustainability er moto).
    `facts` e real number boshale card hisebe dekhabe, jemon { value: '40%', label: 'Water saved' }. */
 const INITIATIVES = [
@@ -103,32 +98,11 @@ const Sustainability = () => {
   useReveal();
 
   const hero = (
-    <section className="cg-hero su-hero">
-      <img className="cg-hero__bg" src={IMG('sus-hero.jpg')} alt="" aria-hidden="true" />
-      <div className="cg-hero__shade" />
-      <div className="cg-wrap cg-hero__inner">
-        <ol className="cg-crumbs">
-          <li><Link to="/">Home</Link></li>
-          <li><i className="fas fa-chevron-right" /></li>
-          <li>Sustainability</li>
-        </ol>
-        <span className="cg-eyebrow">Conscious Manufacturing</span>
-        <h1 className="cg-hero__title">Products that <span>don&apos;t cost the earth</span></h1>
-        <p className="cg-hero__text">
-          Every product tells a story of responsibility. From coloured yarn to the finished
-          garment, we are redefining what it means to manufacture sustainably, without
-          compromising on strength, colour or quality.
-        </p>
-        <div className="su-hero__stats">
-          {HIGHLIGHTS.map((h) => (
-            <div key={h.label}>
-              <strong>{h.value}</strong>
-              <span>{h.label}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
+    <HeroSlider
+      label="Sustainability"
+      slides={['sus-hero.jpg', 'sus-solar.jpg', 'sus-water.jpg', 'sus-etp.jpg']}
+      sentence="We make products that don't cost the earth, from coloured yarn to the finished garment"
+    />
   );
 
   return (

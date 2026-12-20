@@ -3,6 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import useReveal from '../useReveal.js';
+import HeroSlider from '../../HeroSlider.jsx';
 import './catalog.css';
 
 const COMPANY_EMAIL = 'info@convincebd.com';
@@ -57,7 +58,7 @@ const readInitialCategory = (matchCategory) => {
 
 /*
  * config = {
- *   home, shortName, heroImage, frame, eyebrow, heroTitle: [plain, outlined], heroText,
+ *   home, shortName, heroSlides, heroSentence,
  *   categories: [{ id, name, description, icon, products: [...] }],
  *   matchCategory(nameUpper) -> category id | null,
  *   capabilities: [{ icon, title, text, features }],
@@ -106,29 +107,12 @@ const CatalogPage = ({ Base, config }) => {
     <Base flush>
       <div className="aps-page apr-page">
         {/* ================= HERO ================= */}
-        <section className="aps-hero">
-          <img className="aps-hero__bg" src={config.heroImage} alt="" aria-hidden="true" />
-          <div className="aps-hero__shade" />
-          <div className="aps-hero__frame">{config.frame}</div>
-          <div className="aps-wrap aps-hero__inner">
-            <ol className="aps-crumbs">
-              <li><Link to={config.home}>{config.shortName}</Link></li>
-              <li><i className="fas fa-chevron-right" /></li>
-              <li>Products</li>
-            </ol>
-            <span className="aps-eyebrow">Our Products</span>
-            <h1 className="aps-hero__title">{config.heroTitle[0]} <span>{config.heroTitle[1]}</span></h1>
-            <p className="aps-hero__text">{config.heroText}</p>
-            <div className="aps-hero__actions">
-              <a href="#apr-catalogue" className="aps-btn aps-btn--light">
-                Browse Catalogue <i className="fas fa-arrow-down" />
-              </a>
-              <a href={inquiryUrl} target="_blank" rel="noopener noreferrer" className="aps-btn aps-btn--ghost">
-                <i className="fas fa-envelope" /> Product Inquiry
-              </a>
-            </div>
-          </div>
-        </section>
+        <HeroSlider
+          label={`${config.shortName} products`}
+          slides={config.heroSlides}
+          sentence={config.heroSentence}
+          overlap
+        />
 
         {/* ================= CATEGORY OVERVIEW ================= */}
         <section className="apr-cats">

@@ -1,8 +1,9 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import CclLayout, { ProductCover, TechLogo, ServiceArt, scrollToId } from './CclLayout.jsx';
-import { IMG, CONTACT, TECH, TECH_BY_KEY, PRODUCTS, SERVICES, ENGAGEMENTS, GROUP, projectsFor, productPath, techPath, servicePath } from './computerData.js';
+import { IMG, CONTACT, TECH, TECH_BY_KEY, PRODUCTS, SERVICES, ENGAGEMENTS, projectsFor, productPath, techPath, servicePath } from './computerData.js';
 import Marquee from '../../Marquee.jsx';
+import HeroSlider from '../../HeroSlider.jsx';
 
 /* Figures from the CCL company profile */
 const STATS = [
@@ -24,56 +25,13 @@ const WHY = [
 
 /* Hero slides: each slide = one picture + one message */
 const HERO_SLIDES = [
-  {
-    img: 'ccl-hero-erp.jpg',
-    kicker: 'ERP Solutions',
-    title: 'Every department on',
-    accent: 'one database.',
-    text: 'Convince ERP integrates sales, materials, manufacturing, finance and HR into a single architecture, so you enter data once and act on accurate reports.',
-    cta: { label: 'Explore products', id: 'products' },
-  },
-  {
-    img: 'ccl-hero-people.jpg',
-    kicker: 'Convince HRM Pro',
-    title: 'HR & payroll,',
-    accent: 'accurate and fast.',
-    text: 'Employee database, payroll, recruitment, training, working time and benefits, with performance reviews and statistics built in.',
-    cta: { label: 'See HRM Pro', to: '/ccl/product/hrm' },
-  },
-  {
-    img: 'ccl-hero-code.jpg',
-    kicker: 'Software Solutions',
-    title: 'Bespoke software,',
-    accent: 'built around you.',
-    text: 'From order management systems to specialist research applications, custom-tailored across a broad range of platforms.',
-    cta: { label: 'Software Solutions', to: '/ccl/service/custom' },
-  },
-  {
-    img: 'ccl-hero-cloud.jpg',
-    kicker: 'Web & Internet Solutions',
-    title: 'From a web page to',
-    accent: 'full e-business.',
-    text: 'Internet strategy, creative design and database-driven web applications tailored to your corporate vision.',
-    cta: { label: 'Web Solutions', to: '/ccl/service/web' },
-  },
-  {
-    img: 'ccl-hero-team.jpg',
-    kicker: 'QA Testing',
-    title: 'Complete quality',
-    accent: 'assurance.',
-    text: 'A QA team with over 20,000 hours of external experience, finding weak points before your users do.',
-    cta: { label: 'QA Testing', to: '/ccl/service/qa' },
-  },
-  {
-    img: 'ccl-process.jpg',
-    kicker: 'Consultancy',
-    title: 'On time, within budget,',
-    accent: 'right first time.',
-    text: 'Project management drawn from a wealth of domain experience, guiding every implementation through to go-live.',
-    cta: { label: 'Talk to a consultant', id: 'contact' },
-  },
+  { img: 'ccl-hero-erp.jpg', text: 'We run every department of your business on one database' },
+  { img: 'ccl-hero-people.jpg', text: 'We make HR and payroll accurate, fast and effortless' },
+  { img: 'ccl-hero-code.jpg', text: 'We build bespoke software around the way you work' },
+  { img: 'ccl-hero-cloud.jpg', text: 'We take you from a simple web page to full e-business' },
+  { img: 'ccl-hero-team.jpg', text: 'We find the weak points before your users ever do' },
+  { img: 'ccl-process.jpg', text: 'We deliver on time, within budget and right first time' },
 ];
-const SLIDE_MS = 6500;
 
 /* Delivery lifecycle (accordion) */
 const DELIVERY = [
@@ -283,31 +241,10 @@ const Computer = () => {
   const touchX = useRef(null);
   const n = PRODUCTS.length;
 
-  // Hero picture slider
-  const [slide, setSlide] = useState(0);
-  const [heroPaused, setHeroPaused] = useState(false);
-  const heroTouch = useRef(null);
   const [openStep, setOpenStep] = useState(0);
   const [openFaq, setOpenFaq] = useState(0);
   const [svc, setSvc] = useState(0);
   const pinServices = usePinnedServices();
-
-  useEffect(() => {
-    if (heroPaused) return undefined;
-    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) return undefined;
-    const id = setTimeout(() => setSlide((x) => (x + 1) % HERO_SLIDES.length), SLIDE_MS);
-    return () => clearTimeout(id);
-  }, [slide, heroPaused]);
-
-  const onHeroTouchStart = (e) => { heroTouch.current = e.touches[0].clientX; };
-  const onHeroTouchEnd = (e) => {
-    if (heroTouch.current == null) return;
-    const dx = e.changedTouches[0].clientX - heroTouch.current;
-    const total = HERO_SLIDES.length;
-    if (Math.abs(dx) > 40) setSlide((x) => (dx < 0 ? (x + 1) % total : (x - 1 + total) % total));
-    heroTouch.current = null;
-  };
 
   // Reveal-on-scroll
   useEffect(() => {
@@ -375,73 +312,7 @@ const Computer = () => {
   return (
     <CclLayout>
       {/* ===== Hero: multi-picture slider ===== */}
-      <section
-        className="ccl-hx"
-        onMouseEnter={() => setHeroPaused(true)}
-        onMouseLeave={() => setHeroPaused(false)}
-        onTouchStart={onHeroTouchStart}
-        onTouchEnd={onHeroTouchEnd}
-        aria-roledescription="carousel"
-        aria-label="Convince Computer highlights"
-      >
-        <div className="ccl-hx-media" aria-hidden="true">
-          {HERO_SLIDES.map((s, i) => (
-            <img
-              key={s.img}
-              src={IMG(s.img)}
-              alt=""
-              className={`ccl-hx-img ${i === slide ? 'is-active' : ''}`}
-              loading={i === 0 ? 'eager' : 'lazy'}
-              draggable="false"
-            />
-          ))}
-        </div>
-        <div className="ccl-hx-shade" aria-hidden="true" />
-        <div className="ccl-hero-grid ccl-hx-grid" aria-hidden="true" />
-
-        <div className="ccl-container ccl-hx-inner">
-          <div className="ccl-hx-copy" key={slide} aria-live="polite">
-            <span className="ccl-pill"><span className="ccl-pill-dot" />{HERO_SLIDES[slide].kicker}</span>
-            <h1 className="ccl-hx-title">
-              {HERO_SLIDES[slide].title} <span className="ccl-grad-text">{HERO_SLIDES[slide].accent}</span>
-            </h1>
-            <p className="ccl-hx-lead">{HERO_SLIDES[slide].text}</p>
-            <div className="ccl-hx-actions">
-              {HERO_SLIDES[slide].cta.to ? (
-                <Link to={HERO_SLIDES[slide].cta.to} className="ccl-btn ccl-btn-primary ccl-btn-lg">
-                  {HERO_SLIDES[slide].cta.label} <i className="fas fa-arrow-right" />
-                </Link>
-              ) : (
-                <a href={`#${HERO_SLIDES[slide].cta.id}`} className="ccl-btn ccl-btn-primary ccl-btn-lg" onClick={goTo(HERO_SLIDES[slide].cta.id)}>
-                  {HERO_SLIDES[slide].cta.label} <i className="fas fa-arrow-right" />
-                </a>
-              )}
-              <a href="#contact" className="ccl-btn ccl-btn-ghost ccl-btn-lg" onClick={goTo('contact')}>
-                Talk to an expert
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <div className="ccl-hx-foot">
-          <div className="ccl-container ccl-hx-foot-inner">
-            <div className="ccl-hx-since">
-              <b>Since 2000</b>
-              <span>A Convince Group company</span>
-            </div>
-            <div className="ccl-hx-group">
-              <span className="ccl-trust-label">Powering operations across Convince Group</span>
-              <div className="ccl-trust-items">
-                {GROUP.map((g) => (
-                  <Link key={g.to} to={g.to} className="ccl-trust-item">
-                    <i className={`fas ${g.icon}`} /> {g.name}
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <HeroSlider label="Convince Computer Ltd." slides={HERO_SLIDES} size="full" underHeader wave="#e8f1fb" />
 
       {/* ===== Stats ===== */}
       <section className="ccl-stats">

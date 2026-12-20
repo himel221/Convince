@@ -31,8 +31,7 @@
   overflow-x: clip;
 }
 
-.cg-page *,
-.cg-hero * {
+.cg-page * {
   box-sizing: border-box;
 }
 
@@ -72,8 +71,7 @@
   height: 2px;
   background: currentColor;
 }
-.cg-section--dark .cg-eyebrow,
-.cg-hero .cg-eyebrow { color: rgba(255, 255, 255, 0.75); }
+.cg-section--dark .cg-eyebrow { color: rgba(255, 255, 255, 0.75); }
 
 .cg-title {
   font-size: clamp(1.8rem, 3.4vw, 2.7rem);
@@ -152,114 +150,6 @@
 .cg-btn--ghost { background: transparent; color: #fff; border-color: rgba(255, 255, 255, 0.55); }
 .cg-btn--ghost:hover { background: #fff; color: var(--cg-black); border-color: #fff; }
 
-/* ---------------- Page hero (Base er hero prop) ---------------- */
-.cg-hero {
-  position: relative;
-  width: 100%;
-  min-height: clamp(380px, 52vw, 560px);
-  display: flex;
-  align-items: center;
-  background: var(--cg-black);
-  color: #fff;
-  overflow: hidden;
-  font-family: 'Poppins', sans-serif;
-}
-.cg-hero__bg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: none;
-  transform: scale(1.06);
-  animation: cgHeroZoom 14s ease-out forwards;
-}
-@keyframes cgHeroZoom { to { transform: scale(1); } }
-
-.cg-hero__shade {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(90deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.55) 45%, rgba(0, 0, 0, 0.1) 100%),
-    linear-gradient(0deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0) 45%);
-}
-
-/* Logo er "frame" motif */
-.cg-hero__frame {
-  position: absolute;
-  right: 7%;
-  top: 50%;
-  width: clamp(160px, 22vw, 300px);
-  aspect-ratio: 1;
-  transform: translateY(-50%);
-  border: 2px solid rgba(255, 255, 255, 0.22);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: clamp(3rem, 7vw, 6rem);
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  color: rgba(255, 255, 255, 0.12);
-  pointer-events: none;
-}
-.cg-hero__frame::after {
-  content: '';
-  position: absolute;
-  inset: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.cg-hero__inner {
-  position: relative;
-  z-index: 2;
-  padding-top: 72px;
-  padding-bottom: 72px;
-  animation: cgFadeUp 0.9s var(--cg-ease) both;
-}
-.cg-hero__title {
-  font-size: clamp(2.1rem, 5vw, 3.8rem);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  margin: 0 0 20px;
-  max-width: 760px;
-  color: #fff;
-}
-.cg-hero__title span {
-  color: transparent;
-  -webkit-text-stroke: 1.5px #fff;
-}
-.cg-hero__text {
-  font-size: clamp(1rem, 1.5vw, 1.15rem);
-  line-height: 1.75;
-  color: rgba(255, 255, 255, 0.78);
-  max-width: 600px;
-  margin: 0 0 32px;
-}
-.cg-hero__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-}
-
-.cg-crumbs {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 0.82rem;
-  color: rgba(255, 255, 255, 0.6);
-  margin-bottom: 26px;
-  list-style: none;
-  padding: 0;
-}
-.cg-crumbs a {
-  color: rgba(255, 255, 255, 0.85);
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-.cg-crumbs a:hover { color: #fff; }
-.cg-crumbs i { font-size: 0.6rem; }
-
 @keyframes cgFadeUp {
   from { opacity: 0; transform: translateY(26px); }
   to { opacity: 1; transform: translateY(0); }
@@ -278,7 +168,6 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .cg-reveal { opacity: 1; transform: none; transition: none; }
-  .cg-hero__bg { animation: none; transform: none; }
 }
 
 /* ---------------- Stats band ---------------- */
@@ -371,7 +260,6 @@
   .cg-section { padding: 80px 0; }
   .cg-cta { grid-template-columns: 1fr; padding: 56px 40px; }
   .cg-cta__actions { justify-content: flex-start; }
-  .cg-hero__frame { opacity: 0.6; }
 }
 
 @media (max-width: 768px) {
@@ -381,8 +269,6 @@
   .cg-stats { grid-template-columns: repeat(2, 1fr); }
   .cg-stat:nth-child(2) { border-right: 0; }
   .cg-stat:nth-child(-n+2) { border-bottom: 1px solid var(--cg-line-dark); }
-  .cg-hero__frame { display: none; }
-  .cg-hero { min-height: 420px; }
 }
 
 @media (max-width: 576px) {
@@ -390,8 +276,6 @@
   .cg-section { padding: 56px 0; }
   .cg-cta { padding: 44px 24px; border-radius: 20px; }
   .cg-cta::after { top: 12px; left: 12px; right: 12px; bottom: 12px; }
-  .cg-cta__actions .cg-btn,
-  .cg-hero__actions .cg-btn { flex: 1 1 100%; }
+  .cg-cta__actions .cg-btn { flex: 1 1 100%; }
   .cg-stat { padding: 28px 12px; }
-  .cg-hero__inner { padding-top: 56px; padding-bottom: 56px; }
 }

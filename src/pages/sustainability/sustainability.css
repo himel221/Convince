@@ -5,35 +5,6 @@
    ================================================================== */
 
 /* ---------- Hero stats ---------- */
-.su-hero { min-height: clamp(460px, 60vw, 640px); }
-.su-hero__stats {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  max-width: 720px;
-}
-.su-hero__stats > div {
-  padding: 18px 20px;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  border-radius: var(--cg-radius-sm);
-  background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-}
-.su-hero__stats strong {
-  display: block;
-  font-size: clamp(1.15rem, 2vw, 1.6rem);
-  font-weight: 700;
-  line-height: 1.2;
-  color: #fff;
-  margin-bottom: 6px;
-}
-.su-hero__stats span {
-  font-size: 0.76rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.75);
-}
 
 /* ---------- Intro + quick nav ---------- */
 .su-intro { max-width: 860px; }
@@ -299,7 +270,6 @@
 }
 
 @media (max-width: 768px) {
-  .su-hero__stats { grid-template-columns: 1fr; max-width: 360px; }
   .su-facts { grid-template-columns: 1fr; }
   .su-fact { flex-direction: row; align-items: center; }
 }

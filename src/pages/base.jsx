@@ -202,16 +202,16 @@ const Base = ({ children, hero, flush = false }) => {
                   activeDropdown === 'products' ? 'show' : ''
                 } ${mobileDropdown === 'products' ? 'mobile-show' : ''}`}
               >
-                <Link to="/cal/products" className="dropdown-item" onClick={closeMobileMenu}>
+                <Link to="/products?category=apparels" className="dropdown-item" onClick={closeMobileMenu}>
                   <i className="fas fa-tshirt"></i> Apparel Products
                 </Link>
-                <Link to="/cza/products" className="dropdown-item" onClick={closeMobileMenu}>
+                <Link to="/products?category=zipper" className="dropdown-item" onClick={closeMobileMenu}>
                   <i className="fas fa-grip-lines-vertical"></i> Zipper &amp; Accessories
                 </Link>
-                <Link to="/cdl/products" className="dropdown-item" onClick={closeMobileMenu}>
+                <Link to="/products?category=dyeing" className="dropdown-item" onClick={closeMobileMenu}>
                   <i className="fas fa-palette"></i> Dyeing Products
                 </Link>
-                <Link to="/ccl" className="dropdown-item" onClick={closeMobileMenu}>
+                <Link to="/products?category=software" className="dropdown-item" onClick={closeMobileMenu}>
                   <i className="fas fa-laptop-code"></i> Software Solutions
                 </Link>
               </div>
@@ -359,10 +359,10 @@ const Base = ({ children, hero, flush = false }) => {
           <div className="footer-section">
             <h4>Products</h4>
             <ul className="footer-links">
-              <li><Link to="/cal/products">Apparel Products</Link></li>
-              <li><Link to="/cza/products">Zippers &amp; Accessories</Link></li>
-              <li><Link to="/cdl/products">Dyeing Services</Link></li>
-              <li><Link to="/ccl">Software Solutions</Link></li>
+              <li><Link to="/products?category=apparels">Apparel Products</Link></li>
+              <li><Link to="/products?category=zipper">Zippers &amp; Accessories</Link></li>
+              <li><Link to="/products?category=dyeing">Dyeing Services</Link></li>
+              <li><Link to="/products?category=software">Software Solutions</Link></li>
             </ul>
           </div>
 

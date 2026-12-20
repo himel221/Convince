@@ -1,8 +1,8 @@
 // BuyersPage.jsx - Concern (Apparels / Zipper ...) er shared buyers page
 // Data & text `config` prop theke ashe; `Base` = oi company r header/footer.
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
 import useReveal from '../useReveal.js';
+import HeroSlider from '../../HeroSlider.jsx';
 import './buyers.css';
 
 const fallback = (text) =>
@@ -10,7 +10,7 @@ const fallback = (text) =>
 
 /*
  * config = {
- *   home, shortName, heroImage, frame, heroTitle: [plain, outlined], heroText,
+ *   home, shortName, heroSlides, heroSentence,
  *   buyers, regions, stats, testimonials, benefits, whyImage, whyText,
  *   ctaText, quoteUrl, salesUrl
  * }
@@ -47,29 +47,12 @@ const BuyersPage = ({ Base, config }) => {
     <Base flush>
       <div className="aps-page abr-page">
         {/* ================= HERO ================= */}
-        <section className="aps-hero">
-          <img className="aps-hero__bg" src={config.heroImage} alt="" aria-hidden="true" />
-          <div className="aps-hero__shade" />
-          <div className="aps-hero__frame">{config.frame}</div>
-          <div className="aps-wrap aps-hero__inner">
-            <ol className="aps-crumbs">
-              <li><Link to={config.home}>{config.shortName}</Link></li>
-              <li><i className="fas fa-chevron-right" /></li>
-              <li>Buyers</li>
-            </ol>
-            <span className="aps-eyebrow">Our Buyers</span>
-            <h1 className="aps-hero__title">{config.heroTitle[0]} <span>{config.heroTitle[1]}</span></h1>
-            <p className="aps-hero__text">{config.heroText}</p>
-            <div className="aps-hero__actions">
-              <a href="#abr-partners" className="aps-btn aps-btn--light">
-                Our Partners <i className="fas fa-arrow-down" />
-              </a>
-              <a href={config.quoteUrl} target="_blank" rel="noopener noreferrer" className="aps-btn aps-btn--ghost">
-                Request a Quote
-              </a>
-            </div>
-          </div>
-        </section>
+        <HeroSlider
+          label={`${config.shortName} buyers`}
+          slides={config.heroSlides}
+          sentence={config.heroSentence}
+          wave="#000"
+        />
 
         {/* ================= STATS ================= */}
         <section className="abr-stats-band">

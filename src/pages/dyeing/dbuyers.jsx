@@ -9,7 +9,7 @@ const EMAIL = 'info@convincebd.com';
 const gmail = (subject, body) =>
   `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
-const BUYERS = [
+export const BUYERS = [
   { id: 1, name: 'LERROS', logo: IMG('lerros.jpg'), country: 'Germany', region: 'Europe', partnershipYear: '2015', description: 'Leading fashion retailer in Europe specializing in casual wear' },
   { id: 2, name: 'OVS', logo: IMG('ovs.png'), country: 'Italy', region: 'Europe', partnershipYear: '2016', description: 'Italian retail giant with extensive fashion portfolio' },
   { id: 3, name: "O'STIN", logo: IMG('ostin.jpg'), country: 'Russia', region: 'Europe', partnershipYear: '2018', description: 'Russian fashion manufacturing excellence' },
@@ -90,11 +90,8 @@ Best regards,
 const CONFIG = {
   home: '/cdl',
   shortName: 'Convince Dyeing',
-  heroImage: IMG('yarn.jpg'),
-  frame: 'CD',
-  heroTitle: ['Our Global', 'Dyeing Partners'],
-  heroText:
-    "We take pride in serving some of the world's most prestigious fashion brands and textile companies. Our commitment to color excellence, sustainable dyeing processes, and innovation has earned us the trust of industry leaders across the globe.",
+  heroSlides: ['blended-yarn-dyeing.webp', 'Dyeing1.jpg', 'disperse-dyeing.webp'],
+  heroSentence: 'We are proud to colour the collections of leading global fashion brands',
   buyers: BUYERS,
   regions: ['all', 'Europe'],
   stats: STATS,

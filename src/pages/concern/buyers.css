@@ -17,7 +17,7 @@
 .abr-stats { border-top: none; }
 
 /* ================= PARTNERS ================= */
-#abr-partners { scroll-margin-top: calc(var(--aps-header-h) - 40px); }
+#abr-partners { scroll-margin-top: var(--aps-header-scrolled); }
 .abr-head {
   display: flex;
   justify-content: space-between;
@@ -177,7 +177,7 @@
   gap: 64px;
   align-items: start;
 }
-.abr-why__intro { position: sticky; top: calc(var(--aps-header-h) - 20px); }
+.abr-why__intro { position: sticky; top: calc(var(--aps-header-scrolled) + 26px); }
 .abr-why__img {
   margin-top: 32px;
   border-radius: var(--ap-radius);

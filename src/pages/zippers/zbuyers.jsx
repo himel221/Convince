@@ -5,7 +5,7 @@ import BuyersPage from '../concern/BuyersPage.jsx';
 
 const IMG = (name) => process.env.PUBLIC_URL + '/images/' + name;
 
-const BUYERS = [
+export const BUYERS = [
   { id: 1, name: 'ATLAS', logo: IMG('ATLAS.png'), country: 'Spain', region: 'Europe', partnershipYear: '2015', description: 'Leading fashion retailer in Europe', products: 'Zippers, Elastic, Thread' },
   { id: 2, name: 'BONPRIX', logo: IMG('BONPRIX.png'), country: 'Sweden', region: 'Europe', partnershipYear: '2016', description: 'Scandinavian retail giant', products: 'Full range of accessories' },
   { id: 3, name: 'FIFTY FACTORY', logo: IMG('FIFTY FACTORY.jpg'), country: 'Japan', region: 'Asia', partnershipYear: '2018', description: 'Japanese manufacturing excellence', products: 'Metal Zippers, PVC Sheets' },
@@ -43,11 +43,8 @@ const BENEFITS = [
 const CONFIG = {
   home: '/cza',
   shortName: 'Convince Zipper',
-  heroImage: IMG('2.jpg'),
-  frame: 'CZ',
-  heroTitle: ['Our Global', 'Buyers'],
-  heroText:
-    "We take pride in serving some of the world's most prestigious fashion brands and retailers. Our commitment to quality, reliability, and innovation has earned us the trust of industry leaders across the globe.",
+  heroSlides: ['2.jpg', '1.jpg', 'metal zippers.jpg'],
+  heroSentence: "We are proud to supply the trims behind the world's favourite fashion brands",
   buyers: BUYERS,
   regions: ['all', 'Europe', 'North America', 'Asia'],
   stats: STATS,

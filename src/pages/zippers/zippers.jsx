@@ -2,6 +2,7 @@ import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import Base2 from './base2.jsx';
 import useReveal from '../useReveal.js';
+import HeroSlider from '../../HeroSlider.jsx';
 import '../concern/home.css';
 import Marquee from '../../Marquee.jsx';
 
@@ -125,33 +126,13 @@ const Zippers = () => {
     <Base2 flush>
       <div className="aps-page ap-page">
         {/* ================= HERO ================= */}
-        <section className="ap-hero">
-          <img className="ap-hero__bg" src={IMG('1.jpg')} alt="" aria-hidden="true" />
-          <div className="ap-hero__shade" />
-          <div className="aps-wrap ap-hero__inner">
-            <ol className="ap-crumbs">
-              <li><Link to="/">Convince Group</Link></li>
-              <li><i className="fas fa-chevron-right" /></li>
-              <li>Convince Zipper &amp; Accessories Ltd.</li>
-            </ol>
-            <span className="aps-eyebrow ap-hero__eyebrow">Convince Zipper &amp; Accessories Ltd.</span>
-            <h1 className="ap-hero__title">
-              Leading the Way in <span>Zipper &amp; Accessories</span> Manufacturing
-            </h1>
-            <p className="ap-hero__text">
-              Premium Quality Zippers &amp; Garment Accessories for Global Fashion Leaders.
-            </p>
-            <div className="ap-hero__actions">
-              <Link to="/cza/products" className="aps-btn aps-btn--light">
-                Explore Products <i className="fas fa-arrow-right" />
-              </Link>
-              <Link to="/cza/contact" className="aps-btn aps-btn--ghost">
-                <i className="fas fa-envelope" /> Contact Us
-              </Link>
-            </div>
-          </div>
-
-        </section>
+        <HeroSlider
+          label="Convince Zipper & Accessories Ltd."
+          slides={['1.jpg', 'metal zippers.jpg', '2.jpg', 'drawcord.jpeg']}
+          sentence="We hold global fashion together with zippers and trims made to last"
+          size="full"
+          overlap
+        />
 
         {/* ================= STATS (hero er niche floating card) ================= */}
         <div className="ap-statbar">

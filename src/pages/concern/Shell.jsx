@@ -61,20 +61,6 @@ const Shell = ({ company, children, flush = false }) => {
   return (
     <>
       <header className={`aps-header ${isScrolled ? 'is-scrolled' : ''}`}>
-        {/* Utility bar */}
-        <div className="aps-topbar">
-          <div className="aps-wrap aps-topbar__inner">
-            <div className="aps-topbar__info">
-              <a href="tel:+88029023886"><i className="fas fa-phone" /> +880 2 9023886</a>
-              <a href="mailto:info@convincebd.com"><i className="fas fa-envelope" /> info@convincebd.com</a>
-              <span className="aps-topbar__hide-sm"><i className="fas fa-clock" /> Sat – Thu, 9:00 AM – 6:00 PM</span>
-            </div>
-            <div className="aps-topbar__links">
-              <Link to="/">Convince Group</Link>
-            </div>
-          </div>
-        </div>
-
         {/* Main bar */}
         <div className="aps-bar">
           <div className="aps-wrap aps-bar__inner">
@@ -96,6 +82,11 @@ const Shell = ({ company, children, flush = false }) => {
                   </li>
                 ))}
               </ul>
+              {/* Group er main website e ferar link */}
+              <Link to="/" className="aps-nav__group" title="Go to Convince Group website">
+                <img src={LOGO} alt="" />
+                <span><small>A concern of</small>Convince Group</span>
+              </Link>
               <Link to={company.contactPath} className="aps-btn aps-btn--light aps-nav__cta">
                 Request a Quote <i className="fas fa-arrow-right" />
               </Link>
@@ -155,6 +146,7 @@ const Shell = ({ company, children, flush = false }) => {
           <div className="aps-footer__col">
             <h4>Important Links</h4>
             <ul>
+              <li><Link to="/">Convince Group Home</Link></li>
               <li><Link to="/about">About Us</Link></li>
               <li><Link to="/companies">Our Companies</Link></li>
               <li><Link to="/products">Products</Link></li>

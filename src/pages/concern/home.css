@@ -34,89 +34,6 @@
 }
 .ap-head-split > div { max-width: 640px; }
 
-/* ================= HERO ================= */
-.ap-hero {
-  position: relative;
-  min-height: 640px;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  color: #fff;
-  overflow: hidden;
-  isolation: isolate;
-}
-.ap-hero__bg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: -2;
-  animation: apHeroZoom 18s ease-out both;
-}
-@keyframes apHeroZoom {
-  from { transform: scale(1.12); }
-  to { transform: scale(1); }
-}
-.ap-hero__shade {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    linear-gradient(100deg, rgba(0, 0, 0, 0.94) 0%, rgba(0, 0, 0, 0.78) 45%, rgba(0, 0, 0, 0.35) 100%),
-    linear-gradient(0deg, rgba(0, 0, 0, 0.9) 0%, transparent 40%);
-}
-.ap-hero__inner {
-  padding-top: 90px;
-  /* stats card hero r niche theke upore uthe ashe, tai extra jayga */
-  padding-bottom: calc(60px + var(--ap-statbar-pull, 64px));
-  max-width: 1240px;
-}
-.ap-hero__inner > * { max-width: 680px; }
-
-.ap-crumbs {
-  list-style: none;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 0.82rem;
-  color: rgba(255, 255, 255, 0.6);
-  margin-bottom: 28px;
-}
-.ap-crumbs a { color: rgba(255, 255, 255, 0.85); text-decoration: none; }
-.ap-crumbs a:hover { color: #fff; }
-.ap-crumbs i { font-size: 0.6rem; }
-
-.ap-hero__eyebrow { color: rgba(255, 255, 255, 0.8); }
-.ap-hero__title {
-  font-size: clamp(2.3rem, 5.2vw, 3.9rem);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  margin-bottom: 22px;
-  animation: apFadeUp 0.9s var(--ap-ease) both;
-}
-.ap-hero__title span {
-  color: transparent;
-  -webkit-text-stroke: 1.5px #fff;
-}
-.ap-hero__text {
-  font-size: 1.08rem;
-  line-height: 1.8;
-  color: rgba(255, 255, 255, 0.78);
-  margin-bottom: 34px;
-  animation: apFadeUp 0.9s 0.12s var(--ap-ease) both;
-}
-.ap-hero__actions {
-  display: flex;
-  gap: 14px;
-  flex-wrap: wrap;
-  animation: apFadeUp 0.9s 0.24s var(--ap-ease) both;
-}
-@keyframes apFadeUp {
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: none; }
-}
 
 /* Stats: hero er niche floating card — adha hero r upore, adha niche */
 .ap-statbar {
@@ -904,8 +821,6 @@
 
 @media (max-width: 900px) {
   .ap-section { padding: 76px 0; }
-  .ap-hero { min-height: 0; }
-  .ap-hero__inner { padding-top: 64px; padding-bottom: calc(48px + var(--ap-statbar-pull, 64px)); }
   .ap-stats { grid-template-columns: repeat(2, 1fr); }
   .ap-stat:nth-child(3) { border-left: none; }
   .ap-stat:nth-child(n + 3) { border-top: 1px solid var(--ap-line); }
@@ -940,13 +855,6 @@
   .ap-table-card, .ap-monthly, .ap-linking { padding: 22px 18px; }
   .ap-cta__inner { padding: 36px 24px; }
   .ap-cta__actions .aps-btn { flex: 1; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ap-hero__bg,
-  .ap-hero__title,
-  .ap-hero__text,
-  .ap-hero__actions { animation: none; }
 }
 
 /* ================= SHARED EXTRAS (Zipper / Dyeing home) ================= */

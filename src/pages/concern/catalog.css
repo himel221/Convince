@@ -65,10 +65,10 @@
 .apr-cat.is-active .apr-cat__count { -webkit-text-stroke-color: rgba(255, 255, 255, 0.45); }
 
 /* ================= TOOLBAR ================= */
-.apr-catalogue { scroll-margin-top: calc(var(--aps-header-h) - 40px); padding-top: 80px; }
+.apr-catalogue { scroll-margin-top: var(--aps-header-scrolled); padding-top: 80px; }
 .apr-toolbar {
   position: sticky;
-  top: calc(var(--aps-header-h) - 40px);
+  top: var(--aps-header-scrolled);
   z-index: 20;
   display: flex;
   align-items: center;

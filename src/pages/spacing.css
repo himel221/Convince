@@ -1,0 +1,108 @@
+/* ==================================================================
+   spacing.css — Shob page er section spacing ek jaygay
+   App.js e shob page er PORE import hoy, tai ekhaner value-i final.
+   Beshi / kom gap lagle shudhu niche :root er value bodlalei hobe.
+   ================================================================== */
+:root {
+  --sp-section: clamp(40px, 4.6vw, 60px); /* section er upor-nich padding */
+  --sp-head: clamp(22px, 2.6vw, 34px);    /* heading theke content */
+  --sp-block: clamp(36px, 4.2vw, 56px);   /* ek section er bhitorer duita block */
+  --sp-cols: clamp(28px, 4vw, 52px);      /* pasha-pashi column er gap */
+}
+
+/* ---------- Section ---------- */
+.cg-section,
+.ap-section,
+.aps-section,
+.ac-section,
+.ccl-section { padding-top: var(--sp-section); padding-bottom: var(--sp-section); }
+.cg-section--tight { padding-top: calc(var(--sp-section) * 0.75); padding-bottom: calc(var(--sp-section) * 0.75); }
+/* Duita shada section pashapashi: double gap bad */
+.cg-section:not(.cg-section--alt):not(.cg-section--dark) + .cg-section--tight:not(.cg-section--alt) { padding-top: 0; }
+
+.ap-cta,
+.aps-cta,
+.ac-cta { padding-bottom: var(--sp-section); }
+.ap-cta--spaced,
+.aps-section--dark + .aps-cta { padding-top: var(--sp-section); }
+.apr-catalogue { padding-top: var(--sp-section); }
+
+/* ---------- Heading ---------- */
+.cg-head,
+.hm-glance .cg-head,
+.aps-head,
+.ap-head-split,
+.abr-head,
+.ccl-head { margin-bottom: var(--sp-head); }
+.cg-title { margin-bottom: 12px; }
+
+/* ---------- Section er bhitorer block ---------- */
+.ab-leaders__head,
+.ap-testi-head,
+.ccl-engage { margin-top: var(--sp-block); }
+.ab-vm__grid,
+.ap-4r { margin-bottom: var(--sp-block); }
+.co-flow { margin-bottom: var(--sp-head); }
+.co-profile { padding-top: var(--sp-head); padding-bottom: var(--sp-head); }
+
+/* ---------- Column gap ---------- */
+.hm-intro, .hm-sus, .ab-intro, .ab-csr, .co-profile, .su-init__grid, .su-materials, .ct-faq, .ap-about, .ap-team, .abr-why, .ccl-why-inner, .ccl-contact-inner, .ccl-life, .ccl-faq { gap: var(--sp-cols); }
+
+/* ---------- CTA band / stats ---------- */
+.cg-cta { padding: clamp(32px, 4vw, 52px) clamp(24px, 4.4vw, 60px); }
+.ap-cta__inner, .aps-cta__inner, .ac-cta__inner { padding: clamp(28px, 3.6vw, 44px) clamp(22px, 4.2vw, 56px); }
+.cg-stat, .aps-stat { padding-top: clamp(20px, 2.4vw, 32px); padding-bottom: clamp(20px, 2.4vw, 32px); }
+
+/* ---------- Footer ---------- */
+.aps-footer__grid { padding-top: clamp(36px, 4vw, 52px); padding-bottom: clamp(28px, 3vw, 40px); }
+.ccl-footer { padding-top: clamp(36px, 4vw, 52px); }
+
+/* ==================================================================
+   Responsive fix (shob page)
+   ================================================================== */
+/* CTA card screen er edge e lege jabe na */
+.ap-cta__inner { width: calc(100% - 48px); }
+/* Choto screen e table er jonno pura card chowra hoye kete jeto */
+.ap-capacity__grid > * { min-width: 0; }
+
+@media (max-width: 768px) {
+  .co-table tbody th { display: flex; }
+
+  /* Footer: brand duibar dekhato; link list 2 column e */
+  .footer-logo { display: none; }
+  .footer-container { grid-template-columns: 1fr 1fr; gap: 1.5rem 1rem; }
+  .footer-section:first-child,
+  .footer-section:last-child { grid-column: 1 / -1; }
+  .footer-links li { margin-bottom: 0.4rem; }
+}
+
+@media (max-width: 600px) {
+  .ap-cta__inner { width: calc(100% - 36px); }
+
+  .aps-footer__grid { grid-template-columns: 1fr 1fr; gap: 28px 20px; }
+  .aps-footer__brand,
+  .aps-footer__contact { grid-column: 1 / -1; }
+
+  /* Catalogue / buyer card compact */
+  .apr-grid, .abr-grid, .abr-testis { gap: 16px; }
+  .apr-card__body, .abr-buyer__body { padding: 18px; }
+  .apr-card__body > p, .abr-buyer__body > p { margin-bottom: 14px; }
+  .apr-card__specs { padding: 12px 14px; margin-bottom: 16px; }
+  .abr-buyer__logo { height: 112px; padding: 16px; }
+  .abr-buyer__logo img { max-height: 72px; }
+}
+
+/* Group products: phone e 2 column, details modal e thake */
+@media (max-width: 576px) {
+  .pd-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .pd-card__body { padding: 12px 12px 4px; }
+  .pd-card__cat { font-size: 0.6rem; letter-spacing: 0.06em; margin-bottom: 4px; }
+  .pd-card h3 { font-size: 0.9rem; margin-bottom: 4px; }
+  .pd-card p { font-size: 0.76rem; margin-bottom: 6px; }
+  .pd-chips { display: none; }
+  .pd-card__foot { margin-top: auto; padding: 6px 12px 14px; flex-wrap: wrap; gap: 4px 8px; }
+  .pd-card__details, .pd-card__quote { font-size: 0.74rem; }
+  .pd-card__quote { padding: 7px 12px; }
+  .pd-card__code { top: 8px; left: 8px; font-size: 0.6rem; padding: 4px 7px; }
+  .pd-cat:nth-child(n) { min-height: 300px; }
+}

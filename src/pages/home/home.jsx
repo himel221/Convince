@@ -2,11 +2,16 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Base from '../base.jsx';
 import useReveal from '../useReveal.js';
+import HeroSlider from '../../HeroSlider.jsx';
 import { ALL_PRODUCTS } from '../products/productsData.js';
 import './home.css'; // purono global class (onno page o use kore) - rakha holo
 import '../corporate.css';
 import './home-page.css';
 import Marquee from '../../Marquee.jsx';
+import ChairmanMessage from '../about/ChairmanMessage.jsx';
+import { BUYERS as APPAREL_BUYERS } from '../apparels/abuyers.jsx';
+import { BUYERS as ZIPPER_BUYERS } from '../zippers/zbuyers.jsx';
+import { BUYERS as DYEING_BUYERS } from '../dyeing/dbuyers.jsx';
 
 const IMG = (name) => process.env.PUBLIC_URL + '/images/' + encodeURI(name);
 
@@ -14,50 +19,42 @@ const COMPANIES = [
   {
     no: '01',
     name: 'Convince Apparels Ltd.',
-    short: 'Apparels',
     img: 'sweater1.jpg',
     icon: 'fa-shirt',
     link: '/cal',
-    tagline: 'Export-quality knitwear on fully automated Jacquard machines.',
     desc: 'Sweaters, pullovers, cardigans, ponchos and vests for leading global fashion brands.',
   },
   {
     no: '02',
     name: 'Convince Zipper & Accessories Ltd.',
-    short: 'Zipper & Accessories',
     img: 'zipper.jpg',
     icon: 'fa-grip-lines-vertical',
     link: '/cza',
-    tagline: 'Vislon, nylon and metal zippers certified by SGS and OEKO-TEX.',
     desc: 'Vertically integrated zipper production plus tapes, cords and garment trims.',
   },
   {
     no: '03',
     name: 'Convince Dyeing Industries Ltd.',
-    short: 'Dyeing',
     img: 'dyeing.jpg',
     icon: 'fa-palette',
     link: '/cdl',
-    tagline: 'Vibrant, consistent colour with 40,000 lbs/day capacity.',
     desc: 'Acrylic yarn dyeing backed by a modern laboratory and strict shade control.',
   },
   {
     no: '04',
     name: 'Convince Computer Ltd.',
-    short: 'Computer',
     img: 'CCL.jpg',
     icon: 'fa-laptop-code',
     link: '/ccl',
-    tagline: 'ERP and custom software that runs modern businesses.',
     desc: 'HR, payroll, access control and enterprise solutions for every type of business.',
   },
 ];
 
 const STATS = [
-  { value: 35, suffix: '+', label: 'Years of Excellence', icon: 'fa-award' },
-  { value: 4, suffix: '', label: 'Strategic Units', icon: 'fa-industry' },
-  { value: 25, suffix: '+', label: 'Export Countries', icon: 'fa-earth-asia' },
-  { value: 8000, suffix: '+', label: 'Skilled Employees', icon: 'fa-users' },
+  { value: 35, suffix: '+', label: 'Years of excellence', sub: 'Since 1988' },
+  { value: 4, suffix: '', label: 'Strategic units', sub: 'Apparels · Zippers · Dyeing · ICT' },
+  { value: 25, suffix: '+', label: 'Export countries', sub: 'Global fashion brands' },
+  { value: 8000, suffix: '+', label: 'Skilled employees', sub: 'Across all units' },
 ];
 
 const HIGHLIGHTS = [
@@ -83,6 +80,13 @@ const NEWS = [
 const FEATURED = ['apparels', 'zipper', 'dyeing', 'software']
   .flatMap((id) => ALL_PRODUCTS.filter((p) => p.categoryId === id && p.img).slice(0, 4));
 
+// Shob company er buyer ek shathe - eki brand duibar ashbe na
+const GROUP_BUYERS = [
+  ...APPAREL_BUYERS.map((b) => ({ ...b, link: '/cal/buyers' })),
+  ...ZIPPER_BUYERS.map((b) => ({ ...b, link: '/cza/buyers' })),
+  ...DYEING_BUYERS.map((b) => ({ ...b, link: '/cdl/buyers' })),
+].filter((b, i, all) => all.findIndex((x) => x.name === b.name) === i);
+
 /* Number count-up jokhon screen e ase */
 const CountUp = ({ value, suffix }) => {
   const ref = useRef(null);
@@ -94,14 +98,22 @@ const CountUp = ({ value, suffix }) => {
     const io = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
       io.disconnect();
-      const start = performance.now();
-      const dur = 1600;
-      const tick = (t) => {
-        const p = Math.min(Math.max((t - start) / dur, 0), 1);
-        setN(Math.round(value * (1 - Math.pow(1 - p, 3))));
-        if (p < 1) raf = requestAnimationFrame(tick);
+      const run = () => {
+        const start = performance.now();
+        const dur = 1600;
+        const tick = (t) => {
+          const p = Math.min(Math.max((t - start) / dur, 0), 1);
+          setN(Math.round(value * (1 - Math.pow(1 - p, 3))));
+          if (p < 1) raf = requestAnimationFrame(tick);
+        };
+        raf = requestAnimationFrame(tick);
       };
-      raf = requestAnimationFrame(tick);
+      // Splash (logo page) cholle, ta shesh howar por counting shuru
+      if (document.body.classList.contains('cg-splash-on')) {
+        window.addEventListener('cg:splash-done', run, { once: true });
+      } else {
+        run();
+      }
     }, { threshold: 0.4 });
     io.observe(el);
     return () => { io.disconnect(); cancelAnimationFrame(raf); };
@@ -111,50 +123,44 @@ const CountUp = ({ value, suffix }) => {
 
 const Home = () => {
   useReveal();
-  const [slide, setSlide] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const total = COMPANIES.length;
-
-  useEffect(() => {
-    if (paused) return undefined;
-    const id = setInterval(() => setSlide((s) => (s + 1) % total), 6000);
-    return () => clearInterval(id);
-  }, [paused, total, slide]);
 
   const hero = (
-    <section
-      className="hm-hero"
-      aria-roledescription="carousel"
-      aria-label="Convince Group companies"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-    >
-      {COMPANIES.map((c, i) => (
-        <div key={c.no} className={`hm-slide ${i === slide ? 'is-active' : ''}`} aria-hidden={i !== slide}>
-          <img className="hm-slide__img" src={IMG(c.img)} alt={c.name} />
-          <div className="hm-slide__shade" />
-          <div className="cg-wrap hm-slide__content">
-            <span className="cg-eyebrow">Convince Group · {c.short}</span>
-            <h1 className="hm-slide__title">{c.name}</h1>
-            <p className="hm-slide__text">{c.tagline}</p>
-            <div className="cg-hero__actions">
-              <Link to={c.link} className="cg-btn cg-btn--light" tabIndex={i === slide ? 0 : -1}>
-                Explore Company <i className="fas fa-arrow-right" />
-              </Link>
-              <Link to="/contact" className="cg-btn cg-btn--ghost" tabIndex={i === slide ? 0 : -1}>
-                Contact Us
-              </Link>
-            </div>
-          </div>
-        </div>
-      ))}
-
-    </section>
+    <HeroSlider
+      label="Convince Group"
+      slides={['pullovers.jpg', '1.jpg', 'disperse-dyeing.webp', 'ccl-hero-code.jpg']}
+      eyebrow="Convince Group  ·  Est. 1988"
+      sentence={['Knitwear, trims, dyeing and software.', 'One trusted group.']}
+      lead="Four specialist companies delivering quality to global brands since 1988."
+      actions={(
+        <>
+          <Link to="/companies" className="cg-btn cg-btn--light">
+            Explore Our Companies <i className="fas fa-arrow-right" />
+          </Link>
+          <Link to="/contact" className="cg-btn cg-btn--ghost">Partner With Us</Link>
+        </>
+      )}
+      tags={['Apparels', 'Zippers & Accessories', 'Yarn Dyeing', 'Software']}
+      size="full"
+      wave="#f4f4f4"
+    />
   );
 
   return (
     <Base hero={hero} flush>
       <div className="cg-page hm-page">
+        {/* ---------- At a glance (hero er thik niche) ---------- */}
+        <section className="hm-glance" aria-label="At a glance">
+          <div className="cg-wrap hm-glance__grid">
+            {STATS.map((s, i) => (
+              <div key={s.label} className="hm-glance__stat cg-reveal" style={{ '--cg-delay': `${i * 0.08}s` }}>
+                <div className="hm-glance__num"><CountUp value={s.value} suffix={s.suffix} /></div>
+                <div className="hm-glance__label">{s.label}</div>
+                <div className="hm-glance__sub">{s.sub}</div>
+              </div>
+            ))}
+          </div>
+        </section>
+
         {/* ---------- Welcome / short intro ---------- */}
         <section className="cg-section">
           <div className="cg-wrap hm-intro">
@@ -222,25 +228,6 @@ const Home = () => {
           </div>
         </section>
 
-        {/* ---------- At a glance ---------- */}
-        <section className="cg-section cg-section--dark hm-glance">
-          <div className="cg-wrap">
-            <div className="cg-head cg-head--center cg-reveal">
-              <span className="cg-eyebrow">At a Glance</span>
-              <h2 className="cg-title">Numbers that define us</h2>
-            </div>
-            <div className="cg-stats">
-              {STATS.map((s, i) => (
-                <div key={s.label} className="cg-stat cg-reveal" style={{ '--cg-delay': `${i * 0.1}s` }}>
-                  <i className={`fas ${s.icon} hm-stat__icon`} />
-                  <div className="cg-stat__num"><CountUp value={s.value} suffix={s.suffix} /></div>
-                  <div className="cg-stat__label">{s.label}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
         {/* ---------- Products ---------- */}
         <section className="cg-section hm-products">
           <div className="cg-wrap">
@@ -258,7 +245,7 @@ const Home = () => {
               {[...FEATURED, ...FEATURED].map((p, i) => (
                 <Link
                   key={`${p.code}-${i}`}
-                  to={p.link}
+                  to={`/products?product=${encodeURIComponent(p.code)}`}
                   className="hm-product"
                   aria-hidden={i >= FEATURED.length}
                   tabIndex={i >= FEATURED.length ? -1 : 0}
@@ -273,6 +260,37 @@ const Home = () => {
                 </Link>
               ))}
             </Marquee>
+        </section>
+
+        {/* ---------- Buyers (shob company) ---------- */}
+        <section className="cg-section cg-section--alt hm-buyers">
+          <div className="cg-wrap">
+            <div className="cg-head cg-head--center cg-reveal">
+              <span className="cg-eyebrow">Our Buyers</span>
+              <h2 className="cg-title">Trusted by leading fashion brands</h2>
+            </div>
+          </div>
+          <Marquee className="hm-marquee" trackClassName="hm-marquee__track hm-buyers__track" duration={55} label="Our buyers">
+            {[...GROUP_BUYERS, ...GROUP_BUYERS].map((b, i) => (
+              <Link
+                key={`${b.name}-${i}`}
+                to={b.link}
+                className="hm-buyer"
+                aria-hidden={i >= GROUP_BUYERS.length}
+                tabIndex={i >= GROUP_BUYERS.length ? -1 : 0}
+              >
+                <span className="hm-buyer__logo"><img src={encodeURI(b.logo)} alt="" loading="lazy" /></span>
+                <strong>{b.name}</strong>
+              </Link>
+            ))}
+          </Marquee>
+        </section>
+
+        {/* ---------- Chairman message ---------- */}
+        <section className="cg-section">
+          <div className="cg-wrap">
+            <ChairmanMessage />
+          </div>
         </section>
 
         {/* ---------- Sustainability (short) -> /sustainability ---------- */}

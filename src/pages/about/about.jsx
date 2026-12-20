@@ -2,10 +2,10 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import Base from '../base.jsx';
 import useReveal from '../useReveal.js';
+import HeroSlider from '../../HeroSlider.jsx';
 import './about.css'; // purono global class (companies / home page o use kore) - rakha holo
 import '../corporate.css';
 import './about-page.css';
-import Marquee from '../../Marquee.jsx';
 
 const IMG = (name) => process.env.PUBLIC_URL + '/images/' + name;
 
@@ -39,40 +39,15 @@ const LEADERS = [
   { name: 'Mr. Rashik Alam Chowdhury', role: 'Director', img: 'rashik.jpg' },
 ];
 
-const CLIENTS = [
-  'next.png', 'mango.webp', 'BONPRIX.png', 'ovs.png', 'springfield.jpg', 'lerros.jpg',
-  'oxbow.jpg', 'ostin.jpg', 'smyk.png', 'sergentmajor.png', 'newllok.jpg', 'jf.png',
-  'gj.png', 'la.png', 'londsale.png', 'ATLAS.png',
-];
-
 const About = () => {
   useReveal();
 
   const hero = (
-    <section className="cg-hero">
-      <img className="cg-hero__bg" src={IMG('sweater1.jpg')} alt="" aria-hidden="true" />
-      <div className="cg-hero__shade" />
-      <div className="cg-hero__frame" aria-hidden="true">CG</div>
-      <div className="cg-wrap cg-hero__inner">
-        <ol className="cg-crumbs">
-          <li><Link to="/">Home</Link></li>
-          <li><i className="fas fa-chevron-right" /></li>
-          <li>About Us</li>
-        </ol>
-        <span className="cg-eyebrow">About Convince Group</span>
-        <h1 className="cg-hero__title">Building Excellence <span>Since 1988</span></h1>
-        <p className="cg-hero__text">
-          A diversified industrial conglomerate from Bangladesh, uniting garments, accessories,
-          yarn dyeing and technology to deliver quality the world can rely on.
-        </p>
-        <div className="cg-hero__actions">
-          <a href="#how-we-work" className="cg-btn cg-btn--light">
-            How We Work <i className="fas fa-arrow-right" />
-          </a>
-          <Link to="/contact" className="cg-btn cg-btn--ghost">Get in Touch</Link>
-        </div>
-      </div>
-    </section>
+    <HeroSlider
+      label="About Convince Group"
+      slides={['appreal.jpg', 'blended-yarn-dyeing.webp', 'metal zippers.jpg', 'meeting.jpg']}
+      sentence="Since 1988 we have been building a diversified group the world can rely on for quality"
+    />
   );
 
   return (
@@ -208,36 +183,10 @@ const About = () => {
           </div>
         </section>
 
-        {/* ---------- Leadership message ---------- */}
+        {/* ---------- Leadership ---------- */}
         <section className="cg-section cg-section--alt">
           <div className="cg-wrap">
-            <div className="ab-message cg-reveal">
-              <div className="ab-message__photo">
-                <img src={IMG('rafez.jpg')} alt="Mr. Rafez Alam Chowdhury" />
-              </div>
-              <div className="ab-message__body">
-                <span className="cg-eyebrow">Message from the Chairman</span>
-                <i className="fas fa-quote-left ab-message__quote" />
-                <p>
-                  As we navigate an era of unprecedented technological advancement and global
-                  change, our commitment to excellence remains unwavering. At Convince Group, we
-                  believe true success comes from creating lasting value for our clients, our
-                  people and the communities we serve.
-                </p>
-                <p>
-                  Our journey has been marked by continuous growth, innovation and the trust of our
-                  valued clients. I am immensely proud of our team&apos;s dedication. As we look to
-                  the future, we remain committed to pushing boundaries and turning possibilities
-                  into realities. I invite you to join us on this journey.
-                </p>
-                <div className="ab-message__sign">
-                  <strong>Rafez Alam Chowdhury</strong>
-                  <span>Chairman &amp; Managing Director, Convince Group</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="cg-head cg-head--center ab-leaders__head cg-reveal">
+            <div className="cg-head cg-head--center cg-reveal">
               <span className="cg-eyebrow">Leadership</span>
               <h2 className="cg-title">The people behind Convince</h2>
             </div>
@@ -253,23 +202,6 @@ const About = () => {
               ))}
             </div>
           </div>
-        </section>
-
-        {/* ---------- Clients ---------- */}
-        <section className="cg-section ab-clients">
-          <div className="cg-wrap">
-            <div className="cg-head cg-head--center cg-reveal">
-              <span className="cg-eyebrow">Our Clients</span>
-              <h2 className="cg-title">Trusted by global brands</h2>
-            </div>
-          </div>
-          <Marquee className="ab-marquee" trackClassName="ab-marquee__track" duration={45} label="Client brands">
-              {[...CLIENTS, ...CLIENTS].map((logo, i) => (
-                <div key={`${logo}-${i}`} className="ab-marquee__item" aria-hidden={i >= CLIENTS.length}>
-                  <img src={IMG(logo)} alt={i < CLIENTS.length ? logo.split('.')[0] : ''} loading="lazy" />
-                </div>
-              ))}
-            </Marquee>
         </section>
 
         {/* ---------- CTA ---------- */}

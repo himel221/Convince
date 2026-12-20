@@ -1,8 +1,9 @@
 // Products.jsx - Convince Group product catalogue (monochrome corporate theme)
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import Base from '../base.jsx';
 import useReveal from '../useReveal.js';
+import HeroSlider from '../../HeroSlider.jsx';
 import { CATEGORIES, ALL_PRODUCTS, IMG, quoteUrl } from './productsData.js';
 import './products.css'; // purono global class (zproducts page o use kore) - rakha holo
 import '../corporate.css';
@@ -30,6 +31,7 @@ const Products = () => {
   const [query, setQuery] = useState('');
   const [selected, setSelected] = useState(null);
   const catalogRef = useRef(null);
+  const location = useLocation();
 
   const counts = useMemo(() => {
     const c = { all: ALL_PRODUCTS.length };
@@ -73,34 +75,37 @@ const Products = () => {
     }
   };
 
+  // URL theke: /products?category=zipper (oi category filter) ba /products?product=CODE (details modal)
+  // - company page e na giye ei page ei dekhano hoy
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const cat = params.get('category');
+    const code = params.get('product');
+    if (code) {
+      const product = ALL_PRODUCTS.find((p) => p.code === code);
+      if (product) {
+        setActive(product.categoryId);
+        setQuery('');
+        setSelected(product);
+      }
+    } else if (cat && CATEGORIES.some((c) => c.id === cat)) {
+      const t = setTimeout(() => browseCategory(cat), 50);
+      return () => clearTimeout(t);
+    }
+    return undefined;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [location.key, location.search]);
+
   const openQuote = (product) => window.open(quoteUrl(product), '_blank', 'noopener,noreferrer');
 
   const activeCategory = CATEGORIES.find((c) => c.id === active);
 
   const hero = (
-    <section className="cg-hero pd-hero">
-      <img className="cg-hero__bg" src={IMG('sweater2.jpg')} alt="" aria-hidden="true" />
-      <div className="cg-hero__shade" />
-      <div className="cg-hero__frame" aria-hidden="true">CG</div>
-      <div className="cg-wrap cg-hero__inner">
-        <ol className="cg-crumbs">
-          <li><Link to="/">Home</Link></li>
-          <li><i className="fas fa-chevron-right" /></li>
-          <li>Products</li>
-        </ol>
-        <span className="cg-eyebrow">Our Products</span>
-        <h1 className="cg-hero__title">Quality Products, <span>Crafted for the World</span></h1>
-        <p className="cg-hero__text">
-          From knitwear and zippers to dyeing and enterprise software, explore the complete
-          range made by the companies of Convince Group.
-        </p>
-        <div className="pd-hero__chips">
-          <span><strong>{ALL_PRODUCTS.length}+</strong> Products</span>
-          <span><strong>{CATEGORIES.length}</strong> Categories</span>
-          <span><strong>25+</strong> Export Countries</span>
-        </div>
-      </div>
-    </section>
+    <HeroSlider
+      label="Our products"
+      slides={['sweater2.jpg', 'metal zippers.jpg', 'disperse-dyeing.webp', 'ccl-hero-erp.jpg']}
+      sentence="From knitwear and zippers to dyeing and software, we craft quality for the world"
+    />
   );
 
   return (
@@ -113,7 +118,7 @@ const Products = () => {
               <div>
                 <span className="cg-eyebrow">Categories</span>
                 <h2 className="cg-title">Four industries, one trusted source</h2>
-                <p className="cg-lead">Choose a category to browse its products, or visit the company page for full details.</p>
+                <p className="cg-lead">Choose a category to browse its products and view full details right here.</p>
               </div>
             </div>
 
@@ -130,9 +135,6 @@ const Products = () => {
                       <button type="button" className="cg-btn cg-btn--light" onClick={() => browseCategory(cat.id)}>
                         Browse <i className="fas fa-arrow-down" />
                       </button>
-                      <Link to={cat.link} className="pd-cat__link">
-                        Company page <i className="fas fa-arrow-right" />
-                      </Link>
                     </div>
                   </div>
                 </article>
@@ -310,9 +312,9 @@ const Products = () => {
                 <button type="button" className="cg-btn cg-btn--dark" onClick={() => openQuote(selected)}>
                   Request Quote <i className="fas fa-arrow-right" />
                 </button>
-                <Link to={selected.link} className="cg-btn cg-btn--outline" onClick={() => setSelected(null)}>
-                  Learn More
-                </Link>
+                <button type="button" className="cg-btn cg-btn--outline" onClick={() => setSelected(null)}>
+                  Close
+                </button>
               </div>
             </div>
           </div>

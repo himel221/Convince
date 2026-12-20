@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Base from '../base.jsx';
 import useReveal from '../useReveal.js';
+import HeroSlider from '../../HeroSlider.jsx';
 import { CONTACT as CCL_CONTACT } from '../computer/computerData.js';
 import './contact.css'; // purono style - rakha holo (global class)
 import '../corporate.css';
@@ -131,31 +132,12 @@ const Contact = () => {
   };
 
   const hero = (
-    <section className="cg-hero ct-hero">
-      <img className="cg-hero__bg" src={IMG('contact-hero.jpg')} alt="" aria-hidden="true" />
-      <div className="cg-hero__shade" />
-      <div className="cg-wrap cg-hero__inner">
-        <ol className="cg-crumbs">
-          <li><Link to="/">Home</Link></li>
-          <li><i className="fas fa-chevron-right" /></li>
-          <li>Contact Us</li>
-        </ol>
-        <span className="cg-eyebrow">Contact Us</span>
-        <h1 className="cg-hero__title">Let&apos;s Start a <span>Conversation</span></h1>
-        <p className="cg-hero__text">
-          Sourcing, partnerships, software or careers. Tell us what you need and the right
-          team at Convince Group will get back to you within one business day.
-        </p>
-        <div className="cg-hero__actions">
-          <a href="#contact-form" className="cg-btn cg-btn--light">
-            Send a Message <i className="fas fa-arrow-right" />
-          </a>
-          <a href={telHref(INFO.phones[0])} className="cg-btn cg-btn--ghost">
-            <i className="fas fa-phone" /> Call Us
-          </a>
-        </div>
-      </div>
-    </section>
+    <HeroSlider
+      label="Contact Convince Group"
+      slides={['contact-hero.jpg', 'ccl-hero-people.jpg', 'tshirt2.jpg']}
+      sentence="Tell us what you need and the right team will be with you within one business day"
+      overlap
+    />
   );
 
   return (

@@ -2,6 +2,8 @@ import { useEffect } from 'react';
 import { Routes, Route, Navigate, useLocation, useParams } from 'react-router-dom';
 import JustifyText from './JustifyText.js';
 import PageMeta from './PageMeta.js';
+import Splash from './Splash.jsx';
+import PageTransition, { usePageTransition } from './PageTransition.jsx';
 import Home from './pages/home/home.jsx';
 import About from './pages/about/about.jsx';
 import Companies from './pages/company/companies.jsx';
@@ -25,6 +27,7 @@ import ComputerProduct from './pages/computer/computerProduct.jsx';
 import ComputerTech from './pages/computer/computerTech.jsx';
 import ComputerService from './pages/computer/computerService.jsx';
 import ComputerAbout from './pages/computer/computerAbout.jsx';
+import './pages/spacing.css'; // shob page CSS er pore thakte hobe
 
 // Purono company URL -> notun company-code URL (cal / cza / cdl)
 const LEGACY_PATHS = {
@@ -42,9 +45,8 @@ const LEGACY_PATHS = {
   '/dcontact': '/cdl/contact',
 };
 
-// Page change hole top e scroll kore
-function ScrollToTop() {
-  const { pathname } = useLocation();
+// Page change hole top e scroll kore (transition er window bondho thakar somoy)
+function ScrollToTop({ pathname }) {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
@@ -59,12 +61,16 @@ function LegacyCcl({ kind }) {
 }
 
 function App() {
+  // shown = je page ta ekhon dekhano hocche; window bondho hole notun page e bodlay
+  const { shown, stage, target } = usePageTransition();
   return (
     <>
-    <ScrollToTop />
+    <Splash />
+    <PageTransition stage={stage} target={target} />
+    <ScrollToTop pathname={shown.pathname} />
     <JustifyText />
     <PageMeta />
-    <Routes>
+    <Routes location={shown}>
       <Route path="/" element={<Home />} />
       <Route path="/home" element={<Home />} />
       <Route path="/about" element={<About />} />
