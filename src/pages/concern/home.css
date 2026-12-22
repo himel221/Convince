@@ -936,3 +936,12 @@
 .ap-capgrid--3 { grid-template-columns: repeat(3, 1fr); }
 @media (max-width: 900px) { .ap-capgrid--3 { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 600px) { .ap-capgrid--3 { grid-template-columns: 1fr; } }
+
+/* Sustainability page: group initiative card gulo link (card er moto dekhay) */
+.ap-sus__card { text-decoration: none; color: inherit; }
+.ap-sus__card .ap-4r__tag i { font-size: 0.7em; margin-left: 4px; }
+
+/* 4R card grid: 3 column variant (zipper sustainability practice) + section er shesh e faka na */
+.ap-4r--3 { grid-template-columns: repeat(3, 1fr); margin-bottom: 0; }
+@media (max-width: 1024px) { .ap-4r--3 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 576px) { .ap-4r--3 { grid-template-columns: 1fr; } }

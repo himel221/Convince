@@ -1,5 +1,6 @@
 // zproducts.jsx - Convince Zipper & Accessories products (shared CatalogPage + zipper data)
 import React from 'react';
+import { Link } from 'react-router-dom';
 import Base2 from './base2.jsx';
 import CatalogPage from '../concern/CatalogPage.jsx';
 
@@ -78,6 +79,21 @@ const CONFIG = {
   contactPath: '/cza/contact',
   heroSlides: ['metal zippers.jpg', 'elastic.jpg', 'drawcord.jpeg', '1.jpg'],
   heroSentence: 'We make every zipper, tape and cord your garment needs under one roof',
+  // Convince Group er hero design
+  hero: {
+    eyebrow: 'Products  ·  Convince Zipper & Accessories',
+    sentence: ['Every zipper, tape and cord', 'your garment needs.'],
+    lead: 'Browse our zippers and garment accessories, or request a quote for your next order.',
+    actions: (
+      <>
+        <a href="#apr-catalogue" className="cg-btn cg-btn--light">
+          Browse Catalogue <i className="fas fa-arrow-down" />
+        </a>
+        <Link to="/cza/contact" className="cg-btn cg-btn--ghost">Request a Quote</Link>
+      </>
+    ),
+    tags: ['Vislon', 'Nylon', 'Metal', 'Tapes & Cords'],
+  },
   categories: CATEGORIES,
   matchCategory: (name) => (KEYWORDS.find(([k]) => name.includes(k)) || [])[1] || null,
   capabilities: CAPABILITIES,

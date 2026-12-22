@@ -14,7 +14,7 @@ export const BRANDS = [
   { id: 'cdl', prefix: '/cdl', name: 'Convince Dyeing Industries', legal: 'Limited', mark: 'CDL', logo: null, tag: 'Acrylic Yarn Dyeing · Lab' },
   { id: 'ccl', prefix: '/ccl', name: 'Convince Computer', legal: 'Limited', mark: 'CCL', logo: IMG('ccl-logo.png'), light: true, tag: 'ERP · HRM · Enterprise Software' },
 ];
-export const GROUP = { id: 'group', name: 'Convince', legal: 'Group', logo: GROUP_LOGO, tag: 'Apparels · Zippers · Dyeing · Technology', isGroup: true };
+export const GROUP = { id: 'group', name: 'Convince', legal: 'Group', logo: IMG('cg-blue.png'), tag: 'Apparels · Zippers · Dyeing · Technology', isGroup: true };
 
 export const brandOf = (pathname) =>
   BRANDS.find((b) => pathname === b.prefix || pathname.startsWith(`${b.prefix}/`)) || GROUP;

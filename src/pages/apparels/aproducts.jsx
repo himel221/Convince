@@ -1,5 +1,6 @@
 // aproducts.jsx - Convince Apparels products (shared CatalogPage + apparels data)
 import React from 'react';
+import { Link } from 'react-router-dom';
 import Base from './base1.jsx';
 import CatalogPage from '../concern/CatalogPage.jsx';
 
@@ -63,6 +64,21 @@ const CONFIG = {
   contactPath: '/cal/contact',
   heroSlides: ['appreal.jpg', 'pullovers.jpg', 'sweater2.jpg'],
   heroSentence: 'We craft sweaters, vests and knitwear that carry comfort into every season',
+  // Convince Group er hero design
+  hero: {
+    eyebrow: 'Products  ·  Convince Apparels',
+    sentence: ['Sweaters, vests and knitwear,', 'crafted for every season.'],
+    lead: 'Browse our full apparel range, or request a quote for your next collection.',
+    actions: (
+      <>
+        <a href="#apr-catalogue" className="cg-btn cg-btn--light">
+          Browse Catalogue <i className="fas fa-arrow-down" />
+        </a>
+        <Link to="/cal/contact" className="cg-btn cg-btn--ghost">Request a Quote</Link>
+      </>
+    ),
+    tags: ['Sweaters', 'Vests', 'Knitwear'],
+  },
   categories: CATEGORIES,
   // Home page er product nam -> category
   matchCategory: (name) => {

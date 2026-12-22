@@ -1,5 +1,6 @@
 // dproducts.jsx - Convince Dyeing services (shared CatalogPage + dyeing data)
 import React from 'react';
+import { Link } from 'react-router-dom';
 import Base3 from './base3.jsx';
 import CatalogPage from '../concern/CatalogPage.jsx';
 
@@ -77,6 +78,21 @@ const CONFIG = {
   contactPath: '/cdl/contact',
   heroSlides: ['disperse-dyeing.webp', 'Dyeing1.jpg', 'germents.jpg'],
   heroSentence: 'We dye yarn, fabric and garments with care for both colour and environment',
+  // Convince Group er hero design
+  hero: {
+    eyebrow: 'Services  ·  Convince Dyeing Industries',
+    sentence: ['Yarn, fabric and garment dyeing,', 'with care for colour and environment.'],
+    lead: 'Browse our dyeing and finishing services, or request a quote for your next order.',
+    actions: (
+      <>
+        <a href="#apr-catalogue" className="cg-btn cg-btn--light">
+          Browse Services <i className="fas fa-arrow-down" />
+        </a>
+        <Link to="/cdl/contact" className="cg-btn cg-btn--ghost">Request a Quote</Link>
+      </>
+    ),
+    tags: ['Yarn Dyeing', 'Fabric Dyeing', 'Garment Dyeing'],
+  },
   categories: CATEGORIES,
   matchCategory: (name) => (KEYWORDS.find(([k]) => name.includes(k)) || [])[1] || null,
   capabilities: CAPABILITIES,

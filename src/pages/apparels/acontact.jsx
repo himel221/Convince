@@ -9,6 +9,21 @@ const CONFIG = {
   subjectTag: 'Convince Apparels',
   heroSlides: ['contact-hero.jpg', 'pullovers.jpg', 'tshirt2.jpg'],
   heroSentence: "Let's create your next knitwear collection together",
+  // Convince Group er hero design
+  hero: {
+    eyebrow: 'Contact  ·  Convince Apparels',
+    sentence: ["Let's create your next", 'knitwear collection together.'],
+    lead: 'Tell us about your order and our merchandising team will get back to you.',
+    actions: (
+      <>
+        <a href="#ac-form" className="cg-btn cg-btn--light">
+          Send a Message <i className="fas fa-arrow-down" />
+        </a>
+        <a href="mailto:info@convincebd.com" className="cg-btn cg-btn--ghost">Email Us</a>
+      </>
+    ),
+    tags: ['Mirpur, Dhaka', 'Sat – Thu', 'Reply within 24 hours'],
+  },
   tagline: 'Leading Manufacturer & Exporter of Premium Apparel Products',
   specialty: 'Excellence in Knitwear, Sweaters, Vests & Garment Accessories',
   ctaText: "Let's discuss how we can help with your apparel manufacturing needs",

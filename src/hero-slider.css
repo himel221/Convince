@@ -8,7 +8,7 @@
   align-items: center;
   overflow: hidden;
   isolation: isolate;
-  background: #000;
+  background: var(--cg-black, #000);
   color: #fff;
   font-family: 'Poppins', sans-serif;
 }
@@ -30,7 +30,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(90deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.46) 48%, rgba(0, 0, 0, 0.08) 100%);
+  background: linear-gradient(90deg, rgba(var(--cg-shade, 0, 0, 0), 0.72) 0%, rgba(var(--cg-shade, 0, 0, 0), 0.46) 48%, rgba(var(--cg-shade, 0, 0, 0), 0.08) 100%);
 }
 
 /* ---------- Curtain: 5 ta fali, purono ta thele notun ta ashe ---------- */
@@ -55,7 +55,8 @@
 @keyframes hsFade { from { opacity: 0; } to { opacity: 1; } }
 /* Chobi dhire dhire ektu zoom hoy (corporate "Ken Burns" effect) */
 /* Curtain (0.8s) shesh howar por shuru, jate curtain soranor somoy chobi lafay na */
-.hs__img--zoom { animation: hsZoom 5.2s 0.8s ease-out both; transform-origin: 60% 50%; }
+/* Zoom er somoy = chobi bodlanor somoy + 1s (--hs-zoom, HeroSlider theke) */
+.hs__img--zoom { animation: hsZoom var(--hs-zoom, 5.2s) 0.8s ease-out both; transform-origin: 60% 50%; }
 @keyframes hsZoom { from { transform: scale(1); } to { transform: scale(1.07); } }
 body.cg-splash-on .hs__img--zoom { animation-play-state: paused; }
 /* Purono chobi ta jei zoom e chilo shei zoom e-i curtain e thake */
@@ -174,7 +175,7 @@ body.cg-splash-on .hs__line-in { animation-play-state: paused; }
 }
 /* Beshi lekha thakle bam dik ektu beshi gaRho, jate porte shubidha hoy */
 .hs--rich .hs__shade {
-  background: linear-gradient(90deg, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.74) 38%, rgba(0, 0, 0, 0.3) 70%, rgba(0, 0, 0, 0.12) 100%);
+  background: linear-gradient(90deg, rgba(var(--cg-shade, 0, 0, 0), 0.88) 0%, rgba(var(--cg-shade, 0, 0, 0), 0.74) 38%, rgba(var(--cg-shade, 0, 0, 0), 0.3) 70%, rgba(var(--cg-shade, 0, 0, 0), 0.12) 100%);
 }
 body.cg-splash-on .hs__lead,
 body.cg-splash-on .hs__actions,
@@ -218,7 +219,7 @@ body.cg-splash-on .hs__media { animation-play-state: paused; }
   .hs__eyebrow { margin-bottom: 14px; font-size: 0.7rem; letter-spacing: 0.22em; }
   /* Chhoto screen e justify korle shobder majhe boro faka hoy */
   .hs__lead { margin-top: 14px; font-size: 0.92rem; line-height: 1.65; text-align: left !important; }
-  .hs--rich .hs__shade { background: linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.72) 100%); }
+  .hs--rich .hs__shade { background: linear-gradient(180deg, rgba(var(--cg-shade, 0, 0, 0), 0.55) 0%, rgba(var(--cg-shade, 0, 0, 0), 0.72) 100%); }
   .hs__actions { margin-top: 24px; gap: 10px; }
   .hs__actions .cg-btn { padding: 12px 22px; font-size: 0.88rem; }
   .hs__tags { display: none; }

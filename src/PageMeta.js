@@ -25,16 +25,22 @@ const PAGES = [
   ['/contact', `Contact Us | ${GROUP}`, ICON_GROUP],
 
   ['/cal', APPARELS, ICON_GROUP],
+  ['/cal/about', `About Us | ${APPARELS}`, ICON_GROUP],
+  ['/cal/sustainability', `Sustainability | ${APPARELS}`, ICON_GROUP],
   ['/cal/products', `Products | ${APPARELS}`, ICON_GROUP],
   ['/cal/buyers', `Buyers | ${APPARELS}`, ICON_GROUP],
   ['/cal/contact', `Contact | ${APPARELS}`, ICON_GROUP],
 
   ['/cza', ZIPPER, ICON_GROUP],
+  ['/cza/about', `About Us | ${ZIPPER}`, ICON_GROUP],
+  ['/cza/sustainability', `Sustainability | ${ZIPPER}`, ICON_GROUP],
   ['/cza/products', `Products | ${ZIPPER}`, ICON_GROUP],
   ['/cza/buyers', `Buyers | ${ZIPPER}`, ICON_GROUP],
   ['/cza/contact', `Contact | ${ZIPPER}`, ICON_GROUP],
 
   ['/cdl', DYEING, ICON_GROUP],
+  ['/cdl/about', `About Us | ${DYEING}`, ICON_GROUP],
+  ['/cdl/sustainability', `Sustainability | ${DYEING}`, ICON_GROUP],
   ['/cdl/products', `Products | ${DYEING}`, ICON_GROUP],
   ['/cdl/buyers', `Buyers | ${DYEING}`, ICON_GROUP],
   ['/cdl/contact', `Contact | ${DYEING}`, ICON_GROUP],

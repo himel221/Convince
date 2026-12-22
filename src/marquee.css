@@ -7,7 +7,7 @@
 
 .mq {
   position: relative;
-  --mq-accent: #000;
+  --mq-accent: var(--cg-black, #000);
   --mq-accent-ink: #fff;
 }
 
@@ -37,9 +37,9 @@
   height: 46px;
   margin-top: -23px;
   border-radius: 50%;
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(var(--cg-shade, 0, 0, 0), 0.08);
   background: #fff;
-  color: #000;
+  color: var(--cg-black, #000);
   display: grid;
   place-items: center;
   font-size: 0.9rem;

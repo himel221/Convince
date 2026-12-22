@@ -3,9 +3,9 @@
 import React, { useState } from 'react';
 import useReveal from '../useReveal.js';
 import HeroSlider from '../../HeroSlider.jsx';
+import '../reveal.css';
 import './contact.css';
 
-const IMG = (name) => process.env.PUBLIC_URL + '/images/' + name;
 
 const INFO = {
   address: 'Plot# 68-71, Block# K, Rupnagar, Section: 2, Mirpur, Dhaka-1216',
@@ -13,23 +13,6 @@ const INFO = {
   fax: '880-2-9010401',
   email: 'info@convincebd.com',
 };
-
-const PEOPLE = [
-  {
-    name: 'Mr. Rafez Alam Chowdhury',
-    role: 'Managing Director',
-    img: 'rafez.jpg',
-    cell: '+88 01780 154949',
-    email: 'info@convincebd.com',
-  },
-  {
-    name: 'Rashik Alam Chowdhury',
-    role: 'Director',
-    img: 'rashik.jpg',
-    cell: '+88 01780 154949',
-    email: 'info@convincebd.com',
-  },
-];
 
 const HOURS = [
   { icon: 'fa-clock', title: 'Saturday - Thursday', text: '9:00 AM - 6:00 PM' },
@@ -88,12 +71,14 @@ const ContactPage = ({ Base, config }) => {
 
   return (
     <Base flush>
-      <div className="aps-page ac-page">
+      <div className={`aps-page ac-page ${config.hero ? 'rv-page' : ''}`}>
         {/* ================= HERO ================= */}
         <HeroSlider
           label={`Contact ${config.shortName}`}
           slides={config.heroSlides}
           sentence={config.heroSentence}
+          // config.hero thakle Convince Group er hero design (eyebrow, 2 line, lead, button, tags)
+          {...(config.hero ? { size: 'full', interval: 3000, ...config.hero } : {})}
           overlap
         />
 
@@ -231,39 +216,6 @@ const ContactPage = ({ Base, config }) => {
                 ))}
               </div>
             </aside>
-          </div>
-        </section>
-
-        {/* ================= KEY PEOPLE ================= */}
-        <section className="ac-section ac-section--alt">
-          <div className="aps-wrap">
-            <div className="aps-head aps-head--center cg-reveal">
-              <span className="aps-eyebrow">Key Contacts</span>
-              <h2 className="aps-title">Talk directly to our leadership</h2>
-            </div>
-            <div className="ac-people">
-              {PEOPLE.map((p, i) => (
-                <article key={p.name} className="ac-person cg-reveal" style={{ '--cg-delay': `${i * 0.1}s` }}>
-                  <div className="ac-person__img">
-                    <img
-                      src={IMG(p.img)}
-                      alt={p.name}
-                      loading="lazy"
-                      onError={(e) => {
-                        e.currentTarget.onerror = null;
-                        e.currentTarget.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(p.name)}&size=300&background=0b1120&color=fff&bold=true`;
-                      }}
-                    />
-                  </div>
-                  <div className="ac-person__body">
-                    <span className="ac-person__role">{p.role}</span>
-                    <h3>{p.name}</h3>
-                    <a href={`tel:${p.cell.replace(/\s/g, '')}`}><i className="fas fa-mobile-alt" /> {p.cell}</a>
-                    <a href={`mailto:${p.email}`}><i className="fas fa-envelope" /> {p.email}</a>
-                  </div>
-                </article>
-              ))}
-            </div>
           </div>
         </section>
 

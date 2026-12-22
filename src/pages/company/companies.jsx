@@ -1,143 +1,162 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Base from '../base.jsx';
 import useReveal from '../useReveal.js';
 import HeroSlider from '../../HeroSlider.jsx';
-import { CATEGORIES, IMG } from '../products/productsData.js';
+import { IMG } from '../products/productsData.js';
+import { COMPANIES } from './companiesData.js';
 import './companies.css'; // purono global class - rakha holo
 import '../corporate.css';
 import './companies-page.css';
+import '../reveal.css';
 
-const COMPANIES = [
-  {
-    id: 'apparels',
-    no: '01',
-    name: 'Convince Apparels Ltd.',
-    short: 'Apparels',
-    icon: 'fa-shirt',
-    img: 'sweater1.jpg',
-    category: 'apparels',
-    link: '/cal',
-    contact: '/cal/contact',
-    focus: 'Knitwear manufacturing',
-    headline: 'Export-oriented knitwear, built on automation',
-    description:
-      'A fully automated, Jacquard-based ready-made garments unit producing 100% export-oriented sweaters, pullovers, zipper and button cardigans, ponchos and vests for international fashion brands.',
-    metrics: [
-      { label: 'Established', value: '1988' },
-      { label: 'Employees', value: '3,500+' },
-      { label: 'Capacity', value: '1.5M units/month' },
-    ],
-    specialties: ['Sweaters', 'Cardigans', 'Pullovers', 'Ponchos', 'Vests'],
-  },
-  {
-    id: 'zipper',
-    no: '02',
-    name: 'Convince Zipper & Accessories Ltd.',
-    short: 'Zipper & Accessories',
-    icon: 'fa-grip-lines-vertical',
-    img: 'zipper.jpg',
-    category: 'zipper',
-    link: '/cza',
-    contact: '/cza/contact',
-    focus: 'Zippers & garment trims',
-    headline: 'Certified zippers and trims, made in-house',
-    description:
-      'A vertically integrated zipper manufacturing unit producing vislon, nylon and metal zippers certified by leading testing institutions such as SGS and OEKO-TEX, along with tapes, cords and garment accessories.',
-    metrics: [
-      { label: 'Established', value: '1988' },
-      { label: 'Employees', value: '900+' },
-      { label: 'Capacity', value: '5M pcs/month' },
-    ],
-    specialties: ['Vislon Zippers', 'Nylon Zippers', 'Metal Zippers', 'Tapes & Cords', 'Accessories'],
-  },
-  {
-    id: 'dyeing',
-    no: '03',
-    name: 'Convince Dyeing Industries Ltd.',
-    short: 'Dyeing',
-    icon: 'fa-palette',
-    img: 'dyeing.jpg',
-    category: 'dyeing',
-    link: '/cdl',
-    contact: '/cdl/contact',
-    focus: 'Yarn dyeing',
-    headline: 'Precise colour, at industrial scale',
-    description:
-      'An acrylic yarn dyeing unit equipped with a modern laboratory for precise colour matching and testing, with a dyeing capacity of 40,000 lbs per day and a focus on responsible processes.',
-    metrics: [
-      { label: 'Established', value: '1988' },
-      { label: 'Employees', value: '600+' },
-      { label: 'Capacity', value: '40,000 lbs/day' },
-    ],
-    specialties: ['Acrylic Yarn Dyeing', 'Colour Matching', 'Lab Testing', 'Bulk Dyeing'],
-  },
-  {
-    id: 'computer',
-    no: '04',
-    name: 'Convince Computer Ltd.',
-    short: 'Computer',
-    icon: 'fa-laptop-code',
-    img: 'CCL.jpg',
-    category: 'software',
-    link: '/ccl',
-    contact: '/ccl',
-    focus: 'Software & ERP',
-    headline: 'Software that runs modern businesses',
-    description:
-      'A multifaceted custom software development firm focused on Enterprise Resource Planning (ERP) systems, HR and payroll, web and mobile applications, and IT consultancy for every type of business.',
-    metrics: [
-      { label: 'Established', value: '2000' },
-      { label: 'Team', value: '100+' },
-      { label: 'Delivered', value: '100+ projects' },
-    ],
-    specialties: ['ERP Systems', 'HR & Payroll', 'Web Development', 'Mobile Apps', 'IT Consultancy'],
-  },
-];
+/*
+ * Photo collage: protita company r 4 ta chobi ekta-r upor ekta elomelo vabe pore
+ * (table e chhoriye rakha photo print er moto). Panel screen e ashle ekta ekta kore
+ * upor theke ghure eshe bose; hover korle chobi soja hoye upore uthe ashe.
+ */
+const Collage = ({ c, eager }) => (
+  <div className="co-collage">
+    {c.gallery.map((src, k) => (
+      <figure key={src} className={`co-collage__card co-collage__card--${k + 1}`}>
+        <img src={IMG(src)} alt={`${c.short} ${k + 1}`} loading={eager ? 'eager' : 'lazy'} />
+      </figure>
+    ))}
+  </div>
+);
 
-// Protita company r 3 ta product picture (Products page er data theke)
-const productsFor = (categoryId) =>
-  (CATEGORIES.find((c) => c.id === categoryId)?.products || []).filter((p) => p.img).slice(0, 3);
+/* Boro screen (desktop, jothesto uchu) hole swap layout; phone / chhoto screen e purono stacked layout */
+const SWAP_QUERY = '(min-width: 1025px) and (min-height: 500px)';
+const useSwapMode = () => {
+  // Windows "Animation effects" off thakleo stack layout thakbe (user er chahida)
+  const get = () => typeof window !== 'undefined' && window.matchMedia && window.matchMedia(SWAP_QUERY).matches;
+  const [on, setOn] = useState(get);
+  useEffect(() => {
+    const mq = window.matchMedia(SWAP_QUERY);
+    const update = () => setOn(get());
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
+  return on;
+};
 
-const BENEFITS = [
-  { icon: 'fa-bolt', title: 'Shorter lead times', text: 'Coordinated scheduling across dyeing, knitting and trims removes waiting between suppliers.' },
-  { icon: 'fa-circle-check', title: 'End-to-end quality', text: 'One quality standard and full traceability at every stage of production.' },
-  { icon: 'fa-coins', title: 'Cost efficiency', text: 'Shared resources and in-house inputs keep costs competitive for our buyers.' },
-];
+/*
+ * Scroll korle company gulo "stack" hoy: protita company puro screen jure atke thake (sticky),
+ * porer company niche theke upore uthe ager ta dheke dey. Dheke jawa panel ta ektu chhoto
+ * ar andhokar hoy (gobhirota bojhay). Layout por por bodlay:
+ *   01: lekha bam / chobi dan, 02: chobi bam / lekha dan, 03: abar 01 er moto ...
+ */
+const CompanyStack = ({ companies }) => {
+  const panels = useRef([]);
+  const n = companies.length;
+
+  useEffect(() => {
+    let raf = null;
+    const update = () => {
+      raf = null;
+      const vh = window.innerHeight;
+      const list = panels.current;
+      list.forEach((el, i) => {
+        if (!el) return;
+        const top = el.getBoundingClientRect().top;
+        // Panel ta screen e ashlo kina (lekha / chobi animation er jonno)
+        el.classList.toggle('is-in', top < vh * 0.85);
+        // Porer panel koto tuku dheke felche (0 - 1)
+        const next = list[i + 1];
+        let cover = 0;
+        if (next) {
+          const nTop = next.getBoundingClientRect().top;
+          const pinned = parseFloat(getComputedStyle(el).top) || 0; // sticky top (header er niche)
+          cover = Math.min(Math.max((vh - nTop) / (vh - pinned), 0), 1);
+        }
+        el.style.setProperty('--cover', cover.toFixed(3));
+      });
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, [n]);
+
+  return (
+    <div className="co-stack">
+      {companies.map((c, i) => (
+        <React.Fragment key={c.id}>
+        <article
+          id={c.id}
+          ref={(el) => { panels.current[i] = el; }}
+          className={`co-stack__panel ${i % 2 ? 'co-stack__panel--flip' : ''}`}
+          style={{ zIndex: i + 1 }}
+        >
+          <div className="co-stack__text">
+            <span className="co-profile__tag"><i className={`fas ${c.icon}`} /> {c.focus}</span>
+            <h3>{c.name}</h3>
+            <p className="co-profile__headline">{c.headline}</p>
+            <p className="co-profile__desc">{c.summary}</p>
+            <dl className="co-metrics">
+              {c.metrics.map((m) => (
+                <div key={m.label}>
+                  <dt>{m.label}</dt>
+                  <dd>{m.value}</dd>
+                </div>
+              ))}
+            </dl>
+            <ul className="co-keys">
+              {c.specialties.map((sp) => <li key={sp}>{sp}</li>)}
+            </ul>
+            <div className="co-profile__actions">
+              <Link to={c.link} className="cg-btn cg-btn--dark">
+                Visit Company <i className="fas fa-arrow-right" />
+              </Link>
+              <Link to={c.contact} className="cg-btn cg-btn--outline">Contact</Link>
+            </div>
+          </div>
+
+          <div className="co-stack__media">
+            <Collage c={c} eager={!i} />
+          </div>
+        </article>
+        {/* Thamar jayga: panel ta puro dekha jay (button soho), tarpor porer company uthe ashe */}
+        {i < n - 1 && <div className="co-stack__dwell" aria-hidden="true" />}
+        </React.Fragment>
+      ))}
+    </div>
+  );
+};
 
 const Companies = () => {
-  useReveal();
+  const swapMode = useSwapMode();
+  useReveal([swapMode]); // layout bodlale notun element gulo o observe
 
   const hero = (
     <HeroSlider
       label="Our companies"
       slides={['blended-yarn-dyeing.webp', 'pullovers.jpg', '1.jpg', 'ccl-hero-code.jpg']}
-      sentence="Four companies move with one vision, from coloured yarn to finished garments and software"
-      overlap
+      eyebrow="Our Companies  ·  Convince Group"
+      sentence={['Four specialist companies.', 'One integrated value chain.']}
+      lead="From coloured yarn and garment trims to finished knitwear and the software that runs it all."
+      actions={(
+        <>
+          <a href="#company-profiles" className="cg-btn cg-btn--light">
+            Explore Companies <i className="fas fa-arrow-down" />
+          </a>
+          <Link to="/contact" className="cg-btn cg-btn--ghost">Contact Our Team</Link>
+        </>
+      )}
+      tags={['Apparels', 'Zipper & Accessories', 'Yarn Dyeing', 'Software']}
+      size="full"
+      interval={3000}
     />
   );
 
   return (
     <Base hero={hero} flush>
-      <div className="cg-page co-page">
-        {/* ---------- Quick jump ---------- */}
-        <nav className="co-jump" aria-label="Jump to company">
-          <div className="cg-wrap">
-            <div className="co-jump__grid">
-              {COMPANIES.map((c, i) => (
-                <a key={c.id} href={`#${c.id}`} className="co-jump__item cg-reveal" style={{ '--cg-delay': `${i * 0.06}s` }}>
-                  <span className="co-jump__icon"><i className={`fas ${c.icon}`} /></span>
-                  <span className="co-jump__text">
-                    <small>Company {c.no}</small>
-                    <strong>{c.short}</strong>
-                  </span>
-                  <i className="fas fa-arrow-down co-jump__arrow" />
-                </a>
-              ))}
-            </div>
-          </div>
-        </nav>
-
+      <div className="cg-page co-page rv-page">
         {/* ---------- Company profiles ---------- */}
         <section className="cg-section co-profiles" id="company-profiles">
           <div className="cg-wrap">
@@ -146,132 +165,52 @@ const Companies = () => {
               <h2 className="cg-title">Strategic business units</h2>
               <p className="cg-lead">Integrated operations delivering excellence across the value chain.</p>
             </div>
+          </div>
 
-            {COMPANIES.map((c, i) => {
-              const items = productsFor(c.category);
-              return (
-                <article key={c.id} id={c.id} className={`co-profile ${i % 2 ? 'co-profile--flip' : ''}`}>
-                  <div className="co-profile__media cg-reveal">
-                    <div className="co-profile__img">
-                      <img src={IMG(c.img)} alt={c.name} loading="lazy" />
-                      <span className="co-profile__no">{c.no}</span>
+          {swapMode ? (
+            /* Boro screen: scroll korle company gulo ekta-r upor ekta stack hoy (CompanyStack) */
+            <CompanyStack companies={COMPANIES} />
+          ) : (
+            <div className="cg-wrap">
+              {COMPANIES.map((c, i) => {
+                return (
+                  <article key={c.id} id={c.id} className={`co-profile ${i % 2 ? 'co-profile--flip' : ''}`}>
+                    {/* data-rv: useReveal screen e ashle is-visible dey -> collage animation */}
+                    <div className="co-profile__media" data-rv="">
+                      <Collage c={c} />
                     </div>
-                    {items.length > 0 && (
-                      <div className="co-profile__thumbs">
-                        {items.map((p) => (
-                          <Link key={p.code} to={c.category === 'software' ? (p.link || c.link) : `/products`} className="co-thumb" title={p.name}>
-                            <img src={IMG(p.img)} alt={p.name} loading="lazy" />
-                            <span>{p.name}</span>
-                          </Link>
+
+                    <div className="co-profile__body cg-reveal" style={{ '--cg-delay': '0.12s' }}>
+                      <span className="co-profile__tag"><i className={`fas ${c.icon}`} /> {c.focus}</span>
+                      <h3>{c.name}</h3>
+                      <p className="co-profile__headline">{c.headline}</p>
+                      <p className="co-profile__desc">{c.summary}</p>
+
+                      <dl className="co-metrics">
+                        {c.metrics.map((m) => (
+                          <div key={m.label}>
+                            <dt>{m.label}</dt>
+                            <dd>{m.value}</dd>
+                          </div>
                         ))}
-                      </div>
-                    )}
-                  </div>
+                      </dl>
 
-                  <div className="co-profile__body cg-reveal" style={{ '--cg-delay': '0.12s' }}>
-                    <span className="co-profile__tag"><i className={`fas ${c.icon}`} /> {c.focus}</span>
-                    <h3>{c.name}</h3>
-                    <p className="co-profile__headline">{c.headline}</p>
-                    <p className="co-profile__desc">{c.description}</p>
+                      <ul className="co-keys">
+                        {c.specialties.map((s) => <li key={s}>{s}</li>)}
+                      </ul>
 
-                    <dl className="co-metrics">
-                      {c.metrics.map((m) => (
-                        <div key={m.label}>
-                          <dt>{m.label}</dt>
-                          <dd>{m.value}</dd>
-                        </div>
-                      ))}
-                    </dl>
-
-                    <ul className="co-specs">
-                      {c.specialties.map((s) => <li key={s}><i className="fas fa-check" /> {s}</li>)}
-                    </ul>
-
-                    <div className="co-profile__actions">
-                      <Link to={c.link} className="cg-btn cg-btn--dark">
-                        Visit Company <i className="fas fa-arrow-right" />
-                      </Link>
-                      <Link to={c.contact} className="cg-btn cg-btn--outline">Contact</Link>
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        </section>
-
-        {/* ---------- Integration ---------- */}
-        <section className="cg-section cg-section--dark">
-          <div className="cg-wrap">
-            <div className="cg-head cg-head--center cg-reveal">
-              <span className="cg-eyebrow">Vertical Integration</span>
-              <h2 className="cg-title">How our companies work together</h2>
-              <p className="cg-lead">Seamless coordination across our business units creates efficiency and control that single suppliers can&apos;t match.</p>
-            </div>
-
-            <ol className="co-flow">
-              {[COMPANIES[2], COMPANIES[0], COMPANIES[1], COMPANIES[3]].map((c, i) => (
-                <li key={c.id} className="co-flow__node cg-reveal" style={{ '--cg-delay': `${i * 0.1}s` }}>
-                  <span className="co-flow__icon"><i className={`fas ${c.icon}`} /></span>
-                  <strong>{c.short}</strong>
-                  <small>{['Colours the yarn', 'Knits the garment', 'Supplies the trims', 'Connects it all'][i]}</small>
-                </li>
-              ))}
-            </ol>
-
-            <div className="co-benefits">
-              {BENEFITS.map((b, i) => (
-                <div key={b.title} className="co-benefit cg-reveal" style={{ '--cg-delay': `${i * 0.1}s` }}>
-                  <i className={`fas ${b.icon}`} />
-                  <h4>{b.title}</h4>
-                  <p>{b.text}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ---------- Comparison table ---------- */}
-        <section className="cg-section">
-          <div className="cg-wrap">
-            <div className="cg-head cg-head--center cg-reveal">
-              <span className="cg-eyebrow">At a Glance</span>
-              <h2 className="cg-title">Our companies side by side</h2>
-            </div>
-            <div className="co-table-wrap cg-reveal">
-              <table className="co-table">
-                <thead>
-                  <tr>
-                    <th scope="col">Company</th>
-                    <th scope="col">Focus</th>
-                    <th scope="col">Established</th>
-                    <th scope="col">People</th>
-                    <th scope="col">Capacity</th>
-                    <th scope="col"><span className="co-sr">Link</span></th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {COMPANIES.map((c) => (
-                    <tr key={c.id}>
-                      <th scope="row">
-                        <span className="co-table__icon"><i className={`fas ${c.icon}`} /></span>
-                        {c.name}
-                      </th>
-                      <td data-label="Focus">{c.focus}</td>
-                      <td data-label="Established">{c.metrics[0].value}</td>
-                      <td data-label="People">{c.metrics[1].value}</td>
-                      <td data-label="Capacity">{c.metrics[2].value}</td>
-                      <td>
-                        <Link to={c.link} className="co-table__link" aria-label={`Visit ${c.name}`}>
-                          Visit <i className="fas fa-arrow-right" />
+                      <div className="co-profile__actions">
+                        <Link to={c.link} className="cg-btn cg-btn--dark">
+                          Visit Company <i className="fas fa-arrow-right" />
                         </Link>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+                        <Link to={c.contact} className="cg-btn cg-btn--outline">Contact</Link>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
             </div>
-          </div>
+          )}
         </section>
 
         {/* ---------- CTA ---------- */}

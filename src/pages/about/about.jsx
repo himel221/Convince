@@ -6,6 +6,7 @@ import HeroSlider from '../../HeroSlider.jsx';
 import './about.css'; // purono global class (companies / home page o use kore) - rakha holo
 import '../corporate.css';
 import './about-page.css';
+import '../reveal.css';
 
 const IMG = (name) => process.env.PUBLIC_URL + '/images/' + name;
 
@@ -45,14 +46,27 @@ const About = () => {
   const hero = (
     <HeroSlider
       label="About Convince Group"
-      slides={['appreal.jpg', 'blended-yarn-dyeing.webp', 'metal zippers.jpg', 'meeting.jpg']}
-      sentence="Since 1988 we have been building a diversified group the world can rely on for quality"
+      slides={['appreal.jpg', 'blended-yarn-dyeing.webp', 'metal zippers.jpg', 'ccl-hero-erp.jpg']}
+      eyebrow="About Convince Group  ·  Est. 1988"
+      sentence={['Built on integrity.', 'Trusted for quality since 1988.']}
+      lead="From a single manufacturing unit to an integrated group of four companies, serving global brands in 25+ countries."
+      actions={(
+        <>
+          <a href="#how-we-work" className="cg-btn cg-btn--light">
+            How We Work <i className="fas fa-arrow-down" />
+          </a>
+          <Link to="/companies" className="cg-btn cg-btn--ghost">Explore Our Companies</Link>
+        </>
+      )}
+      tags={['Founded 1988', 'Mirpur, Dhaka', '8000+ People', '25+ Export Countries']}
+      size="full"
+      interval={3000}
     />
   );
 
   return (
     <Base hero={hero} flush>
-      <div className="cg-page ab-page">
+      <div className="cg-page ab-page rv-page">
         {/* ---------- Who we are ---------- */}
         <section className="cg-section">
           <div className="cg-wrap ab-intro">
@@ -109,7 +123,6 @@ const About = () => {
                 <li key={step.title} className="ab-chain__step cg-reveal" style={{ '--cg-delay': `${i * 0.12}s` }}>
                   <div className="ab-chain__icon">
                     <i className={`fas ${step.icon}`} />
-                    <span>{String(i + 1).padStart(2, '0')}</span>
                   </div>
                   <h3>{step.title}</h3>
                   <p>{step.text}</p>

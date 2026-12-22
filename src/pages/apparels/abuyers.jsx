@@ -1,5 +1,6 @@
 // abuyers.jsx - Convince Apparels buyers (shared BuyersPage + apparels data)
 import React from 'react';
+import { Link } from 'react-router-dom';
 import Base from './base1.jsx';
 import BuyersPage from '../concern/BuyersPage.jsx';
 
@@ -51,6 +52,21 @@ const CONFIG = {
   shortName: 'Convince Apparels',
   heroSlides: ['tshirt2.jpg', 'pullovers.jpg', 'appreal.jpg'],
   heroSentence: "We are proud to knit for some of the world's most trusted fashion brands",
+  // Convince Group er hero design
+  hero: {
+    eyebrow: 'Our Buyers  ·  Convince Apparels',
+    sentence: ['Trusted by leading', 'fashion brands worldwide.'],
+    lead: "We are proud to knit for some of the world's most trusted fashion brands across Europe and beyond.",
+    actions: (
+      <>
+        <a href="#abr-partners" className="cg-btn cg-btn--light">
+          Our Partners <i className="fas fa-arrow-down" />
+        </a>
+        <Link to="/cal/contact" className="cg-btn cg-btn--ghost">Become a Buyer</Link>
+      </>
+    ),
+    tags: ['United Kingdom', 'Germany', 'Italy', 'Spain'],
+  },
   buyers: BUYERS,
   regions: ['all', 'Europe'],
   stats: STATS,

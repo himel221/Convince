@@ -8,6 +8,7 @@ import { CONTACT as CCL_CONTACT } from '../computer/computerData.js';
 import './contact.css'; // purono style - rakha holo (global class)
 import '../corporate.css';
 import './contact-page.css';
+import '../reveal.css';
 
 const IMG = (name) => process.env.PUBLIC_URL + '/images/' + name;
 
@@ -29,23 +30,6 @@ const MAP_LINK = `https://www.google.com/maps/search/?api=1&query=${encodeURICom
 
 // Dhaka land-line: +880 2 xxxxxxx
 const telHref = (num) => `tel:+8802${num.replace(/\D/g, '')}`;
-
-const PEOPLE = [
-  {
-    name: 'Mr. Rafez Alam Chowdhury',
-    role: 'Chairman & Managing Director',
-    img: 'rafez.jpg',
-    cell: '+88 01780 154949',
-    email: 'info@convincebd.com',
-  },
-  {
-    name: 'Mr. Rashik Alam Chowdhury',
-    role: 'Director',
-    img: 'rashik.jpg',
-    cell: '+88 01780 154949',
-    email: 'info@convincebd.com',
-  },
-];
 
 const COMPANIES = [
   { name: 'Convince Apparels Ltd.', icon: 'fa-shirt', text: 'Sweaters, cardigans, vests & knitwear', to: '/cal/contact' },
@@ -135,14 +119,27 @@ const Contact = () => {
     <HeroSlider
       label="Contact Convince Group"
       slides={['contact-hero.jpg', 'ccl-hero-people.jpg', 'tshirt2.jpg']}
-      sentence="Tell us what you need and the right team will be with you within one business day"
+      eyebrow="Contact Us  ·  Convince Group"
+      sentence={["Let's work together.", 'We reply within one business day.']}
+      lead="Tell us about your sourcing, order or software project and the right team will get back to you."
+      actions={(
+        <>
+          <a href="#contact-form" className="cg-btn cg-btn--light">
+            Send a Message <i className="fas fa-arrow-down" />
+          </a>
+          <a href={`mailto:${INFO.email}`} className="cg-btn cg-btn--ghost">Email Us</a>
+        </>
+      )}
+      tags={['Mirpur, Dhaka', 'Sat – Thu', '9 AM – 6 PM', 'Reply within 24 hours']}
+      size="full"
+      interval={3000}
       overlap
     />
   );
 
   return (
     <Base hero={hero} flush>
-      <div className="cg-page ct-page">
+      <div className="cg-page ct-page rv-page">
         {/* ---------- Quick contact cards ---------- */}
         <section className="ct-quick">
           <div className="cg-wrap">
@@ -255,7 +252,7 @@ const Contact = () => {
 
             <aside className="ct-info cg-reveal" style={{ '--cg-delay': '0.12s' }}>
               <div className="ct-info__brand">
-                <img src={IMG('cg.png')} alt="Convince Group" />
+                <img src={IMG('cg-blue.png')} alt="Convince Group" />
                 <div>
                   <strong>Convince Group</strong>
                   <span>Head Office</span>
@@ -315,31 +312,6 @@ const Contact = () => {
                 </div>
               </div>
             </aside>
-          </div>
-        </section>
-
-        {/* ---------- Key people ---------- */}
-        <section className="cg-section cg-section--alt">
-          <div className="cg-wrap">
-            <div className="cg-head cg-head--center cg-reveal">
-              <span className="cg-eyebrow">Key Contacts</span>
-              <h2 className="cg-title">Talk directly to our leadership</h2>
-            </div>
-            <div className="ct-people">
-              {PEOPLE.map((p, i) => (
-                <article key={p.name} className="ct-person cg-reveal" style={{ '--cg-delay': `${i * 0.1}s` }}>
-                  <div className="ct-person__img">
-                    <img src={IMG(p.img)} alt={p.name} loading="lazy" />
-                  </div>
-                  <div className="ct-person__body">
-                    <span className="ct-person__role">{p.role}</span>
-                    <h3>{p.name}</h3>
-                    <a href={`tel:${p.cell.replace(/\s/g, '')}`}><i className="fas fa-mobile-screen" /> {p.cell}</a>
-                    <a href={`mailto:${p.email}`}><i className="fas fa-envelope" /> {p.email}</a>
-                  </div>
-                </article>
-              ))}
-            </div>
           </div>
         </section>
 

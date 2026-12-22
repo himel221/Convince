@@ -263,3 +263,10 @@
   .cg-splash__half { transition: opacity 0.3s ease; }
   .cg-splash.is-exit .cg-splash__half { transform: none; opacity: 0; }
 }
+
+/* Convince Group intro: Regent Blue panel + blue logo */
+.cg-splash--group .cg-splash__half {
+  background: radial-gradient(ellipse at 50% 45%, #1a4a8a 0%, #103C76 55%, #0b2c58 100%);
+}
+.cg-splash--group .cg-splash__logo { filter: none; }
+.cg-splash--group .cg-splash__logo-ghost { filter: none; }

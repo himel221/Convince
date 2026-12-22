@@ -1,5 +1,6 @@
 // dbuyers.jsx - Convince Dyeing buyers (shared BuyersPage + dyeing data)
 import React from 'react';
+import { Link } from 'react-router-dom';
 import Base3 from './base3.jsx';
 import BuyersPage from '../concern/BuyersPage.jsx';
 
@@ -92,6 +93,21 @@ const CONFIG = {
   shortName: 'Convince Dyeing',
   heroSlides: ['blended-yarn-dyeing.webp', 'Dyeing1.jpg', 'disperse-dyeing.webp'],
   heroSentence: 'We are proud to colour the collections of leading global fashion brands',
+  // Convince Group er hero design
+  hero: {
+    eyebrow: 'Our Buyers  ·  Convince Dyeing Industries',
+    sentence: ['Colouring the collections', 'of leading fashion brands.'],
+    lead: 'We are proud to dye for some of the most trusted fashion brands in Europe and beyond.',
+    actions: (
+      <>
+        <a href="#abr-partners" className="cg-btn cg-btn--light">
+          Our Partners <i className="fas fa-arrow-down" />
+        </a>
+        <Link to="/cdl/contact" className="cg-btn cg-btn--ghost">Become a Buyer</Link>
+      </>
+    ),
+    tags: ['United Kingdom', 'Germany', 'Italy', 'Spain'],
+  },
   buyers: BUYERS,
   regions: ['all', 'Europe'],
   stats: STATS,

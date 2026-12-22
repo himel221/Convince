@@ -18,3 +18,16 @@ p, li, blockquote {
   hyphens: auto;
   -webkit-hyphens: auto;
 }
+
+/* ==================================================================
+   Site-wide font: Space Grotesk (icon font ar CCL site bad diye;
+   CCL er nijer font ache)
+   ================================================================== */
+body,
+body *:not(i):not([class*='fa-']):not(.ccl *):not(.ccl) {
+  font-family: 'Space Grotesk', 'Poppins', sans-serif;
+}
+/* boro heading ektu tight letter-spacing e beshi professional */
+body :is(h1, h2, .cg-title, .hs__text, .hm-glance__num):not(.ccl *) {
+  letter-spacing: -0.025em;
+}

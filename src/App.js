@@ -11,8 +11,14 @@ import Sustainability from './pages/sustainability/sustainability.jsx';
 import Contact from './pages/home/contact.jsx'
 import Product from './pages/products/products.jsx';
 import Apparels from './pages/apparels/apparels.jsx';
+import AboutApparels from './pages/apparels/aabout.jsx';
+import SustainabilityApparels from './pages/apparels/asustainability.jsx';
 import Zippers from './pages/zippers/zippers.jsx';
+import AboutZipper from './pages/zippers/zabout.jsx';
+import SustainabilityZipper from './pages/zippers/zsustainability.jsx';
 import Dyeing from './pages/dyeing/dyeing.jsx';
+import AboutDyeing from './pages/dyeing/dabout.jsx';
+import SustainabilityDyeing from './pages/dyeing/dsustainability.jsx';
 import Products from './pages/zippers/zproducts.jsx';
 import Buyers from './pages/zippers/zbuyers.jsx';
 import Aproducts from './pages/apparels/aproducts.jsx';
@@ -89,16 +95,22 @@ function App() {
       <Route path="/computer/service/:key" element={<LegacyCcl kind="service"/>}/>
       {/* Convince Apparels Ltd. (CAL) */}
       <Route path="/cal" element={<Apparels/>}/>
+      <Route path="/cal/about" element={<AboutApparels/>}/>
+      <Route path="/cal/sustainability" element={<SustainabilityApparels/>}/>
       <Route path="/cal/products" element={<Aproducts/>}/>
       <Route path="/cal/buyers" element={<Abuyers/>}/>
       <Route path="/cal/contact" element={<Acontact/>}/>
       {/* Convince Zipper & Accessories Ltd. (CZA) */}
       <Route path="/cza" element={<Zippers/>}/>
+      <Route path="/cza/about" element={<AboutZipper/>}/>
+      <Route path="/cza/sustainability" element={<SustainabilityZipper/>}/>
       <Route path="/cza/products" element={<Products/>}/>
       <Route path="/cza/buyers" element={<Buyers/>}/>
       <Route path="/cza/contact" element={<Zcontact/>}/>
       {/* Convince Dyeing Industries Ltd. (CDL) */}
       <Route path="/cdl" element={<Dyeing/>}/>
+      <Route path="/cdl/about" element={<AboutDyeing/>}/>
+      <Route path="/cdl/sustainability" element={<SustainabilityDyeing/>}/>
       <Route path="/cdl/products" element={<Dproducts/>}/>
       <Route path="/cdl/buyers" element={<Dbuyers/>}/>
       <Route path="/cdl/contact" element={<Dcontact/>}/>

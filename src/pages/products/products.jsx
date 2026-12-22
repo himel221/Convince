@@ -1,13 +1,15 @@
 // Products.jsx - Convince Group product catalogue (monochrome corporate theme)
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import Base from '../base.jsx';
 import useReveal from '../useReveal.js';
 import HeroSlider from '../../HeroSlider.jsx';
-import { CATEGORIES, ALL_PRODUCTS, IMG, quoteUrl } from './productsData.js';
+import { CATEGORIES, ALL_PRODUCTS, IMG } from './productsData.js';
+import ProductModal, { ProductArt, openQuote } from './ProductModal.jsx';
 import './products.css'; // purono global class (zproducts page o use kore) - rakha holo
 import '../corporate.css';
 import './products-page.css';
+import '../reveal.css';
 
 const PROCESS = [
   { icon: 'fa-clipboard-list', title: 'Requirement', text: 'Share your design, specs and target quantities with our merchandising team.' },
@@ -16,21 +18,12 @@ const PROCESS = [
   { icon: 'fa-truck-fast', title: 'Inspection & Delivery', text: 'Final inspection, compliant packing and on-time shipment.' },
 ];
 
-const ProductArt = ({ product, className = '' }) => (
-  product.img ? (
-    <img src={IMG(product.img)} alt={product.name} loading="lazy" className={className} />
-  ) : (
-    <div className={`pd-art ${className}`} aria-hidden="true">
-      <i className={`fas ${product.icon || 'fa-cube'}`} />
-    </div>
-  )
-);
-
 const Products = () => {
   const [active, setActive] = useState('all');
   const [query, setQuery] = useState('');
   const [selected, setSelected] = useState(null);
   const catalogRef = useRef(null);
+  const closeModal = useCallback(() => setSelected(null), []);
   const location = useLocation();
 
   const counts = useMemo(() => {
@@ -52,19 +45,6 @@ const Products = () => {
   }, [active, query]);
 
   useReveal([active, query]);
-
-  // Modal open thakle: Esc e bondho, page scroll lock
-  useEffect(() => {
-    if (!selected) return undefined;
-    const onKey = (e) => { if (e.key === 'Escape') setSelected(null); };
-    window.addEventListener('keydown', onKey);
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    return () => {
-      window.removeEventListener('keydown', onKey);
-      document.body.style.overflow = prev;
-    };
-  }, [selected]);
 
   const browseCategory = (id) => {
     setActive(id);
@@ -96,7 +76,6 @@ const Products = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.key, location.search]);
 
-  const openQuote = (product) => window.open(quoteUrl(product), '_blank', 'noopener,noreferrer');
 
   const activeCategory = CATEGORIES.find((c) => c.id === active);
 
@@ -104,13 +83,28 @@ const Products = () => {
     <HeroSlider
       label="Our products"
       slides={['sweater2.jpg', 'metal zippers.jpg', 'disperse-dyeing.webp', 'ccl-hero-erp.jpg']}
-      sentence="From knitwear and zippers to dyeing and software, we craft quality for the world"
+      eyebrow="Our Products  ·  Convince Group"
+      sentence={['Quality made to order.', 'Delivered to brands worldwide.']}
+      lead="Knitwear, zippers and trims, dyed yarn and business software, from four specialist companies under one group."
+      actions={(
+        <>
+          <a href="#catalog" className="cg-btn cg-btn--light">
+            Browse Catalogue <i className="fas fa-arrow-down" />
+          </a>
+          <button type="button" className="cg-btn cg-btn--ghost" onClick={() => openQuote(null)}>
+            Request a Quote
+          </button>
+        </>
+      )}
+      tags={['Apparels', 'Zippers & Trims', 'Dyed Yarn', 'Software']}
+      size="full"
+      interval={3000}
     />
   );
 
   return (
     <Base hero={hero} flush>
-      <div className="cg-page pd-page">
+      <div className="cg-page pd-page rv-page">
         {/* ---------- Category showcase ---------- */}
         <section className="cg-section">
           <div className="cg-wrap">
@@ -255,7 +249,6 @@ const Products = () => {
             <div className="pd-process">
               {PROCESS.map((s, i) => (
                 <div key={s.title} className="pd-step cg-reveal" style={{ '--cg-delay': `${i * 0.1}s` }}>
-                  <span className="pd-step__no">{String(i + 1).padStart(2, '0')}</span>
                   <i className={`fas ${s.icon}`} />
                   <h3>{s.title}</h3>
                   <p>{s.text}</p>
@@ -284,42 +277,8 @@ const Products = () => {
         </section>
       </div>
 
-      {/* ---------- Quick view modal ---------- */}
-      {selected && (
-        <div className="pd-modal" role="dialog" aria-modal="true" aria-label={selected.name} onClick={() => setSelected(null)}>
-          <div className="pd-modal__box" onClick={(e) => e.stopPropagation()}>
-            <button type="button" className="pd-modal__close" onClick={() => setSelected(null)} aria-label="Close">
-              <i className="fas fa-xmark" />
-            </button>
-            <div className="pd-modal__media">
-              <ProductArt product={selected} className="pd-modal__img" />
-            </div>
-            <div className="pd-modal__body">
-              <span className="pd-card__cat"><i className={`fas ${selected.categoryIcon}`} /> {selected.categoryName}</span>
-              <h3>{selected.name}</h3>
-              <span className="pd-modal__code">Product code: {selected.code}</span>
-              <p>{selected.long || selected.description}</p>
-              <h4>Key features</h4>
-              <ul className="pd-modal__list">
-                {(selected.allFeatures || selected.features).map((f) => (
-                  <li key={f}><i className="fas fa-check" /> {f}</li>
-                ))}
-              </ul>
-              <div className="pd-modal__company">
-                <i className="fas fa-building" /> Manufactured by <strong>{selected.company}</strong>
-              </div>
-              <div className="pd-modal__actions">
-                <button type="button" className="cg-btn cg-btn--dark" onClick={() => openQuote(selected)}>
-                  Request Quote <i className="fas fa-arrow-right" />
-                </button>
-                <button type="button" className="cg-btn cg-btn--outline" onClick={() => setSelected(null)}>
-                  Close
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
+      {/* ---------- Quick view modal (shared, Home page o eta use kore) ---------- */}
+      <ProductModal product={selected} onClose={closeModal} />
     </Base>
   );
 };

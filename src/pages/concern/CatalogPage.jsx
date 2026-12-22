@@ -4,6 +4,7 @@ import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import useReveal from '../useReveal.js';
 import HeroSlider from '../../HeroSlider.jsx';
+import '../reveal.css';
 import './catalog.css';
 
 const COMPANY_EMAIL = 'info@convincebd.com';
@@ -105,12 +106,14 @@ const CatalogPage = ({ Base, config }) => {
 
   return (
     <Base flush>
-      <div className="aps-page apr-page">
+      <div className={`aps-page apr-page ${config.hero ? 'rv-page' : ''}`}>
         {/* ================= HERO ================= */}
         <HeroSlider
           label={`${config.shortName} products`}
           slides={config.heroSlides}
           sentence={config.heroSentence}
+          // config.hero thakle Convince Group er hero design (eyebrow, 2 line, lead, button, tags)
+          {...(config.hero ? { size: 'full', interval: 3000, ...config.hero } : {})}
           overlap
         />
 
@@ -133,7 +136,6 @@ const CatalogPage = ({ Base, config }) => {
                   <strong>{c.name}</strong>
                   <small>{c.description}</small>
                 </span>
-                <span className="apr-cat__count">{String(c.products.length).padStart(2, '0')}</span>
               </button>
             ))}
           </div>
@@ -251,7 +253,6 @@ const CatalogPage = ({ Base, config }) => {
             <div className="apr-caps">
               {config.capabilities.map((c, i) => (
                 <article key={c.title} className="apr-cap cg-reveal" style={{ '--cg-delay': `${i * 0.1}s` }}>
-                  <span className="apr-cap__num">0{i + 1}</span>
                   <span className="apr-cap__icon"><i className={`fas ${c.icon}`} /></span>
                   <h3>{c.title}</h3>
                   <p>{c.text}</p>

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import './base.css';
 
@@ -9,8 +9,31 @@ const Base = ({ children, hero, flush = false }) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [mobileDropdown, setMobileDropdown] = useState(null);
   const [showScrollTop, setShowScrollTop] = useState(false);
+  // Desktop: menu icon e hover korle carpet er moto menu khule (dockOpen)
+  const [dockOpen, setDockOpen] = useState(false);
+  // Cursor sorale menu 2 second khola thake, tarpor gutiye jay
+  const dockTimer = useRef(null);
+  const DOCK_STAY_MS = 2000;
+  const openDock = () => {
+    clearTimeout(dockTimer.current);
+    if (window.innerWidth > 1024) setDockOpen(true);
+  };
+  const closeDockLater = () => {
+    clearTimeout(dockTimer.current);
+    dockTimer.current = setTimeout(() => {
+      setDockOpen(false);
+      setActiveDropdown(null);
+    }, DOCK_STAY_MS);
+  };
+  useEffect(() => () => clearTimeout(dockTimer.current), []);
 
   const isActive = (path) => location.pathname === path;
+
+  // Convince Group er brand color (Regent Blue) shudhu Group page e - body class diye
+  useLayoutEffect(() => {
+    document.body.classList.add('cg-blue');
+    return () => document.body.classList.remove('cg-blue');
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -25,7 +48,16 @@ const Base = ({ children, hero, flush = false }) => {
     setIsMobileMenuOpen(false);
     setMobileDropdown(null);
     setActiveDropdown(null);
+    setDockOpen(false);
   }, [location.pathname]);
+
+  // Esc chaple carpet menu gutiye jay
+  useEffect(() => {
+    if (!dockOpen) return undefined;
+    const onKey = (e) => { if (e.key === 'Escape') setDockOpen(false); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [dockOpen]);
 
   useEffect(() => {
     document.body.style.overflow = isMobileMenuOpen ? 'hidden' : '';
@@ -75,7 +107,7 @@ const Base = ({ children, hero, flush = false }) => {
         <Link to="/" className="logo-container" onClick={onLogoClick}>
           <div className="logo-wrapper">
             <img
-              src={process.env.PUBLIC_URL + '/images/cg.png'}
+              src={process.env.PUBLIC_URL + '/images/cg-blue.png'}
               alt="Convince Group Logo"
               className="company-logo"
             />
@@ -86,12 +118,30 @@ const Base = ({ children, hero, flush = false }) => {
           </div>
         </Link>
 
+        {/* Desktop: dan dike menu icon; hover e icon theke bam dike carpet er moto menu khule */}
+        <div
+          className={`nav-dock ${dockOpen ? 'is-open' : ''}`}
+          onMouseEnter={openDock}
+          onMouseLeave={closeDockLater}
+        >
+        <button
+          type="button"
+          className="nav-dock__btn"
+          onClick={() => { clearTimeout(dockTimer.current); setDockOpen((o) => !o); }}
+          aria-label={dockOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={dockOpen}
+        >
+          <span className="nav-dock__icon" aria-hidden="true">
+            <i></i><i></i><i></i>
+          </span>
+        </button>
+
         <nav className={`header-menu ${isMobileMenuOpen ? 'open' : ''}`}>
           {/* ---- Mobile Drawer Header ---- */}
           <div className="mobile-drawer-header">
             <Link to="/" className="mobile-drawer-logo" onClick={onLogoClick}>
               <img
-                src={process.env.PUBLIC_URL + '/images/cg.png'}
+                src={process.env.PUBLIC_URL + '/images/cg-blue.png'}
                 alt="Convince Group"
               />
               <div>
@@ -116,7 +166,7 @@ const Base = ({ children, hero, flush = false }) => {
               className={`nav-link ${isActive('/home') ? 'active' : ''}`}
               onClick={closeMobileMenu}
             >
-              <i className="fas fa-home nav-icon"></i>
+              <i className="fas fa-house nav-icon"></i>
               Home
             </Link>
 
@@ -125,7 +175,7 @@ const Base = ({ children, hero, flush = false }) => {
               className={`nav-link ${isActive('/about') ? 'active' : ''}`}
               onClick={closeMobileMenu}
             >
-              <i className="fas fa-info-circle nav-icon"></i>
+              <i className="fas fa-circle-info nav-icon"></i>
               About Us
             </Link>
 
@@ -173,57 +223,13 @@ const Base = ({ children, hero, flush = false }) => {
               </div>
             </div>
 
-            {/* Products dropdown */}
-            <div
-              className={`menu-item menu-item-right ${mobileDropdown === 'products' ? 'mobile-open' : ''}`}
-              onMouseEnter={() => handleMouseEnter('products')}
-              onMouseLeave={handleMouseLeave}
-            >
-              <div className="menu-item-row">
-                <Link
-                  to="/products"
-                  className={`nav-link ${isActive('/products') ? 'active' : ''}`}
-                  onClick={closeMobileMenu}
-                >
-                  <i className="fas fa-box-open nav-icon"></i>
-                  Products
-                </Link>
-                <button
-                  type="button"
-                  className={`dropdown-toggle ${mobileDropdown === 'products' ? 'active' : ''}`}
-                  onClick={() => toggleMobileDropdown('products')}
-                  aria-label="Toggle Products dropdown"
-                >
-                  <i className="fas fa-chevron-down"></i>
-                </button>
-              </div>
-              <div
-                className={`dropdown-menu ${
-                  activeDropdown === 'products' ? 'show' : ''
-                } ${mobileDropdown === 'products' ? 'mobile-show' : ''}`}
-              >
-                <Link to="/products?category=apparels" className="dropdown-item" onClick={closeMobileMenu}>
-                  <i className="fas fa-tshirt"></i> Apparel Products
-                </Link>
-                <Link to="/products?category=zipper" className="dropdown-item" onClick={closeMobileMenu}>
-                  <i className="fas fa-grip-lines-vertical"></i> Zipper &amp; Accessories
-                </Link>
-                <Link to="/products?category=dyeing" className="dropdown-item" onClick={closeMobileMenu}>
-                  <i className="fas fa-palette"></i> Dyeing Products
-                </Link>
-                <Link to="/products?category=software" className="dropdown-item" onClick={closeMobileMenu}>
-                  <i className="fas fa-laptop-code"></i> Software Solutions
-                </Link>
-              </div>
-            </div>
-
             <Link
               to="/sustainability"
               className={`nav-link ${isActive('/sustainability') ? 'active' : ''}`}
               onClick={closeMobileMenu}
             >
-              <i className="fas fa-leaf nav-icon"></i>
-              Sustainability
+              <i className="fas fa-seedling nav-icon"></i>
+              Our Impact
             </Link>
 
             <Link
@@ -255,6 +261,7 @@ const Base = ({ children, hero, flush = false }) => {
             </div>
           </div>
         </nav>
+        </div>
 
         <button
           type="button"
@@ -302,7 +309,7 @@ const Base = ({ children, hero, flush = false }) => {
         <div className="mobile-footer-topbar">
           <div className="mobile-footer-brand">
             <img
-              src={process.env.PUBLIC_URL + '/images/cg.png'}
+              src={process.env.PUBLIC_URL + '/images/cg-blue.png'}
               alt="Convince Group"
             />
             <div>
@@ -313,7 +320,7 @@ const Base = ({ children, hero, flush = false }) => {
           <div className="mobile-footer-quick-links">
             <Link to="/about">About</Link>
             <Link to="/products">Products</Link>
-            <Link to="/sustainability">Sustainability</Link>
+            <Link to="/sustainability">Our Impact</Link>
             <Link to="/contact">Contact</Link>
           </div>
         </div>
@@ -322,7 +329,7 @@ const Base = ({ children, hero, flush = false }) => {
           <div className="footer-section">
             <div className="footer-logo">
               <img
-                src={process.env.PUBLIC_URL + '/images/cg.png'}
+                src={process.env.PUBLIC_URL + '/images/cg-blue.png'}
                 alt="Convince Group"
                 className="footer-logo-img"
               />
@@ -418,7 +425,7 @@ const Base = ({ children, hero, flush = false }) => {
             <div className="footer-bottom-links">
               <Link to="/about">About Us</Link>
               <span className="separator">|</span>
-              <Link to="/sustainability">Sustainability</Link>
+              <Link to="/sustainability">Our Impact</Link>
               <span className="separator">|</span>
               <Link to="/contact">Contact</Link>
             </div>

@@ -1,0 +1,183 @@
+/* ==================================================================
+   product-modal.css — product details popup (ProductModal.jsx)
+   Products page ar Home page duita-i use kore.
+   ================================================================== */
+/* Image na thakle (software) icon art */
+.pd-art {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 24px 24px,
+    radial-gradient(circle at 30% 20%, #2a2a2a 0%, #000 70%);
+  color: #fff;
+}
+.pd-art i {
+  font-size: 3rem;
+  width: 96px;
+  height: 96px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-radius: 18px;
+}
+
+/* ---------- Modal ---------- */
+.pd-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(var(--cg-shade, 0, 0, 0), 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  animation: pdFade 0.25s ease;
+  font-family: 'Poppins', sans-serif;
+}
+@keyframes pdFade { from { opacity: 0; } to { opacity: 1; } }
+.pd-modal__box {
+  position: relative;
+  width: 100%;
+  max-width: 960px;
+  max-height: calc(100vh - 48px);
+  overflow: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #fff;
+  border-radius: 22px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+  animation: pdPop 0.35s var(--cg-ease);
+}
+@keyframes pdPop { from { opacity: 0; transform: translateY(24px) scale(0.98); } to { opacity: 1; transform: none; } }
+.pd-modal__close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 0;
+  background: #fff;
+  color: var(--cg-black);
+  font-size: 1.05rem;
+  cursor: pointer;
+  box-shadow: var(--cg-shadow);
+  transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+.pd-modal__close:hover { transform: rotate(90deg); background: var(--cg-black); color: #fff; }
+.pd-modal__media {
+  min-height: 420px;
+  background: var(--cg-bg-alt);
+}
+.pd-modal__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pd-modal__body {
+  padding: 44px 40px 36px;
+}
+.pd-modal__body h3 {
+  font-size: 1.7rem;
+  font-weight: 700;
+  margin: 0 0 6px;
+  color: var(--cg-black);
+}
+.pd-modal__code {
+  display: inline-block;
+  font-size: 0.78rem;
+  color: var(--cg-muted);
+  margin-bottom: 16px;
+}
+.pd-modal__body p {
+  font-size: 0.94rem;
+  line-height: 1.75;
+  color: var(--cg-muted);
+  margin: 0 0 22px;
+}
+.pd-modal__body h4 {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin: 0 0 12px;
+  color: var(--cg-black);
+}
+.pd-modal__list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 22px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 16px;
+}
+.pd-modal__list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.86rem;
+  color: var(--cg-text);
+}
+.pd-modal__list i {
+  flex: 0 0 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--cg-black);
+  color: #fff;
+  font-size: 0.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pd-modal__company {
+  font-size: 0.84rem;
+  color: var(--cg-muted);
+  padding: 14px 16px;
+  border-radius: var(--cg-radius-sm);
+  background: var(--cg-bg-alt);
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pd-modal__company strong { color: var(--cg-black); }
+.pd-modal__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Popup er category label (Products page er card er moto) */
+.pd-modal .pd-card__cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cg-soft, #8a8a8a);
+  margin-bottom: 8px;
+}
+
+@media (max-width: 768px) {
+  .pd-modal__box { grid-template-columns: 1fr; }
+  .pd-modal__media { min-height: 0; aspect-ratio: 16 / 10; }
+  .pd-modal__body { padding: 28px 24px 28px; }
+  .pd-modal__body h3 { font-size: 1.4rem; }
+}
+
+@media (max-width: 576px) {
+  .pd-modal { padding: 0; align-items: flex-end; }
+  .pd-modal__box { max-height: 92vh; border-radius: 22px 22px 0 0; }
+  .pd-modal__list { grid-template-columns: 1fr; }
+  .pd-modal__actions .cg-btn { flex: 1 1 100%; }
+}

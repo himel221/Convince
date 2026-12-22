@@ -6,19 +6,20 @@
 /* ---------- Intro ---------- */
 .ab-intro {
   display: grid;
-  grid-template-columns: 1fr 1.05fr;
-  gap: 72px;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 64px;
   align-items: center;
 }
 .ab-intro__media {
   position: relative;
-  padding: 0 48px 56px 0;
+  padding: 0 40px 40px 0;
+  max-width: 520px;
 }
 .ab-intro__media::before {
   content: '';
   position: absolute;
-  top: -22px;
-  left: -22px;
+  top: -16px;
+  left: -16px;
   width: 58%;
   height: 62%;
   border: 2px solid var(--cg-black);
@@ -29,7 +30,9 @@
   z-index: 1;
   border-radius: var(--cg-radius);
   overflow: hidden;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 5 / 4;
+  max-height: 62vh;
+  min-height: 300px;
   box-shadow: var(--cg-shadow-lg);
 }
 .ab-intro__main img,
@@ -45,7 +48,7 @@
   z-index: 2;
   right: 0;
   bottom: 0;
-  width: 48%;
+  width: 40%;
   aspect-ratio: 1;
   border-radius: var(--cg-radius);
   overflow: hidden;
@@ -62,7 +65,7 @@
   gap: 14px;
   background: var(--cg-black);
   color: #fff;
-  padding: 18px 24px;
+  padding: 14px 20px;
   border-radius: var(--cg-radius-sm);
   box-shadow: var(--cg-shadow-lg);
 }
@@ -79,8 +82,8 @@
   line-height: 1.4;
 }
 .ab-intro__p {
-  margin: 18px 0 0;
-  line-height: 1.8;
+  margin: 14px 0 0;
+  line-height: 1.75;
   color: var(--cg-muted);
 }
 
@@ -88,11 +91,11 @@
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 0;
-  margin: 36px 0 0;
+  margin: 26px 0 0;
   border-top: 1px solid var(--cg-line);
 }
 .ab-facts > div {
-  padding: 18px 0;
+  padding: 14px 0;
   border-bottom: 1px solid var(--cg-line);
 }
 .ab-facts > div:nth-child(odd) { padding-right: 20px; }
@@ -674,3 +677,8 @@
 }
 .ab-chain__link:hover { border-color: var(--cg-black); gap: 12px; }
 .cg-section--alt .ab-chain__icon { box-shadow: 0 0 0 10px var(--cg-bg-alt), 0 0 0 11px var(--cg-line); }
+
+/* Value 4 ta hole (Convince Apparels) 4 column */
+.ab-values--4 { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 1024px) { .ab-values--4 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 576px) { .ab-values--4 { grid-template-columns: 1fr; } }

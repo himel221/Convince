@@ -20,7 +20,7 @@ body {
   flex-direction: column;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  color: #000000;
+  color: var(--cg-black, #000);
 }
 
 #root {
@@ -36,7 +36,7 @@ img { max-width: 100%; display: block; }
    HEADER
    ============================================================ */
 .header {
-  background: #000000;
+  background: var(--cg-black, #000);
   color: #ffffff;
   padding: 0.8rem 6%;
   display: flex;
@@ -54,7 +54,7 @@ img { max-width: 100%; display: block; }
 
 .header.scrolled {
   padding: 0.5rem 6%;
-  background: rgba(0, 0, 0, 0.95);
+  background: rgba(var(--cg-brand-rgb, 0, 0, 0), 0.96);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
@@ -164,7 +164,7 @@ img { max-width: 100%; display: block; }
 .dropdown-menu {
   position: absolute;
   top: 100%; left: 0;
-  background: #000000;
+  background: var(--cg-black, #000);
   border-radius: 12px;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
   min-width: 280px;
@@ -259,7 +259,7 @@ img { max-width: 100%; display: block; }
 
 .mobile-overlay {
   position: fixed; inset: 0;
-  background: rgba(0, 0, 0, 0.7);
+  background: rgba(var(--cg-shade, 0, 0, 0), 0.7);
   backdrop-filter: blur(2px);
   -webkit-backdrop-filter: blur(2px);
   z-index: 998;
@@ -299,7 +299,7 @@ img { max-width: 100%; display: block; }
    FOOTER
    ============================================================ */
 .footer {
-  background: #000000;
+  background: var(--cg-black, #000);
   color: #ffffff;
   width: 100%;
   position: relative;
@@ -463,7 +463,7 @@ img { max-width: 100%; display: block; }
 
 .social-link:hover {
   background: #ffffff;
-  color: #000000;
+  color: var(--cg-black, #000);
   transform: translateY(-5px) scale(1.1);
   box-shadow: 0 5px 15px rgba(255, 255, 255, 0.3);
 }
@@ -473,7 +473,7 @@ img { max-width: 100%; display: block; }
 .footer-bottom {
   border-top: 1px solid rgba(255, 255, 255, 0.15);
   padding: 1.2rem 5%;
-  background: #000000;
+  background: var(--cg-black, #000);
 }
 
 .footer-bottom-content {
@@ -508,7 +508,7 @@ img { max-width: 100%; display: block; }
   bottom: 30px;
   right: 30px;
   width: 45px; height: 45px;
-  background: #000000;
+  background: var(--cg-black, #000);
   border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
   color: #ffffff;
@@ -525,7 +525,7 @@ img { max-width: 100%; display: block; }
 .scroll-to-top:hover {
   transform: translateY(-5px);
   background: #ffffff;
-  color: #000000;
+  color: var(--cg-black, #000);
 }
 
 /* ============================================================
@@ -544,7 +544,7 @@ img { max-width: 100%; display: block; }
     width: min(360px, 90vw);
     height: 100vh;
     height: 100dvh;
-    background: #000000;
+    background: var(--cg-black, #000);
     flex-direction: column;
     justify-content: flex-start;
     align-items: stretch;
@@ -624,7 +624,7 @@ img { max-width: 100%; display: block; }
   .mobile-close-btn:hover,
   .mobile-close-btn:active {
     background: #ffffff;
-    color: #000000;
+    color: var(--cg-black, #000);
   }
 
   .mobile-nav-links {
@@ -740,7 +740,7 @@ img { max-width: 100%; display: block; }
     gap: 0.6rem;
     padding: 0.9rem 1rem;
     background: #ffffff;
-    color: #000000;
+    color: var(--cg-black, #000);
     text-decoration: none;
     border-radius: 10px;
     font-weight: 600;
@@ -909,7 +909,7 @@ img { max-width: 100%; display: block; }
 
   .mobile-footer-quick-links a:active {
     background: #ffffff;
-    color: #000000;
+    color: var(--cg-black, #000);
     transform: scale(0.95);
   }
 
@@ -946,7 +946,7 @@ img { max-width: 100%; display: block; }
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #000000;
+    color: var(--cg-black, #000);
     font-size: 1rem;
     flex-shrink: 0;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
@@ -973,7 +973,7 @@ img { max-width: 100%; display: block; }
     grid-template-columns: repeat(3, 1fr);
     position: fixed;
     bottom: 0; left: 0; right: 0;
-    background: #000000;
+    background: var(--cg-black, #000);
     border-top: 1px solid rgba(255, 255, 255, 0.15);
     z-index: 990;
     box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.4);
@@ -1051,4 +1051,300 @@ img { max-width: 100%; display: block; }
 .content.content-flush {
   padding: 0;
   background: #ffffff;
+}
+
+/* ==================================================================
+   Convince Group brand color — Regent Blue (#103C76) + white
+   Base (Group header/footer) mount hole body te .cg-blue bose; company
+   site (Shell) e bose na, tai oigulo kalo-shada-i thake.
+   ================================================================== */
+body.cg-blue {
+  --cg-black: #103C76;   /* main brand color: heading, button, dark section */
+  --cg-ink: #103C76;
+  --cg-ink-2: #0c2f5e;
+  --cg-brand-rgb: 16, 60, 118;
+  --cg-shade: 7, 29, 60; /* photo overlay: deep navy (rgba er jonno) */
+  --cg-line-dark: rgba(255, 255, 255, 0.16);
+}
+
+/* ==================================================================
+   Carpet menu (desktop): dan dike "Menu" icon. Hover korle icon er
+   pichon theke bam dike carpet er moto shada pata khule, link gulo
+   icon er kach theke porjayokrome ashe; cursor sorale ulto dike gutiye jay.
+   ================================================================== */
+.nav-dock__btn { display: none; }
+
+@media (min-width: 1025px) {
+  .nav-dock {
+    --dock-ease: cubic-bezier(0.65, 0, 0.35, 1);
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+  }
+
+  /* ---- Menu icon button ---- */
+  .nav-dock__btn {
+    position: relative;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: transparent;
+    color: #fff;
+    font: 600 0.82rem/1 'Poppins', sans-serif;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    cursor: pointer;
+    /* bondho howar somoy carpet gutano porjonto blue thake */
+    transition: background 0.3s ease 0.5s, color 0.3s ease 0.5s, border-color 0.3s ease 0.5s;
+  }
+  .nav-dock.is-open .nav-dock__btn { transition-delay: 0s; }
+  .nav-dock__icon {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #fff;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 4px;
+    padding-right: 11px;
+    transition: background 0.4s var(--dock-ease);
+  }
+  .nav-dock__icon i {
+    display: block;
+    height: 2px;
+    width: 16px;
+    border-radius: 2px;
+    background: var(--cg-black, #000);
+    transition: width 0.4s var(--dock-ease), background 0.4s var(--dock-ease), transform 0.4s var(--dock-ease);
+  }
+  .nav-dock__icon i:nth-child(2) { width: 10px; }
+  .nav-dock__icon i:nth-child(3) { width: 13px; }
+
+  .nav-dock.is-open .nav-dock__btn {
+    background: var(--cg-black, #000);
+    border-color: var(--cg-black, #000);
+    color: #fff;
+  }
+  .nav-dock.is-open .nav-dock__icon i { width: 16px; }
+  .nav-dock.is-open .nav-dock__icon i:nth-child(1) { transform: translateX(-3px); }
+  .nav-dock.is-open .nav-dock__icon i:nth-child(3) { transform: translateX(-3px); }
+
+  /* ---- Carpet: button er pichon theke bam dike ---- */
+  .nav-dock .header-menu {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    z-index: 2;
+    height: 58px;
+    margin-top: -29px;
+    padding: 0 calc(100% + 28px) 0 34px; /* dan dike button er jayga */
+    gap: 2rem;
+    visibility: hidden;
+    pointer-events: none;
+    transition: visibility 0s linear 0.75s; /* gutano shesh hole lukay */
+  }
+  .nav-dock.is-open .header-menu {
+    visibility: visible;
+    pointer-events: auto;
+    transition: visibility 0s;
+  }
+
+  /* shada pata (carpet) - dan theke bam e khule */
+  .nav-dock .header-menu::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: 0 18px 40px rgba(4, 20, 45, 0.28);
+    clip-path: inset(0 0 0 calc(100% - 54px) round 999px);
+    transition: clip-path 0.6s var(--dock-ease) 0.04s;
+  }
+  .nav-dock.is-open .header-menu::before {
+    clip-path: inset(0 0 0 0 round 999px);
+    transition: clip-path 0.6s var(--dock-ease);
+  }
+
+  /* carpet er gutano matha (roll) - khular shathe bam e chole */
+  .nav-dock .header-menu::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(100% - 54px);
+    width: 16px;
+    z-index: -1;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #d9dee6 0%, #ffffff 45%, #c9d0da 100%);
+    box-shadow: -4px 0 10px rgba(4, 20, 45, 0.18);
+    opacity: 0;
+    transition: left 0.6s var(--dock-ease) 0.04s, opacity 0.2s ease 0.55s;
+  }
+  .nav-dock.is-open .header-menu::after {
+    left: 0;
+    opacity: 1;
+    transition: left 0.6s var(--dock-ease), opacity 0.15s ease;
+  }
+
+  /* link gulo: icon er kach theke (dan) aage, bam e pore */
+  .nav-dock .mobile-nav-links > * {
+    opacity: 0;
+    transform: translateX(26px);
+    transition: opacity 0.18s ease, transform 0.3s var(--dock-ease);
+    transition-delay: calc(var(--out, 0) * 0.07s); /* roll er shathe bam theke dan e lukay */
+  }
+  .nav-dock.is-open .mobile-nav-links > * {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.35s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(0.1s + var(--in, 0) * 0.06s);
+  }
+  .nav-dock .mobile-nav-links > :nth-child(5) { --in: 0; --out: 4; }
+  .nav-dock .mobile-nav-links > :nth-child(4) { --in: 1; --out: 3; }
+  .nav-dock .mobile-nav-links > :nth-child(3) { --in: 2; --out: 2; }
+  .nav-dock .mobile-nav-links > :nth-child(2) { --in: 3; --out: 1; }
+  .nav-dock .mobile-nav-links > :nth-child(1) { --in: 4; --out: 0; }
+
+  /* menu icon: chhoto brand-color gol er bhitor, shob link e ek rokom */
+  .nav-dock .nav-link { gap: 10px; }
+  .nav-dock .nav-link .nav-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: rgba(var(--cg-brand-rgb, 0, 0, 0), 0.08);
+    color: var(--cg-black, #000);
+    font-size: 0.8rem;
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+  .nav-dock .nav-link:hover .nav-icon,
+  .nav-dock .nav-link.active .nav-icon {
+    background: var(--cg-black, #000);
+    color: #fff;
+  }
+  .nav-dock .nav-link::after { left: 40px; }
+  .nav-dock .nav-link:hover::after,
+  .nav-dock .nav-link.active::after { width: calc(100% - 40px); }
+
+  /* shada carpet e brand color er lekha */
+  .nav-dock .nav-link,
+  .nav-dock .nav-link:hover,
+  .nav-dock .nav-link.active { color: var(--cg-black, #000); }
+  .nav-dock .nav-link::after { background: var(--cg-black, #000); }
+  .header.scrolled .nav-dock .nav-link { font-size: 0.95rem; }
+
+  /* dropdown carpet er niche */
+  .nav-dock .dropdown-menu { top: calc(100% + 18px); }
+  .nav-dock .dropdown-menu::before { /* hover er jonno fanka jayga bhora */
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -20px;
+    height: 20px;
+  }
+}
+
+/* choto desktop: carpet logo er upor jeno na pore */
+@media (min-width: 1025px) and (max-width: 1440px) {
+  .nav-dock .header-menu { gap: 1.5rem; padding-left: 26px; }
+}
+
+@media (max-width: 1024px) {
+  .nav-dock { display: contents; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-dock .header-menu::before,
+  .nav-dock .header-menu::after,
+  .nav-dock .mobile-nav-links > * { transition-duration: 0.01s !important; transition-delay: 0s !important; }
+}
+
+/* ==================================================================
+   Transparent header (Group): hero r upore bhashe thake, kono background
+   nei. Scroll korle lekha porar jonno halka kach (glass) er moto hoy.
+   ================================================================== */
+.header {
+  position: fixed;
+  left: 0;
+  right: 0;
+  background: transparent;
+  border-bottom-color: transparent;
+  box-shadow: none;
+}
+.header.scrolled {
+  background: rgba(var(--cg-brand-rgb, 0, 0, 0), 0.72);
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 10px 30px rgba(4, 20, 45, 0.18);
+}
+/* hero header er niche theke shuru, tai uchchota header porjonto bare */
+body.cg-blue .hs--full { height: clamp(580px, 100vh, 940px); }
+body.cg-blue .hs--page { height: clamp(500px, calc(68vh + 82px), 680px); }
+body.cg-blue .hs__content { padding-top: 82px; }
+/* header er lekha porar jonno uporer dike halka chhaya */
+body.cg-blue .hs__media::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 190px;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(var(--cg-shade, 0, 0, 0), 0.6) 0%, rgba(var(--cg-shade, 0, 0, 0), 0) 100%);
+}
+@media (max-width: 1024px) {
+  body.cg-blue .hs--full { height: clamp(500px, 82vh, 680px); }
+  body.cg-blue .hs--page { height: clamp(440px, calc(58vh + 68px), 560px); }
+  body.cg-blue .hs__content { padding-top: 68px; }
+}
+
+/* ==================================================================
+   Slim header: 100% zoom / choto laptop screen e header kom jayga ney
+   ================================================================== */
+@media (min-width: 1025px) {
+  .header { padding: 0.55rem 6%; }
+  .header.scrolled { padding: 0.4rem 6%; }
+  .company-logo { height: 48px; }
+  .header.scrolled .company-logo { height: 42px; transform: none; }
+  .company-name { font-size: 1.3rem; }
+  .company-suffix { font-size: 0.9rem; }
+  .header.scrolled .company-name { font-size: 1.15rem; }
+  .header.scrolled .company-suffix { font-size: 0.8rem; }
+  .nav-dock__btn { width: 48px; height: 48px; }
+  .nav-dock__icon { width: 36px; height: 36px; padding-right: 10px; }
+  .nav-dock .header-menu { height: 54px; margin-top: -27px; }
+  .nav-dock .header-menu::before { clip-path: inset(0 0 0 calc(100% - 48px) round 999px); }
+  .nav-dock.is-open .header-menu::before { clip-path: inset(0 0 0 0 round 999px); }
+  .nav-dock .header-menu::after { left: calc(100% - 48px); }
+  .nav-dock.is-open .header-menu::after { left: 0; }
+  body.cg-blue .hs__content { padding-top: 64px; }
+}
+/* kom uchchotar screen (100% zoom laptop) */
+@media (min-width: 1025px) and (max-height: 760px) {
+  .header { padding: 0.4rem 6%; }
+  .header.scrolled { padding: 0.3rem 6%; }
+  .company-logo { height: 42px; }
+  .header.scrolled .company-logo { height: 38px; }
+  .company-name { font-size: 1.15rem; }
+  .company-suffix { font-size: 0.8rem; }
+  .header.scrolled .company-name { font-size: 1.05rem; }
+  .header.scrolled .company-suffix { font-size: 0.74rem; }
+  .nav-dock__btn { width: 44px; height: 44px; }
+  .nav-dock__icon { width: 32px; height: 32px; padding-right: 9px; }
+  .nav-dock .header-menu { height: 50px; margin-top: -25px; }
+  .nav-dock .header-menu::before { clip-path: inset(0 0 0 calc(100% - 44px) round 999px); }
+  .nav-dock .header-menu::after { left: calc(100% - 44px); }
+  body.cg-blue .hs__content { padding-top: 56px; }
 }

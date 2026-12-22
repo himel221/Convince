@@ -7,8 +7,9 @@ export const APPARELS = {
   facebook: 'https://www.facebook.com/profile.php?id=61597271812265',
   nav: [
     { to: '/cal', label: 'Home' },
+    { to: '/cal/about', label: 'About Us' },
     { to: '/cal/products', label: 'Products' },
-    { to: '/cal/buyers', label: 'Buyers' },
+    { to: '/cal/sustainability', label: 'Sustainability' },
     { to: '/cal/contact', label: 'Contact Us' },
   ],
 };
@@ -21,8 +22,9 @@ export const ZIPPER = {
   facebook: 'https://www.facebook.com/ConvinceZipperAccessoriesLtd',
   nav: [
     { to: '/cza', label: 'Home' },
+    { to: '/cza/about', label: 'About Us' },
     { to: '/cza/products', label: 'Products' },
-    { to: '/cza/buyers', label: 'Buyers' },
+    { to: '/cza/sustainability', label: 'Sustainability' },
     { to: '/cza/contact', label: 'Contact Us' },
   ],
 };
@@ -35,8 +37,9 @@ export const DYEING = {
   facebook: 'https://www.facebook.com/ConvinceDyeingIndustriesLtd',
   nav: [
     { to: '/cdl', label: 'Home' },
+    { to: '/cdl/about', label: 'About Us' },
     { to: '/cdl/products', label: 'Products' },
-    { to: '/cdl/buyers', label: 'Buyers' },
+    { to: '/cdl/sustainability', label: 'Sustainability' },
     { to: '/cdl/contact', label: 'Contact Us' },
   ],
 };

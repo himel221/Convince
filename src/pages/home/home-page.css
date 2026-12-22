@@ -15,18 +15,18 @@
 .hm-highlights {
   list-style: none;
   padding: 0;
-  margin: 30px 0 36px;
+  margin: 26px 0 32px;
   display: grid;
-  gap: 18px;
+  gap: 12px;
 }
 .hm-highlights li {
   display: flex;
-  align-items: flex-start;
-  gap: 16px;
+  align-items: center;
+  gap: 14px;
 }
 .hm-highlights i {
-  flex: 0 0 46px;
-  height: 46px;
+  flex: 0 0 40px;
+  height: 40px;
   border-radius: 12px;
   background: var(--cg-black);
   color: #fff;
@@ -38,7 +38,6 @@
   display: block;
   font-size: 1rem;
   color: var(--cg-black);
-  margin-bottom: 2px;
 }
 .hm-highlights span { font-size: 0.9rem; color: var(--cg-muted); }
 
@@ -123,7 +122,7 @@
   position: absolute;
   top: 14px;
   left: 14px;
-  background: #000;
+  background: var(--cg-black, #000);
   color: #fff;
   font-size: 0.75rem;
   font-weight: 700;
@@ -190,37 +189,45 @@
   border-bottom: 1px solid var(--cg-line);
 }
 .hm-glance__grid { display: grid; grid-template-columns: repeat(4, 1fr); }
-.hm-glance__stat { padding: 34px 24px; border-right: 1px solid rgba(0, 0, 0, 0.09); }
+/* Compact stat: number bam e, lekha dan e (ek line e chhoto uchchota) */
+.hm-glance__stat {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 22px 24px;
+  border-right: 1px solid rgba(var(--cg-shade, 0, 0, 0), 0.09);
+}
 .hm-glance__stat:first-child { padding-left: 0; }
 .hm-glance__stat:last-child { border-right: 0; }
 .hm-glance__num {
-  font-size: clamp(2rem, 3.6vw, 2.8rem);
+  flex: 0 0 auto;
+  font-size: clamp(1.6rem, 2.2vw, 2rem);
   font-weight: 800;
   line-height: 1;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.03em;
   color: var(--cg-black);
   font-variant-numeric: tabular-nums;
 }
-.hm-glance__label { margin-top: 10px; font-weight: 700; color: var(--cg-ink); }
+.hm-glance__label { font-size: 0.9rem; font-weight: 700; line-height: 1.25; color: var(--cg-ink); }
 .hm-glance__sub {
-  margin-top: 4px;
-  font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
-  font-size: 0.7rem;
-  letter-spacing: 0.06em;
+  margin-top: 3px;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #6b6b6b;
+  color: var(--cg-soft, #8a8a8a);
 }
 @media (max-width: 900px) {
   .hm-glance__grid { grid-template-columns: repeat(2, 1fr); }
-  .hm-glance__stat { padding: 26px 20px; }
+  .hm-glance__stat { padding: 18px 16px; }
   .hm-glance__stat:nth-child(odd) { padding-left: 0; }
   .hm-glance__stat:nth-child(2) { border-right: 0; }
-  .hm-glance__stat:nth-child(-n + 2) { border-bottom: 1px solid rgba(0, 0, 0, 0.09); }
+  .hm-glance__stat:nth-child(-n + 2) { border-bottom: 1px solid rgba(var(--cg-shade, 0, 0, 0), 0.09); }
 }
 @media (max-width: 576px) {
-  .hm-glance__stat { padding: 22px 14px; }
-  .hm-glance__num { font-size: 1.9rem; }
-  .hm-glance__label { font-size: 0.88rem; }
+  .hm-glance__stat { padding: 16px 12px; flex-direction: column; align-items: flex-start; gap: 8px; }
+  .hm-glance__num { font-size: 1.6rem; }
+  .hm-glance__label { font-size: 0.84rem; }
 }
 
 /* ---------- Products marquee ---------- */
@@ -238,6 +245,12 @@
   /* motion: src/Marquee.jsx (auto + manual) */
 }
 .hm-product {
+  /* button (popup khole): default button style soriye card er moto */
+  display: block;
+  padding: 0;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
   flex: 0 0 260px;
   background: #fff;
   border: 1px solid var(--cg-line);
@@ -332,7 +345,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(0deg, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0) 60%);
+  background: linear-gradient(0deg, rgba(var(--cg-shade, 0, 0, 0), 0.8) 0%, rgba(var(--cg-shade, 0, 0, 0), 0) 60%);
 }
 .hm-news__body {
   position: absolute;
@@ -348,7 +361,7 @@
   letter-spacing: 0.16em;
   text-transform: uppercase;
   background: #fff;
-  color: #000;
+  color: var(--cg-black, #000);
   padding: 5px 10px;
   border-radius: 4px;
   margin-bottom: 10px;
@@ -468,4 +481,14 @@
 @media (max-width: 576px) {
   .hm-sus__pillars { grid-template-columns: 1fr; }
   .hm-sus__badge { right: 12px; bottom: 12px; padding: 12px 14px; }
+}
+
+/* Site-wide font (Space Grotesk) ekhon src/index.css e */
+/* glance er label ek line e thake */
+@media (min-width: 901px) {
+  body.hm-font .hm-glance__stat { gap: 14px; padding-left: 20px; padding-right: 20px; }
+  body.hm-font .hm-glance__stat:first-child { padding-left: 0; }
+  body.hm-font .hm-glance__label,
+  body.hm-font .hm-glance__sub { white-space: nowrap; }
+  body.hm-font .hm-glance__sub { letter-spacing: 0.04em; }
 }

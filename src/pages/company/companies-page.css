@@ -148,7 +148,7 @@
   font-size: 0.72rem;
   font-weight: 600;
   color: #fff;
-  background: linear-gradient(0deg, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0));
+  background: linear-gradient(0deg, rgba(var(--cg-shade, 0, 0, 0), 0.75), rgba(var(--cg-shade, 0, 0, 0), 0));
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -242,6 +242,24 @@
   display: flex;
   align-items: center;
   justify-content: center;
+}
+/* Brand keyword chip (lomba list er bodole) */
+.co-keys {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.co-keys li {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--cg-line);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--cg-black);
+  background: #fff;
 }
 .co-profile__actions {
   display: flex;
@@ -447,4 +465,219 @@
   .co-profile__actions .cg-btn { flex: 1 1 100%; }
   .co-flow { grid-template-columns: 1fr; }
   .co-profile__no { width: 52px; height: 52px; font-size: 1.15rem; }
+}
+
+/* ==================================================================
+   Company stack (boro screen): protita company puro screen jure atke
+   thake, porer ta niche theke uthe dheke dey. Dheke jawa panel ektu
+   chhoto + andhokar hoy (--cover: 0 - 1, JS theke).
+   ================================================================== */
+.co-stack {
+  --co-head: 62px; /* scroll korle header er uchchota */
+  position: relative;
+  margin-top: 8px;
+}
+.co-stack__panel {
+  --cover: 0;
+  position: sticky;
+  top: var(--co-head);
+  height: calc(100vh - var(--co-head));
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #fff;
+  overflow: hidden;
+  scroll-margin-top: var(--co-head);
+  border-top: 1px solid var(--cg-line);
+  box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.12);
+  transform-origin: 50% 0;
+  transform: scale(calc(1 - var(--cover) * 0.06));
+  border-radius: calc(var(--cover) * 22px);
+}
+.co-stack__panel:first-child { box-shadow: none; border-top: 0; }
+/* Dheke jawar somoy andhokar */
+.co-stack__panel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: var(--cg-black, #000);
+  opacity: calc(var(--cover) * 0.55);
+  pointer-events: none;
+}
+/* Panel er por thamar jayga (60% screen): ei somoy panel puro dekha jay, tarpor porer ta ashe */
+.co-stack__dwell { height: 60vh; }
+
+/* Jor shongkhya: chobi bam e, lekha dan e */
+.co-stack__panel--flip .co-stack__media { order: -1; }
+
+/* ---------- Lekha ---------- */
+.co-stack__text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px clamp(40px, 6vw, 96px);
+}
+.co-stack__text h3 {
+  font-size: clamp(1.6rem, 2.4vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 6px 0 10px;
+  color: var(--cg-black);
+}
+.co-stack__text .co-profile__desc,
+.co-stack__text .co-metrics,
+.co-stack__text .co-specs { max-width: 560px; }
+/* Specialty 3 column e: kom line, button upore thake */
+.co-stack__text .co-specs { grid-template-columns: repeat(3, auto); justify-content: start; gap: 10px 26px; }
+
+/* Kom uchu screen (laptop): ektu compact, jate button shoho shob dekha jay */
+@media (max-height: 820px) {
+  .co-stack__text { padding-top: 24px; padding-bottom: 24px; }
+  .co-stack__text .co-profile__tag { margin-bottom: 12px; }
+  .co-stack__text h3 { font-size: clamp(1.45rem, 2.1vw, 1.9rem); margin-bottom: 6px; }
+  .co-stack__text .co-profile__headline { margin-bottom: 10px; }
+  .co-stack__text .co-profile__desc { font-size: 0.9rem; line-height: 1.65; margin-bottom: 18px; }
+  .co-stack__text .co-metrics { margin-bottom: 16px; }
+  .co-stack__text .co-metrics > div { padding: 11px 14px; }
+  .co-stack__text .co-specs { margin-bottom: 20px; gap: 8px 22px; }
+  .co-stack__text .co-specs li { font-size: 0.86rem; }
+  .co-stack__text .cg-btn { padding: 12px 24px; }
+}
+
+/* Panel screen e ashle lekha line by line uthe ashe */
+.co-stack__text > * {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(0.1s + var(--co-i, 0) * 0.05s);
+}
+.co-stack__panel.is-in .co-stack__text > * { opacity: 1; transform: none; }
+.co-stack__text > :nth-child(2) { --co-i: 1; }
+.co-stack__text > :nth-child(3) { --co-i: 2; }
+.co-stack__text > :nth-child(4) { --co-i: 3; }
+.co-stack__text > :nth-child(5) { --co-i: 4; }
+.co-stack__text > :nth-child(6) { --co-i: 5; }
+.co-stack__text > :nth-child(7) { --co-i: 6; }
+.co-stack__text > :nth-child(8) { --co-i: 7; }
+
+/* ---------- Chobi ---------- */
+.co-stack__media {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  background: var(--cg-black, #000);
+}
+.co-stack__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  clip-path: inset(100% 0 0 0); /* niche theke upore unveil */
+  transform: scale(1.14);
+  transition:
+    clip-path 1s cubic-bezier(0.77, 0, 0.18, 1),
+    transform 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.co-stack__panel.is-in .co-stack__media img {
+  clip-path: inset(0 0 0 0);
+  transform: none;
+}
+.co-stack__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(var(--cg-shade, 0, 0, 0), 0) 45%, rgba(var(--cg-shade, 0, 0, 0), 0.65) 100%);
+}
+
+/* Chhoto uchchotar screen (100% zoom laptop ~600px): shob kichu ek screen e */
+.co-stack__text .co-keys { max-width: 560px; }
+@media (max-height: 820px) {
+  .co-stack__text .co-keys { margin-bottom: 20px; }
+}
+@media (max-height: 680px) {
+  .co-stack { --co-head: 58px; }
+  .co-stack__text { padding-top: 16px; padding-bottom: 16px; }
+  .co-stack__text .co-profile__tag { margin-bottom: 10px; padding: 5px 12px; font-size: 0.68rem; }
+  .co-stack__text h3 { font-size: clamp(1.35rem, 2vw, 1.7rem); margin: 0 0 4px; }
+  .co-stack__text .co-profile__headline { font-size: 0.95rem; margin-bottom: 6px; }
+  .co-stack__text .co-profile__desc { margin-bottom: 14px; }
+  .co-stack__text .co-metrics { margin-bottom: 14px; }
+  .co-stack__text .co-metrics > div { padding: 9px 14px; }
+  .co-stack__text .co-metrics dd { font-size: 0.95rem; }
+  .co-stack__text .co-keys { margin-bottom: 16px; gap: 6px; }
+  .co-stack__text .co-keys li { padding: 4px 12px; font-size: 0.76rem; }
+  .co-stack__text .cg-btn { padding: 10px 22px; }
+}
+.co-stack__text .co-profile__tag { align-self: flex-start; }
+
+/* ==================================================================
+   Photo collage: 4 ta chobi elomelo vabe ekta-r upor ekta
+   (--x/--y = jayga, --r = ghurano, --fx/--fy/--fr = kotha theke uthe ashe)
+   ================================================================== */
+.co-stack__media {
+  background:
+    radial-gradient(circle at 30% 25%, rgba(var(--cg-brand-rgb, 0, 0, 0), 0.07), transparent 55%),
+    radial-gradient(circle at 75% 80%, rgba(var(--cg-brand-rgb, 0, 0, 0), 0.09), transparent 55%),
+    #f4f6fa;
+}
+.co-stack__media::after { display: none; }
+
+.co-collage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 340px;
+}
+.co-collage__card {
+  position: absolute;
+  margin: 0;
+  left: var(--x);
+  top: var(--y);
+  height: var(--h, 52%);
+  aspect-ratio: 4 / 5;
+  padding: 8px;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 18px 40px rgba(var(--cg-shade, 0, 0, 0), 0.22), 0 2px 6px rgba(var(--cg-shade, 0, 0, 0), 0.12);
+  z-index: var(--z);
+  opacity: 0;
+  transform: rotate(var(--r));
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+}
+/* Upor theke ghure eshe table e pore jawa */
+@keyframes co-drop {
+  0%   { opacity: 0; transform: translate(var(--fx), var(--fy)) rotate(var(--fr)) scale(1.12); }
+  45%  { opacity: 1; }
+  100% { opacity: 1; transform: rotate(var(--r)); }
+}
+.co-collage__card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+}
+/* Elomelo jayga (shob company te ek, flip panel e ulto dike) */
+.co-collage__card--1 { --x: 6%;  --y: 9%;  --h: 50%; --r: -9deg; --z: 1; --d: 0; --fx: -60%; --fy: -40%; --fr: -26deg; }
+.co-collage__card--2 { --x: 53%; --y: 3%;  --h: 45%; --r: 7deg;  --z: 2; --d: 1; --fx: 60%;  --fy: -45%; --fr: 24deg; }
+.co-collage__card--3 { --x: 58%; --y: 41%; --h: 50%; --r: 10deg; --z: 3; --d: 2; --fx: 55%;  --fy: 55%;  --fr: 28deg; }
+.co-collage__card--4 { --x: 25%; --y: 39%; --h: 54%; --r: -3deg; --z: 4; --d: 3; --fx: -50%; --fy: 60%;  --fr: -22deg; }
+
+/* Panel screen e ashle (stack) / scroll e dekha gele (list) chobi gulo bose jay */
+.co-stack__panel.is-in .co-collage__card,
+.co-profile__media.is-visible .co-collage__card {
+  animation: co-drop 1.1s cubic-bezier(0.34, 1.25, 0.64, 1) both;
+  animation-delay: calc(0.15s + var(--d) * 0.16s);
+}
+/* Hover: chobi soja hoye shobar upore */
+.co-collage__card:hover {
+  z-index: 10;
+  transform: rotate(0deg) scale(1.06) !important;
+  box-shadow: 0 28px 60px rgba(var(--cg-shade, 0, 0, 0), 0.3);
+}
+
+/* List mode (chhoto screen): fixed uchchotar box */
+.co-profile__media .co-collage { height: clamp(320px, 52vw, 460px); }
+@media (max-width: 576px) {
+  .co-collage__card { padding: 5px; border-radius: 10px; }
+  .co-collage__card img { border-radius: 6px; }
 }

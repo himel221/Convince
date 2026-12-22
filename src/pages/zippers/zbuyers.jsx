@@ -1,5 +1,6 @@
 // zbuyers.jsx - Convince Zipper & Accessories buyers (shared BuyersPage + zipper data)
 import React from 'react';
+import { Link } from 'react-router-dom';
 import Base2 from './base2.jsx';
 import BuyersPage from '../concern/BuyersPage.jsx';
 
@@ -45,6 +46,21 @@ const CONFIG = {
   shortName: 'Convince Zipper',
   heroSlides: ['2.jpg', '1.jpg', 'metal zippers.jpg'],
   heroSentence: "We are proud to supply the trims behind the world's favourite fashion brands",
+  // Convince Group er hero design
+  hero: {
+    eyebrow: 'Our Buyers  ·  Convince Zipper & Accessories',
+    sentence: ['The trims behind', "the world's favourite brands."],
+    lead: 'We supply zippers and accessories to fashion brands across Europe, North America and Asia.',
+    actions: (
+      <>
+        <a href="#abr-partners" className="cg-btn cg-btn--light">
+          Our Partners <i className="fas fa-arrow-down" />
+        </a>
+        <Link to="/cza/contact" className="cg-btn cg-btn--ghost">Become a Buyer</Link>
+      </>
+    ),
+    tags: ['Europe', 'North America', 'Asia'],
+  },
   buyers: BUYERS,
   regions: ['all', 'Europe', 'North America', 'Asia'],
   stats: STATS,

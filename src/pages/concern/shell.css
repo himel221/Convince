@@ -283,7 +283,7 @@ body {
 .aps-nav {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 22px;
 }
 .aps-nav ul {
   display: flex;
@@ -294,7 +294,7 @@ body {
 .aps-nav__link {
   position: relative;
   display: block;
-  padding: 10px 16px;
+  padding: 10px 14px;
   color: rgba(255, 255, 255, 0.78);
   font-size: 0.93rem;
   font-weight: 500;
@@ -321,6 +321,7 @@ body {
 .aps-nav__link.is-active { color: #fff; }
 .aps-nav__cta { padding: 9px 20px; font-size: 0.84rem; }
 .aps-nav__group {
+  flex-shrink: 0; /* "A concern of Convince Group" chepe jeno na jay */
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -337,7 +338,7 @@ body {
   border-radius: 8px;
   border: 1px solid rgba(255, 255, 255, 0.3);
 }
-.aps-nav__group span { display: flex; flex-direction: column; font-size: 0.84rem; font-weight: 600; }
+.aps-nav__group span { display: flex; flex-direction: column; font-size: 0.84rem; font-weight: 600; white-space: nowrap; }
 .aps-nav__group small {
   font-size: 0.62rem;
   font-weight: 500;
@@ -347,6 +348,8 @@ body {
 }
 .aps-nav__group:hover { opacity: 0.8; }
 .aps-nav__link { white-space: nowrap; }
+/* Menu te beshi item (Apparels: 6 ta) thakleo ek line e dhore */
+.aps-nav ul { gap: 2px; }
 /* Majhari screen e jayga kom: shudhu Group logo (title e naam) */
 @media (max-width: 1240px) and (min-width: 901px) {
   .aps-nav { gap: 18px; }

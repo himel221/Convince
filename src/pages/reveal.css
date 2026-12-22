@@ -1,0 +1,126 @@
+/* ==================================================================
+   reveal.css — scroll korle corporate / professional animation
+   Shudhu `.rv-page` page gulote (Home, About). useReveal() je `.cg-reveal`
+   e `is-visible` bosay, sheta dekhe bhitorer jinish gulo ekta-r por ekta ashe.
+   ================================================================== */
+.rv-page {
+  --rv-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --rv-dur: 0.9s;
+}
+
+/* ---------- 1. Card / box: ektu beshi niche theke, smooth ---------- */
+.rv-page .cg-reveal {
+  transform: translateY(40px);
+  transition:
+    opacity 0.8s var(--rv-ease),
+    transform var(--rv-dur) var(--rv-ease);
+  transition-delay: var(--cg-delay, 0s);
+}
+.rv-page .cg-reveal.is-visible { transform: none; }
+
+/* ---------- 2. Lekha (heading block): nije na nore, bhitorer line gulo por por ---------- */
+.rv-page :is(.cg-head, .hm-intro__text, .hm-sus__text, .ab-intro__text, .aps-head, .ap-head-split, .ap-about__text, .ap-team__text, .ap-sus__text).cg-reveal {
+  opacity: 1;
+  transform: none;
+}
+/* Je gulo animate hobe: text block er shorashori child, ar split heading er bhitorer div er child */
+.rv-page :is(.cg-head, .hm-intro__text, .hm-sus__text, .ab-intro__text, .aps-head, .ap-head-split, .ap-about__text, .ap-team__text, .ap-sus__text).cg-reveal > :not(div:not([class])),
+.rv-page :is(.cg-head, .ap-head-split).cg-reveal > div:not([class]) > * {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.7s var(--rv-ease),
+    transform var(--rv-dur) var(--rv-ease),
+    clip-path 1s var(--rv-ease);
+  transition-delay: calc(var(--cg-delay, 0s) + var(--rv, 0s));
+}
+.rv-page :is(.cg-head, .hm-intro__text, .hm-sus__text, .ab-intro__text, .aps-head, .ap-head-split, .ap-about__text, .ap-team__text, .ap-sus__text).cg-reveal.is-visible > :not(div:not([class])),
+.rv-page :is(.cg-head, .ap-head-split).cg-reveal.is-visible > div:not([class]) > * {
+  opacity: 1;
+  transform: none;
+}
+/* Por por delay (0.1s kore) */
+.rv-page .cg-reveal > :nth-child(2),
+.rv-page :is(.cg-head, .ap-head-split) > div:not([class]) > :nth-child(2) { --rv: 0.1s; }
+.rv-page .cg-reveal > :nth-child(3),
+.rv-page :is(.cg-head, .ap-head-split) > div:not([class]) > :nth-child(3) { --rv: 0.2s; }
+.rv-page .cg-reveal > :nth-child(4) { --rv: 0.3s; }
+.rv-page .cg-reveal > :nth-child(5) { --rv: 0.4s; }
+.rv-page .cg-reveal > :nth-child(n + 6) { --rv: 0.5s; }
+/* Split heading er dan pasher button: lekhar por */
+.rv-page :is(.cg-head--split, .ap-head-split).cg-reveal > :not(div:not([class])) { --rv: 0.3s; }
+
+/* Title: upore uthte uthte upor theke niche "wipe" hoye dekha jay */
+.rv-page .cg-reveal :is(.cg-title, .aps-title) {
+  clip-path: polygon(-5% -25%, 105% -25%, 105% -25%, -5% -25%);
+}
+.rv-page .cg-reveal.is-visible :is(.cg-title, .aps-title) {
+  clip-path: polygon(-5% -25%, 105% -25%, 105% 135%, -5% 135%);
+}
+
+/* Eyebrow er line ta bam theke ankhe uthe */
+.rv-page .cg-reveal :is(.cg-eyebrow, .aps-eyebrow)::before {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.8s var(--rv-ease) calc(var(--cg-delay, 0s) + 0.15s);
+}
+.rv-page :is(.cg-head--center, .aps-head--center).cg-reveal :is(.cg-eyebrow, .aps-eyebrow)::before { transform-origin: right; }
+.rv-page .cg-reveal.is-visible :is(.cg-eyebrow, .aps-eyebrow)::before { transform: none; }
+
+/* ---------- 3. Chobi: niche theke upore "unveil" + zoom theke thik hoy ---------- */
+.rv-page :is(.hm-intro__media, .hm-sus__media, .ab-intro__media, .ap-about__media, .ap-team__media).cg-reveal {
+  transform: none; /* box nore na, shudhu chobi */
+}
+.rv-page :is(.hm-intro__media, .hm-sus__media, .ap-team__media).cg-reveal img,
+.rv-page .ap-about__media.cg-reveal .ap-about__img img,
+.rv-page .ab-intro__media.cg-reveal :is(.ab-intro__main, .ab-intro__sub) img {
+  clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%);
+  transform: scale(1.14);
+  transition:
+    clip-path 1.1s var(--rv-ease),
+    transform 1.6s var(--rv-ease);
+}
+.rv-page .ab-intro__media.cg-reveal .ab-intro__sub img { transition-delay: 0.25s; }
+.rv-page :is(.hm-intro__media, .hm-sus__media, .ap-team__media).cg-reveal.is-visible img,
+.rv-page .ap-about__media.cg-reveal.is-visible .ap-about__img img,
+.rv-page .ab-intro__media.cg-reveal.is-visible :is(.ab-intro__main, .ab-intro__sub) img {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  transform: none;
+}
+
+/* Card er chobi (company, leader): ashar somoy halka zoom theke thik hoy */
+.rv-page .cg-reveal:not(.is-visible) :is(.hm-company__img, .ab-leader__img, .ap-director__img) img {
+  transform: scale(1.12);
+}
+.rv-page .cg-reveal.is-visible :is(.hm-company__img, .ab-leader__img, .ap-director__img) img {
+  transition: transform 1.2s var(--rv-ease);
+}
+
+/* ---------- Animation kom chaile shob shathe shathe ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .rv-page .cg-reveal,
+  .rv-page .cg-reveal *,
+  .rv-page .cg-reveal :is(.cg-eyebrow, .aps-eyebrow)::before {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---------- 4. Nije-nije tag kora block (useReveal -> data-rv) ---------- */
+.rv-page [data-rv] {
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity 0.8s var(--rv-ease),
+    transform var(--rv-dur) var(--rv-ease);
+  transition-delay: var(--cg-delay, 0s);
+}
+.rv-page [data-rv].is-visible {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rv-page [data-rv] { opacity: 1 !important; transform: none !important; transition: none !important; }
+}

@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import useReveal from '../useReveal.js';
 import HeroSlider from '../../HeroSlider.jsx';
+import '../reveal.css';
 import './buyers.css';
 
 const fallback = (text) =>
@@ -45,12 +46,14 @@ const BuyersPage = ({ Base, config }) => {
 
   return (
     <Base flush>
-      <div className="aps-page abr-page">
+      <div className={`aps-page abr-page ${config.hero ? 'rv-page' : ''}`}>
         {/* ================= HERO ================= */}
         <HeroSlider
           label={`${config.shortName} buyers`}
           slides={config.heroSlides}
           sentence={config.heroSentence}
+          // config.hero thakle Convince Group er hero design (eyebrow, 2 line, lead, button, tags)
+          {...(config.hero ? { size: 'full', interval: 3000, ...config.hero } : {})}
           wave="#000"
         />
 

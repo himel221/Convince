@@ -17,6 +17,7 @@ import './hero-slider.css';
  * lead     = heading er niche supporting paragraph (optional)
  * actions  = button gulo (optional, JSX)
  * tags     = niche chhoto list, jemon business gulor naam (optional)
+ * interval = koto ms por por chobi bodlabe (default SLIDE_MS)
  */
 const SLIDE_MS = 4200;
 const CURTAIN_MS = 800;
@@ -34,7 +35,7 @@ const reducedMotion = () =>
 
 const HeroSlider = ({
   slides, sentence, size = 'page', overlap = false, underHeader = false, wave = '#fff', label,
-  eyebrow, lead, actions, tags,
+  eyebrow, lead, actions, tags, interval = SLIDE_MS,
 }) => {
   const items = slides.map((s) => (typeof s === 'string' ? { img: s } : s));
   const total = items.length;
@@ -65,7 +66,7 @@ const HeroSlider = ({
   useEffect(() => {
     if (paused || total < 2 || reducedMotion()) return undefined;
     let id;
-    const start = () => { id = setTimeout(() => go(1), SLIDE_MS); };
+    const start = () => { id = setTimeout(() => go(1), interval); };
     // Intro (splash) cholle, shesh howar por timer shuru
     if (document.body.classList.contains('cg-splash-on')) {
       window.addEventListener('cg:splash-done', start, { once: true });
@@ -76,7 +77,7 @@ const HeroSlider = ({
       clearTimeout(id);
       window.removeEventListener('cg:splash-done', start);
     };
-  }, [paused, total, go, run]);
+  }, [paused, total, go, run, interval]);
 
   // Porer chobi age theke load, jate curtain khali na dekhay
   const nextImg = items[(current + 1) % total].img;
@@ -105,7 +106,7 @@ const HeroSlider = ({
   return (
     <section
       className={`hs hs--${size} ${overlap ? 'hs--overlap' : ''} ${underHeader ? 'hs--under' : ''} ${lead ? 'hs--rich' : ''}`}
-      style={{ '--hs-wave': wave }}
+      style={{ '--hs-wave': wave, '--hs-zoom': `${interval + 1000}ms` }}
       aria-roledescription="carousel"
       aria-label={label}
       onMouseEnter={() => setPaused(true)}
