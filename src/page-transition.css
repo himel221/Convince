@@ -157,9 +157,9 @@
   .pt__name strong { letter-spacing: 0.16em; margin-right: -0.16em; }
 }
 
-/* Convince Group page e jawar somoy: Regent Blue panel + blue logo */
+/* Convince Group page e jawar somoy: Midnight Navy panel + blue logo */
 .pt:not(.pt--company) .pt__half {
-  background: radial-gradient(ellipse at 50% 45%, #1a4a8a 0%, #103C76 55%, #0b2c58 100%);
+  background: radial-gradient(ellipse at 50% 45%, #1c3f78 0%, #143161 55%, #0c2049 100%);
 }
 .pt:not(.pt--company) .pt__logo,
 .pt:not(.pt--company) .pt__logo-ghost { filter: none; }

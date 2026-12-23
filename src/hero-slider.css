@@ -188,8 +188,8 @@ body.cg-splash-on .hs__tags { animation-play-state: paused; }
 .hs--under.hs--page { height: clamp(520px, 80vh, 680px); }
 .hs--under .hs__shade {
   background:
-    linear-gradient(180deg, rgba(0, 0, 0, 0.75) 0, rgba(0, 0, 0, 0) 190px),
-    linear-gradient(90deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.46) 48%, rgba(0, 0, 0, 0.08) 100%);
+    linear-gradient(180deg, rgba(var(--cg-shade, 0, 0, 0), 0.75) 0, rgba(var(--cg-shade, 0, 0, 0), 0) 190px),
+    linear-gradient(90deg, rgba(var(--cg-shade, 0, 0, 0), 0.72) 0%, rgba(var(--cg-shade, 0, 0, 0), 0.46) 48%, rgba(var(--cg-shade, 0, 0, 0), 0.08) 100%);
 }
 
 /* Splash cholar somoy hero animation thame thake */

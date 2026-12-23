@@ -5,12 +5,17 @@ export const APPARELS = {
   home: '/cal',
   contactPath: '/cal/contact',
   facebook: 'https://www.facebook.com/profile.php?id=61597271812265',
+  brand: 'cal', // navy (#143161) + Highland Green (#245441)
+  layout: 'group', // Convince Group er moto header + footer
+  logo: 'cg-green.png', // CG logo, Highland Green e
+  groupLink: false,
+  quoteButton: false,
+  blurb: 'Export knitwear for global fashion brands. A Convince Group company.',
   nav: [
-    { to: '/cal', label: 'Home' },
-    { to: '/cal/about', label: 'About Us' },
-    { to: '/cal/products', label: 'Products' },
-    { to: '/cal/sustainability', label: 'Sustainability' },
-    { to: '/cal/contact', label: 'Contact Us' },
+    { to: '/cal', label: 'Home', icon: 'fa-house' },
+    { to: '/cal/products', label: 'Products', icon: 'fa-shirt' },
+    { to: '/cal/buyers', label: 'Buyers', icon: 'fa-handshake' },
+    { to: '/cal/contact', label: 'Contact Us', icon: 'fa-envelope' },
   ],
 };
 

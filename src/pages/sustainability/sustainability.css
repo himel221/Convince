@@ -112,16 +112,17 @@
   box-shadow: var(--cg-shadow);
 }
 .su-init__p {
-  font-size: 0.97rem;
-  line-height: 1.85;
+  font-size: 1.02rem;
+  line-height: 1.75;
   color: var(--cg-muted);
-  margin: 0 0 14px;
+  margin: 0;
+  max-width: 480px;
 }
 .su-facts {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 12px;
-  margin: 26px 0 24px;
+  margin: 28px 0 0;
 }
 .su-fact {
   display: flex;
@@ -253,7 +254,7 @@
   height: auto;
   object-fit: contain;
 }
-.su-cert h3 { font-size: 0.92rem; font-weight: 700; margin: 0 0 6px; color: var(--cg-black); }
+.su-cert h3 { font-size: 0.92rem; font-weight: 700; margin: 0; color: var(--cg-black); }
 .su-cert p { font-size: 0.78rem; line-height: 1.5; margin: 0; color: var(--cg-muted); }
 
 /* ---------- Responsive ---------- */
@@ -280,4 +281,98 @@
   .su-certs { grid-template-columns: repeat(2, 1fr); }
   .su-material { flex-direction: column; align-items: flex-start; }
   .su-init__badge { top: 14px; left: 14px; padding: 9px 14px; }
+}
+
+/* ==================================================================
+   Scroll animation (su-page) — useReveal() `is-visible` dile chole
+   Nav card -> icon pop | Initiative -> chobi side theke unveil, lekha por por,
+   fact card ekta-r por ekta | Materials -> dan theke slide | Cert -> logo pop
+   ================================================================== */
+.su-page { --su-ease: cubic-bezier(0.22, 1, 0.36, 1); }
+
+@keyframes suUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes suPop {
+  from { opacity: 0; transform: scale(0.5) rotate(-12deg); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* --- Quick nav: card uthe ashar por icon "pop" --- */
+.rv-page.su-page .su-nav__item.cg-reveal:not(.is-visible) > i { opacity: 0; }
+.rv-page.su-page .su-nav__item.cg-reveal.is-visible > i {
+  animation: suPop 0.7s var(--su-ease) backwards;
+  animation-delay: calc(var(--cg-delay, 0s) + 0.3s);
+}
+
+/* --- Initiative chobi: side theke curtain er moto khule, zoom theke thik hoy --- */
+.rv-page.su-page .su-init__media.cg-reveal { opacity: 1; transform: none; }
+.rv-page.su-page .su-init__media.cg-reveal img {
+  clip-path: inset(-40px 100% -40px -40px);
+  transform: scale(1.15);
+  transition: clip-path 1.2s var(--su-ease), transform 1.6s var(--su-ease);
+}
+.rv-page.su-page .su-init__grid--flip .su-init__media.cg-reveal img {
+  clip-path: inset(-40px -40px -40px 100%);
+}
+.rv-page.su-page .su-init__media.cg-reveal.is-visible img {
+  clip-path: inset(-40px -40px -40px -40px);
+  transform: none;
+}
+.rv-page.su-page .su-init__media.cg-reveal:not(.is-visible) .su-init__badge { opacity: 0; }
+.rv-page.su-page .su-init__media.cg-reveal.is-visible .su-init__badge {
+  animation: suPop 0.7s var(--su-ease) 0.8s backwards;
+}
+
+/* --- Lekha block (initiative + materials): box nore na, line gulo por por --- */
+.rv-page.su-page :is(.su-init__body, .su-materials__text).cg-reveal { opacity: 1; transform: none; }
+.rv-page.su-page :is(.su-init__body, .su-materials__text).cg-reveal > :not(.su-facts) {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.7s var(--su-ease),
+    transform 0.9s var(--su-ease),
+    clip-path 1s var(--su-ease);
+  transition-delay: calc(var(--cg-delay, 0s) + var(--rv, 0s));
+}
+.rv-page.su-page :is(.su-init__body, .su-materials__text).cg-reveal.is-visible > :not(.su-facts) {
+  opacity: 1;
+  transform: none;
+}
+
+/* --- Fact card: lekhar por ekta-r por ekta --- */
+.rv-page.su-page .su-init__body.cg-reveal:not(.is-visible) .su-fact { opacity: 0; }
+.rv-page.su-page .su-init__body.cg-reveal.is-visible .su-fact {
+  animation: suUp 0.7s var(--su-ease) backwards;
+  animation-delay: calc(var(--cg-delay, 0s) + 0.45s);
+}
+.rv-page.su-page .su-init__body.cg-reveal.is-visible .su-fact:nth-child(2) { animation-delay: calc(var(--cg-delay, 0s) + 0.57s); }
+.rv-page.su-page .su-init__body.cg-reveal.is-visible .su-fact:nth-child(3) { animation-delay: calc(var(--cg-delay, 0s) + 0.69s); }
+
+/* --- Materials: dan theke slide kore ashe --- */
+.rv-page.su-page .su-material.cg-reveal:not(.is-visible) { transform: translateX(60px); }
+.rv-page.su-page .su-material.cg-reveal.is-visible .su-material__logo {
+  animation: suPop 0.7s var(--su-ease) backwards;
+  animation-delay: calc(var(--cg-delay, 0s) + 0.25s);
+}
+
+/* --- Certifications: card uthe ashe, logo pop --- */
+.rv-page.su-page .su-cert.cg-reveal:not(.is-visible) { transform: translateY(40px) scale(0.94); }
+.rv-page.su-page .su-cert.cg-reveal:not(.is-visible) .su-cert__logo { opacity: 0; }
+.rv-page.su-page .su-cert.cg-reveal.is-visible .su-cert__logo {
+  animation: suPop 0.7s var(--su-ease) backwards;
+  animation-delay: calc(var(--cg-delay, 0s) + 0.2s);
+}
+
+/* --- Animation kom chaile shob shathe shathe --- */
+@media (prefers-reduced-motion: reduce) {
+  .rv-page.su-page .cg-reveal,
+  .rv-page.su-page .cg-reveal * {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
 }

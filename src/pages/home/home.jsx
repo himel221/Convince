@@ -14,7 +14,7 @@ import ChairmanMessage from '../about/ChairmanMessage.jsx';
 const IMG = (name) => process.env.PUBLIC_URL + '/images/' + encodeURI(name);
 
 const STATS = [
-  { value: 35, suffix: '+', label: 'Years of excellence', sub: 'Since 1988' },
+  { value: 35, suffix: '+', label: 'Years of excellence', sub: 'Export manufacturing' },
   { value: 4, suffix: '', label: 'Strategic units', sub: 'Apparels · Zippers · Dyeing · ICT' },
   { value: 25, suffix: '+', label: 'Export countries', sub: 'Global fashion brands' },
   { value: 8000, suffix: '+', label: 'Skilled employees', sub: 'Across all units' },
@@ -51,9 +51,9 @@ const Home = () => {
     <HeroSlider
       label="Convince Group"
       slides={['pullovers.jpg', '1.jpg', 'disperse-dyeing.webp', 'ccl-hero-code.jpg']}
-      eyebrow="Convince Group  ·  Est. 1988"
+      eyebrow="Convince Group  ·  Dhaka, Bangladesh"
       sentence={['Knitwear, trims, dyeing and software.', 'One trusted group.']}
-      lead="Four specialist companies delivering quality to global brands since 1988."
+      lead="Four specialist companies delivering quality to global brands."
       actions={(
         <>
           <Link to="/companies" className="cg-btn cg-btn--light">
@@ -92,7 +92,7 @@ const Home = () => {
           <div className="cg-wrap hm-intro">
             <div className="hm-intro__text cg-reveal">
               <span className="cg-eyebrow">Welcome to Convince Group</span>
-              <h2 className="cg-title">Building excellence since 1988</h2>
+              <h2 className="cg-title">Building excellence across four industries</h2>
               <p className="cg-lead">
                 Garments, trims, yarn dyeing and ICT, held to one standard of quality.
               </p>

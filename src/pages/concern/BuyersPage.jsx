@@ -54,7 +54,7 @@ const BuyersPage = ({ Base, config }) => {
           sentence={config.heroSentence}
           // config.hero thakle Convince Group er hero design (eyebrow, 2 line, lead, button, tags)
           {...(config.hero ? { size: 'full', interval: 3000, ...config.hero } : {})}
-          wave="#000"
+          wave="var(--ap-ink)"
         />
 
         {/* ================= STATS ================= */}

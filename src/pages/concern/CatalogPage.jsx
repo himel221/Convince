@@ -198,8 +198,35 @@ const CatalogPage = ({ Base, config }) => {
             </div>
 
             {filteredProducts.length > 0 ? (
-              <div className="apr-grid">
-                {filteredProducts.map((p, i) => (
+              <div className={`apr-grid ${config.compactCards ? 'apr-grid--compact' : ''}`}>
+                {filteredProducts.map((p, i) => (config.compactCards ? (
+                  // Shudhu chobi; hover (ba tap/focus) korle upore details ashe
+                  <article
+                    key={p.id}
+                    className="apr-tile cg-reveal"
+                    style={{ '--cg-delay': `${(i % 4) * 0.06}s` }}
+                    tabIndex={0}
+                    aria-label={`${p.name}, ${p.code}`}
+                  >
+                    <img src={p.image} alt={p.name} loading="lazy" onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = fallback(p.name); }} />
+                    <div className="apr-tile__info">
+                      <span className="apr-tile__code">{p.code}</span>
+                      <h3>{p.name}</h3>
+                      <p>{p.description}</p>
+                      <dl>
+                        {p.specifications.map((spec) => {
+                          const [k, ...v] = spec.split(':');
+                          return (
+                            <div key={spec}>
+                              <dt>{v.length ? k : 'Detail'}</dt>
+                              <dd>{v.length ? v.join(':').trim() : spec}</dd>
+                            </div>
+                          );
+                        })}
+                      </dl>
+                    </div>
+                  </article>
+                ) : (
                   <article key={p.id} className="apr-card cg-reveal" style={{ '--cg-delay': `${(i % 3) * 0.07}s` }}>
                     <div className="apr-card__img">
                       <img src={p.image} alt={p.name} loading="lazy" onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = fallback(p.name); }} />
@@ -223,12 +250,14 @@ const CatalogPage = ({ Base, config }) => {
                           })}
                         </dl>
                       </div>
-                      <a href={quoteUrl(p, config.quoteDetails)} target="_blank" rel="noopener noreferrer" className="aps-btn aps-btn--dark apr-card__btn">
-                        Request Quote <i className="fas fa-arrow-right" />
-                      </a>
+                      {config.cardQuote !== false && (
+                        <a href={quoteUrl(p, config.quoteDetails)} target="_blank" rel="noopener noreferrer" className="aps-btn aps-btn--dark apr-card__btn">
+                          Request Quote <i className="fas fa-arrow-right" />
+                        </a>
+                      )}
                     </div>
                   </article>
-                ))}
+                )))}
               </div>
             ) : (
               <div className="apr-empty">

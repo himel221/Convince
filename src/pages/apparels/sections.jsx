@@ -57,17 +57,11 @@ const MACHINES = [
   { type: 'Etami', gauge: '12gg (Fixed Gauge)', sets: '50 Sets', day: '1,100 Pcs', month: '30,000 Pcs', icon: 'fa-industry' },
 ];
 
-const LINKING = [
-  { icon: 'fa-link', label: 'Process', value: 'Linking to Packing' },
-  { icon: 'fa-box', label: 'Per Day Production', value: '5,500 Pcs' },
-  { icon: 'fa-calendar-days', label: 'Per Month Production', value: '143,000 Pcs' },
-];
-
 const FOUR_R = [
-  { icon: 'fa-boxes-stacked', title: 'Right Quantity', text: 'To dispatch right quantity of product what buyer ordered', tag: '100% Order Accuracy' },
-  { icon: 'fa-circle-check', title: 'Right Quality', text: 'Ensure right quality as accepted both parties', tag: 'Quality Assured' },
-  { icon: 'fa-coins', title: 'Right Cost', text: 'Everybody wants more from what they paid', tag: 'Best Value' },
-  { icon: 'fa-clock', title: 'Right Time', text: 'Keeping delivery schedule is mandatory', tag: 'On-Time Delivery' },
+  { icon: 'fa-boxes-stacked', title: 'Right Quantity', text: 'Exactly what was ordered.' },
+  { icon: 'fa-circle-check', title: 'Right Quality', text: 'To the standard both sides agreed.' },
+  { icon: 'fa-coins', title: 'Right Cost', text: 'Best value on every order.' },
+  { icon: 'fa-clock', title: 'Right Time', text: 'Delivered on schedule.' },
 ];
 
 const CLIENTS = [
@@ -83,12 +77,12 @@ const CLIENTS = [
 ];
 
 const CERTIFICATES = [
-  { img: 'amfori.webp', title: 'amfori BSCI', text: 'Business Social Compliance Initiative certified for ethical manufacturing practices', badge: 'Verified' },
-  { img: 'iso.jpg', title: 'ISO Certified', text: 'International standards for quality management systems', badge: 'Certified' },
-  { img: 'social.png', title: 'Social & Labor Convergence Program', text: 'Commitment to fair labor practices and workplace safety', badge: 'Approved' },
-  { img: 'organic.png', title: 'Organic 100 Content Standard', text: 'Certified organic fiber content for sustainable fashion', badge: 'Organic Certified' },
-  { img: 're100.svg', title: 'Recycled 100 Claimed Standard', text: '100% recycled content verification for eco-friendly products', badge: 'Recycled Certified' },
-  { img: 'recycle1.png', title: 'Recycled Blended Claimed Standard', text: 'Certified blended recycled content for sustainable materials', badge: 'Blend Certified' },
+  { img: 'amfori.webp', title: 'amfori BSCI', short: 'amfori BSCI', text: 'Business Social Compliance Initiative certified for ethical manufacturing practices', badge: 'Verified' },
+  { img: 'iso.jpg', title: 'ISO Certified', short: 'ISO', text: 'International standards for quality management systems', badge: 'Certified' },
+  { img: 'social.png', title: 'Social & Labor Convergence Program', short: 'SLCP', text: 'Commitment to fair labor practices and workplace safety', badge: 'Approved' },
+  { img: 'organic.png', title: 'Organic 100 Content Standard', short: 'OCS 100', text: 'Certified organic fiber content for sustainable fashion', badge: 'Organic Certified' },
+  { img: 're100.svg', title: 'Recycled 100 Claimed Standard', short: 'RCS 100', text: '100% recycled content verification for eco-friendly products', badge: 'Recycled Certified' },
+  { img: 'recycle1.png', title: 'Recycled Blended Claimed Standard', short: 'RCS Blended', text: 'Certified blended recycled content for sustainable materials', badge: 'Blend Certified' },
 ];
 
 const ETHICS = [
@@ -236,8 +230,8 @@ export const ProductsSection = () => {
         <div className="ap-head-split cg-reveal">
           <div>
             <span className="aps-eyebrow">Our Products</span>
-            <h2 className="aps-title">Premium knitwear for global brands</h2>
-            <p className="aps-lead">Sweaters, cardigans, pullovers and vests. Click any product to see its details.</p>
+            <h2 className="aps-title">Our knitwear range</h2>
+            <p className="aps-lead">Sweaters, cardigans, pullovers and vests.</p>
           </div>
           <Link to="/cal/products" className="aps-btn aps-btn--outline">
             View All Products <i className="fas fa-arrow-right" />
@@ -283,90 +277,39 @@ const Num = ({ text }) => {
   return <CountUp value={Number(m[1].replace(/,/g, ''))} suffix={m[2]} />;
 };
 
-export const CapacitySection = () => {
-  return (
-    <>
-    {/* ================= PRODUCTION CAPACITY ================= */}
-    <section className="ap-section ap-section--dark ap-capacity">
-      <div className="aps-wrap">
-        <div className="aps-head aps-head--center cg-reveal">
-          <span className="aps-eyebrow">Production Capacity</span>
-          <h2 className="aps-title">Convince Apparels Ltd. — Manufacturing Excellence</h2>
-        </div>
+// Production capacity: 4 ta key figure + machine brand (table er bodole, clean)
+const CAPACITY = [
+  { icon: 'fa-gears', value: '200', suffix: ' sets', label: 'Knitting machines' },
+  { icon: 'fa-shirt', value: '4,400', suffix: '', label: 'Pieces knitted / day' },
+  { icon: 'fa-calendar-days', value: '132,000', suffix: '', label: 'Pieces / month' },
+  { icon: 'fa-box', value: '5,500', suffix: '', label: 'Linked & packed / day' },
+];
 
-        <div className="ap-capacity__grid">
-          <div className="ap-table-card cg-reveal">
-            <div className="ap-table-card__head">
-              <h3><i className="fas fa-gears" /> Knitting Machines</h3>
-              <span><Num text="200 Sets" /> total</span>
-            </div>
-            <div className="ap-table-wrap">
-              <table className="ap-table">
-                <thead>
-                  <tr>
-                    <th>Machine Type</th>
-                    <th>Gauge</th>
-                    <th>Number of Machines</th>
-                    <th>Per Day Production</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {MACHINES.map((m) => (
-                    <tr key={m.type}>
-                      <td><strong>{m.type}</strong></td>
-                      <td>{m.gauge}</td>
-                      <td><Num text={m.sets} /></td>
-                      <td><Num text={m.day} /></td>
-                    </tr>
-                  ))}
-                  <tr className="ap-table__total">
-                    <td>Total</td>
-                    <td />
-                    <td><Num text="200 Sets" /></td>
-                    <td><Num text="4,400 Pcs" /></td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <div className="ap-monthly cg-reveal" style={{ '--cg-delay': '0.1s' }}>
-            <h3 className="ap-subhead"><i className="fas fa-chart-column" /> Monthly Production</h3>
-            <div className="ap-monthly__list">
-              {MACHINES.map((m) => (
-                <div key={m.type} className="ap-monthly__row">
-                  <span className="ap-monthly__icon"><i className={`fas ${m.icon}`} /></span>
-                  <span className="ap-monthly__name">{m.type}</span>
-                  <strong><Num text={m.month} /></strong>
-                </div>
-              ))}
-            </div>
-            <div className="ap-monthly__total">
-              <span>Total Monthly Production</span>
-              <strong><Num text="132,000 Pcs" /></strong>
-            </div>
-          </div>
-        </div>
-
-        <div className="ap-linking cg-reveal">
-          <h3 className="ap-subhead"><i className="fas fa-link" /> Linking to Packing Section</h3>
-          <div className="ap-linking__grid">
-            {LINKING.map((l) => (
-              <div key={l.label} className="ap-linking__card">
-                <span><i className={`fas ${l.icon}`} /></span>
-                <div>
-                  <small>{l.label}</small>
-                  <strong><Num text={l.value} /></strong>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
+export const CapacitySection = () => (
+  <section className="ap-section ap-section--dark ap-capacity">
+    <div className="aps-wrap">
+      <div className="aps-head aps-head--center cg-reveal">
+        <span className="aps-eyebrow">Production Capacity</span>
+        <h2 className="aps-title">Built for volume and consistency</h2>
       </div>
-    </section>
-    </>
-  );
-};
+
+      <div className="ap-capstats">
+        {CAPACITY.map((c, i) => (
+          <div key={c.label} className="ap-capstat cg-reveal" style={{ '--cg-delay': `${i * 0.08}s` }}>
+            <i className={`fas ${c.icon}`} />
+            <strong><Num text={`${c.value}${c.suffix}`} /></strong>
+            <span>{c.label}</span>
+          </div>
+        ))}
+      </div>
+
+      <p className="ap-capnote cg-reveal">
+        <span>12gg fixed-gauge machines</span>
+        {MACHINES.map((m) => <span key={m.type}>{m.type}</span>)}
+      </p>
+    </div>
+  </section>
+);
 
 export const FourRSection = () => {
   return (
@@ -375,8 +318,8 @@ export const FourRSection = () => {
     <section className="ap-section">
       <div className="aps-wrap">
         <div className="aps-head aps-head--center cg-reveal">
-          <span className="aps-eyebrow">Our Merchandising Excellence</span>
-          <h2 className="aps-title">Focusing on the 4R Principles for Success</h2>
+          <span className="aps-eyebrow">How We Deliver</span>
+          <h2 className="aps-title">The 4R principles</h2>
         </div>
 
         <div className="ap-4r">
@@ -385,7 +328,6 @@ export const FourRSection = () => {
               <span className="ap-4r__icon"><i className={`fas ${r.icon}`} /></span>
               <h3>{r.title}</h3>
               <p>{r.text}</p>
-              <span className="ap-4r__tag">{r.tag}</span>
             </article>
           ))}
         </div>
@@ -438,7 +380,7 @@ export const BuyersMarqueeSection = () => (
     <div className="cg-wrap">
       <div className="aps-head aps-head--center cg-reveal">
         <span className="aps-eyebrow">Our Buyers</span>
-        <h2 className="aps-title">Trusted by leading fashion brands worldwide</h2>
+        <h2 className="aps-title">Trusted by leading fashion brands</h2>
       </div>
     </div>
     <Marquee
@@ -493,6 +435,26 @@ export const CertificationsSection = () => {
     </>
   );
 };
+
+// Home er jonno chhoto certification row (logo + nam)
+export const CertStripSection = () => (
+  <section className="ap-section ap-certstrip">
+    <div className="aps-wrap">
+      <div className="aps-head aps-head--center cg-reveal">
+        <span className="aps-eyebrow">Certified &amp; Compliant</span>
+        <h2 className="aps-title">Independently verified standards</h2>
+      </div>
+      <div className="ap-certrow">
+        {CERTIFICATES.map((c, i) => (
+          <div key={c.title} className="ap-certrow__item cg-reveal" style={{ '--cg-delay': `${i * 0.06}s` }}>
+            <img src={IMG(c.img)} alt={c.title} loading="lazy" onError={onImgError(c.short, 120, 120)} />
+            <span>{c.short}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+);
 
 export const EthicsSection = () => {
   return (
@@ -580,8 +542,8 @@ export const CtaSection = () => {
       <div className="aps-wrap ap-cta__inner cg-reveal">
         <div>
           <span className="aps-eyebrow">Work With Us</span>
-          <h2>Ready to Work With Us?</h2>
-          <p>Let&apos;s discuss how we can help with your apparel manufacturing needs.</p>
+          <h2>Plan your next knitwear collection</h2>
+          <p>Share your requirements and our team will reply within one business day.</p>
         </div>
         <div className="ap-cta__actions">
           <Link to="/cal/contact" className="aps-btn aps-btn--light">

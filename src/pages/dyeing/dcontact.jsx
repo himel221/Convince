@@ -8,7 +8,7 @@ const CONFIG = {
   shortName: 'Convince Dyeing',
   subjectTag: 'Convince Dyeing',
   companyTitle: 'CONVINCE DYEING INDUSTRIES LTD.',
-  heroSlides: ['contact-hero.jpg', 'blended-yarn-dyeing.webp', 'Dyeing1.jpg'],
+  heroSlides: ['contact-hero.jpg'],
   heroSentence: "Let's find the perfect shade for your next collection together",
   // Convince Group er hero design
   hero: {

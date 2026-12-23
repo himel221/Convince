@@ -67,13 +67,6 @@
 
 @media (max-width: 768px) {
   .co-table tbody th { display: flex; }
-
-  /* Footer: brand duibar dekhato; link list 2 column e */
-  .footer-logo { display: none; }
-  .footer-container { grid-template-columns: 1fr 1fr; gap: 1.5rem 1rem; }
-  .footer-section:first-child,
-  .footer-section:last-child { grid-column: 1 / -1; }
-  .footer-links li { margin-bottom: 0.4rem; }
 }
 
 @media (max-width: 600px) {

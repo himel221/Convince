@@ -1,6 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useLayoutEffect } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import './shell.css';
+import BrandShell from './BrandShell.jsx';
 
 /*
  * Convince Group er concern (Apparels, Zipper ...) gulor shared header + footer.
@@ -11,6 +12,11 @@ import './shell.css';
  *   home: '/cal', nav: [{ to, label }], contactPath: '/cal/contact',
  *   facebook: 'https://...'
  * }
+ * Optional:
+ *   brand        = 'cal' hole body te `brand-cal` class bose (company er nijer color theme)
+ *   groupLink    = false hole menu te "A concern of Convince Group" link dekhay na
+ *   quoteButton  = false hole menu te "Request a Quote" button dekhay na
+ *   blurb        = footer er chhoto description
  * `flush` = page nijer hero diye shuru hoy, tai default padding lagbe na.
  */
 const LOGO = process.env.PUBLIC_URL + '/images/cg.png';
@@ -23,12 +29,14 @@ const socialLinks = (facebook) => [
   { href: 'https://youtube.com/convincegroup', icon: 'fa-youtube', label: 'YouTube' },
 ];
 
-const Shell = ({ company, children, flush = false }) => {
+const ClassicShell = ({ company, children, flush = false }) => {
   const location = useLocation();
   const [isScrolled, setIsScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [showTop, setShowTop] = useState(false);
   const SOCIAL = socialLinks(company.facebook);
+  const showGroupLink = company.groupLink !== false;
+  const showQuote = company.quoteButton !== false;
 
   // Logo -> this company's home page hero (smooth scroll if already there)
   const onLogoClick = (e) => {
@@ -83,13 +91,17 @@ const Shell = ({ company, children, flush = false }) => {
                 ))}
               </ul>
               {/* Group er main website e ferar link */}
-              <Link to="/" className="aps-nav__group" title="Go to Convince Group website">
-                <img src={LOGO} alt="" />
-                <span><small>A concern of</small>Convince Group</span>
-              </Link>
-              <Link to={company.contactPath} className="aps-btn aps-btn--light aps-nav__cta">
-                Request a Quote <i className="fas fa-arrow-right" />
-              </Link>
+              {showGroupLink && (
+                <Link to="/" className="aps-nav__group" title="Go to Convince Group website">
+                  <img src={LOGO} alt="" />
+                  <span><small>A concern of</small>Convince Group</span>
+                </Link>
+              )}
+              {showQuote && (
+                <Link to={company.contactPath} className="aps-btn aps-btn--light aps-nav__cta">
+                  Request a Quote <i className="fas fa-arrow-right" />
+                </Link>
+              )}
             </nav>
 
             <button
@@ -121,9 +133,7 @@ const Shell = ({ company, children, flush = false }) => {
               </div>
             </div>
             <p>
-              A diversified industrial conglomerate in Bangladesh, focused on ready-made garments (RMG)
-              manufacturing, garments accessories and packaging, yarn dyeing and information and
-              communications technology (ICT)
+              {company.blurb || 'A diversified industrial conglomerate in Bangladesh, focused on ready-made garments (RMG) manufacturing, garments accessories and packaging, yarn dyeing and information and communications technology (ICT)'}
             </p>
             <div className="aps-footer__social">
               {SOCIAL.map((s) => (
@@ -195,6 +205,23 @@ const Shell = ({ company, children, flush = false }) => {
       </button>
     </>
   );
+};
+
+/*
+ * company.brand  -> body te `brand-<x>` class (company er nijer color theme)
+ * company.layout = 'group' -> Convince Group er moto header + footer (BrandShell)
+ */
+const Shell = (props) => {
+  const { company } = props;
+  useLayoutEffect(() => {
+    const classes = [];
+    if (company.brand) classes.push(`brand-${company.brand}`);
+    if (company.layout === 'group') classes.push('cg-chrome');
+    document.body.classList.add(...classes);
+    return () => document.body.classList.remove(...classes);
+  }, [company.brand, company.layout]);
+
+  return company.layout === 'group' ? <BrandShell {...props} /> : <ClassicShell {...props} />;
 };
 
 export default Shell;

@@ -5,7 +5,7 @@
    ================================================================== */
 
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
-@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css');
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css');
 
 :root {
   /* Convince Group monochrome palette (corporate.css er sathe same) */
@@ -74,7 +74,7 @@ body {
   font-weight: 600;
   letter-spacing: 0.02em;
   text-decoration: none;
-  border: 2px solid #000;
+  border: 2px solid var(--ap-ink);
   cursor: pointer;
   transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease,
     transform 0.3s var(--ap-ease), box-shadow 0.3s ease;
@@ -85,15 +85,15 @@ body {
 .aps-btn:hover i.fa-arrow-right { transform: translateX(4px); }
 /* dark = Convince Group er main button (black) */
 .aps-btn--primary,
-.aps-btn--dark { background: #000; color: #fff; }
+.aps-btn--dark { background: var(--ap-ink); color: #fff; }
 .aps-btn--primary:hover,
-.aps-btn--dark:hover { background: #fff; color: #000; box-shadow: var(--ap-shadow); }
-.aps-btn--light { background: #fff; color: #000; border-color: #fff; }
+.aps-btn--dark:hover { background: #fff; color: var(--ap-ink); box-shadow: var(--ap-shadow); }
+.aps-btn--light { background: #fff; color: var(--ap-ink); border-color: #fff; }
 .aps-btn--light:hover { background: transparent; color: #fff; }
 .aps-btn--ghost { background: transparent; color: #fff; border-color: rgba(255, 255, 255, 0.55); }
-.aps-btn--ghost:hover { background: #fff; color: #000; border-color: #fff; }
-.aps-btn--outline { background: transparent; color: #000; }
-.aps-btn--outline:hover { background: #000; color: #fff; }
+.aps-btn--ghost:hover { background: #fff; color: var(--ap-ink); border-color: #fff; }
+.aps-btn--outline { background: transparent; color: var(--ap-ink); }
+.aps-btn--outline:hover { background: var(--ap-ink); color: #fff; }
 
 .aps-eyebrow {
   display: inline-flex;
@@ -148,7 +148,7 @@ body {
    ================================================================== */
 .aps-section { padding: 96px 0; position: relative; }
 .aps-section--alt { background: var(--ap-bg-alt); }
-.aps-section--dark { background: #000; color: rgba(255, 255, 255, 0.75); }
+.aps-section--dark { background: var(--ap-ink); color: rgba(255, 255, 255, 0.75); }
 .aps-section--dark .aps-title { color: #fff; }
 .aps-section--dark .aps-eyebrow { color: rgba(255, 255, 255, 0.75); }
 @keyframes apsFadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
@@ -177,7 +177,7 @@ body {
   flex-wrap: wrap;
   padding: 56px 60px;
   border-radius: 24px;
-  background: #000;
+  background: var(--ap-ink);
   color: #fff;
   overflow: hidden;
   box-shadow: var(--ap-shadow-lg);
@@ -218,13 +218,13 @@ body {
 }
 
 .aps-bar {
-  background: #000;
+  background: var(--ap-ink);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.07);
   transition: box-shadow 0.3s ease, background 0.3s ease;
 }
 .aps-header.is-scrolled .aps-bar {
-  background: rgba(0, 0, 0, 0.96);
+  background: rgba(var(--ap-ink-rgb, 0, 0, 0), 0.96);
   box-shadow: 0 12px 30px rgba(2, 6, 23, 0.35);
 }
 .aps-bar__inner {
@@ -457,7 +457,7 @@ body {
 }
 .aps-footer__social a:hover {
   background: #fff;
-  color: #000;
+  color: var(--ap-ink);
   border-color: #fff;
   transform: translateY(-3px);
 }
@@ -534,7 +534,7 @@ body {
   z-index: 900;
 }
 .aps-totop.is-visible { opacity: 1; visibility: visible; transform: none; }
-.aps-totop:hover { background: #fff; color: #000; border-color: #000; }
+.aps-totop:hover { background: #fff; color: var(--ap-ink); border-color: var(--ap-ink); }
 
 /* ==================================================================
    RESPONSIVE
@@ -608,3 +608,149 @@ body {
   .aps-footer__bottom-inner { justify-content: center; text-align: center; }
   .aps-totop { right: 16px; bottom: 16px; }
 }
+
+/* ==================================================================
+   Convince Apparels brand theme (Shell -> body.brand-cal)
+   Main color: Highland Green #245441 (hero, button, dark section, lekha).
+   Navy #143161 shudhu logo wordmark er "CONVINCE" e. Shathe shada.
+   Dhusor / kalo / blue shob green er halka shade e bodle gese.
+   Header + footer: Convince Group er moto (BrandShell + base.css).
+   ================================================================== */
+body.brand-cal {
+  --cal-navy: #143161;       /* shudhu wordmark "CONVINCE" */
+  --cal-green: #245441;      /* main brand color */
+  --cal-green-dark: #1b4033;
+
+  /* green er shade (dhusor er bodole) */
+  --cal-text: #245441;
+  --cal-muted: #5b7a6d;   /* green 70% */
+  --cal-soft: #8fa89d;    /* green 50% */
+  --cal-line: #dfe8e3;    /* green 12% */
+  --cal-bg-alt: #f2f6f4;  /* green 4% */
+
+  --ap-navy: var(--cal-green);
+  --ap-navy-2: var(--cal-green-dark);
+  --ap-navy-3: var(--cal-green-dark);
+  --ap-blue: var(--cal-green);
+  --ap-blue-dark: var(--cal-green-dark);
+  --ap-blue-light: #ffffff;
+  --ap-ink: var(--cal-green);
+  --ap-ink-rgb: 36, 84, 65;
+  --ap-violet: var(--cal-green);
+  --ap-text: var(--cal-text);
+  --ap-muted: var(--cal-muted);
+  --ap-soft: var(--cal-soft);
+  --ap-line: var(--cal-line);
+  --ap-bg-alt: var(--cal-bg-alt);
+  --ap-success: var(--cal-green);
+  --ap-shadow: 0 10px 30px rgba(36, 84, 65, 0.08);
+  --ap-shadow-lg: 0 24px 50px rgba(36, 84, 65, 0.16);
+
+  --cg-black: var(--cal-green);
+  --cg-ink: var(--cal-green);
+  --cg-ink-2: var(--cal-green-dark);
+  --cg-text: var(--cal-text);
+  --cg-muted: var(--cal-muted);
+  --cg-soft: var(--cal-soft);
+  --cg-line: var(--cal-line);
+  --cg-bg-alt: var(--cal-bg-alt);
+  --cg-line-dark: rgba(255, 255, 255, 0.16);
+  --cg-brand-rgb: 36, 84, 65;
+  --cg-shade: 14, 38, 29;   /* photo overlay: deep green */
+  --cg-shadow: 0 10px 30px rgba(36, 84, 65, 0.08);
+  --cg-shadow-lg: 0 24px 50px rgba(36, 84, 65, 0.16);
+
+  color: var(--cal-text);
+}
+
+.brand-main {
+  flex: 1 0 auto;
+  width: 100%;
+  background: #ffffff;
+}
+
+/* ---------- Header wordmark: CONVINCE / A P P A R E L S ---------- */
+/* Hero r upore wordmark shada; scroll korle logo er color (CONVINCE navy, APPARELS green) */
+body.brand-cal .brand-header .company-name,
+body.brand-cal .brand-header .company-suffix,
+body.brand-cal .brand-header .logo-container:hover .company-name,
+body.brand-cal .brand-header .logo-container:hover .company-suffix { color: #ffffff; }
+body.brand-cal .brand-header .company-suffix,
+body.brand-cal .brand-header .logo-container:hover .company-suffix { letter-spacing: 0.42em; }
+body.brand-cal .brand-header.scrolled .company-name,
+body.brand-cal .brand-header.scrolled .logo-container:hover .company-name { color: var(--cal-navy); }
+body.brand-cal .brand-header.scrolled .company-suffix,
+body.brand-cal .brand-header.scrolled .logo-container:hover .company-suffix { color: var(--cal-green); }
+body.brand-cal .brand-header .company-logo { border-color: rgba(36, 84, 65, 0.2); }
+body.brand-cal .mobile-drawer-suffix { letter-spacing: 0.3em; }
+
+/* ---------- Menu icon + hover menu: green background, shada lekha ---------- */
+body.brand-cal .hamburger,
+body.brand-cal .header.scrolled .hamburger { background: var(--cal-green); border-color: var(--cal-green); }
+body.brand-cal .hamburger span,
+body.brand-cal .header.scrolled .hamburger span { background: #ffffff; }
+@media (min-width: 1025px) {
+  body.brand-cal .nav-dock__btn,
+  body.brand-cal .header.scrolled .nav-dock__btn,
+  body.brand-cal .nav-dock.is-open .nav-dock__btn { border-color: var(--cal-green); background: transparent; }
+  body.brand-cal .nav-dock__icon,
+  body.brand-cal .header.scrolled .nav-dock__icon { background: var(--cal-green); }
+  body.brand-cal .nav-dock__icon i,
+  body.brand-cal .header.scrolled .nav-dock__icon i { background: #ffffff; }
+
+  body.brand-cal .nav-dock .header-menu::before { background: var(--cal-green); }
+  body.brand-cal .nav-dock .header-menu::after { background: linear-gradient(90deg, #1a3f30 0%, #2f6a52 45%, #1d4637 100%); }
+  body.brand-cal .nav-dock .nav-link,
+  body.brand-cal .nav-dock .nav-link:hover,
+  body.brand-cal .nav-dock .nav-link.active { color: #ffffff; }
+  body.brand-cal .nav-dock .nav-link::after { background: #ffffff; }
+  body.brand-cal .nav-dock .nav-link .nav-icon { background: rgba(255, 255, 255, 0.16); color: #ffffff; }
+  body.brand-cal .nav-dock .nav-link:hover .nav-icon,
+  body.brand-cal .nav-dock .nav-link.active .nav-icon { background: #ffffff; color: var(--cal-green); }
+}
+
+/* ---------- Footer wordmark ---------- */
+body.brand-cal .brand-footer .footer-wordmark strong { color: var(--cal-navy); }
+body.brand-cal .brand-footer .footer-wordmark small {
+  color: var(--cal-green);
+  letter-spacing: 0.4em;
+}
+
+/* ---------- Green accent ---------- */
+body.brand-cal :is(.aps-eyebrow, .cg-eyebrow) { color: var(--cal-green); }
+/* green background er upor eyebrow shada */
+body.brand-cal :is(.aps-section--dark, .ap-section--dark, .cg-section--dark, .ap-cta, .aps-cta, .abr-stats-band) :is(.aps-eyebrow, .cg-eyebrow) {
+  color: rgba(255, 255, 255, 0.85);
+}
+body.brand-cal .hm-highlights i { background: var(--cal-green); }
+body.brand-cal .ap-4r__icon { color: var(--cal-green); background: rgba(36, 84, 65, 0.1); }
+body.brand-cal :is(.ap-about__checks, .ap-team__features) i { color: var(--cal-green); }
+body.brand-cal .ap-capstat i { color: rgba(255, 255, 255, 0.6); }
+
+/* ---------- Dhusor background gulo green er halka shade e ---------- */
+body.brand-cal .hm-glance {
+  background:
+    radial-gradient(circle at 1px 1px, rgba(36, 84, 65, 0.08) 1px, transparent 0) 0 0 / 22px 22px,
+    var(--cal-bg-alt);
+}
+body.brand-cal .pd-art {
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 24px 24px,
+    radial-gradient(circle at 30% 20%, #2f6a52 0%, var(--cal-green) 70%);
+}
+
+/* ==================================================================
+   Green background er bhitore shob lekha puro shada (faded na)
+   (button er bhitorer lekha bad: shada button e green lekha thake)
+   ================================================================== */
+body.brand-cal :is(.ap-section--dark, .aps-section--dark, .cg-section--dark, .ap-cta, .aps-cta, .abr-stats-band, .aps-stats)
+  :is(h1, h2, h3, h4, p, span, small, strong, li, dt, dd, label, i, .aps-eyebrow, .cg-eyebrow):not(.aps-btn *, .cg-btn *, .aps-btn, .cg-btn) {
+  color: #ffffff;
+}
+body.brand-cal :is(.ap-section--dark, .aps-section--dark, .cg-section--dark, .ap-cta, .aps-cta) .aps-eyebrow::before,
+body.brand-cal :is(.ap-section--dark, .aps-section--dark, .cg-section--dark, .ap-cta, .aps-cta) .aps-eyebrow::after { background: #ffffff; }
+body.brand-cal .ap-capnote span { border-color: rgba(255, 255, 255, 0.45); }
+
+/* Hero (green overlay): lead, eyebrow, tag puro shada */
+body.brand-cal :is(.hs__eyebrow, .hs__lead, .hs__tags li) { color: #ffffff; }

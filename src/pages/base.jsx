@@ -29,10 +29,10 @@ const Base = ({ children, hero, flush = false }) => {
 
   const isActive = (path) => location.pathname === path;
 
-  // Convince Group er brand color (Regent Blue) shudhu Group page e - body class diye
+  // Convince Group er brand color (Midnight Navy) shudhu Group page e - body class diye
   useLayoutEffect(() => {
-    document.body.classList.add('cg-blue');
-    return () => document.body.classList.remove('cg-blue');
+    document.body.classList.add('cg-blue', 'cg-chrome');
+    return () => document.body.classList.remove('cg-blue', 'cg-chrome');
   }, []);
 
   useEffect(() => {
@@ -305,130 +305,36 @@ const Base = ({ children, hero, flush = false }) => {
       </div>
 
       <footer className="footer">
-        {/* ---- Mobile Footer Top Bar ---- */}
-        <div className="mobile-footer-topbar">
-          <div className="mobile-footer-brand">
-            <img
-              src={process.env.PUBLIC_URL + '/images/cg-blue.png'}
-              alt="Convince Group"
-            />
-            <div>
-              <h3>Convince Group</h3>
-              <p>Building Excellence Since Day One</p>
-            </div>
-          </div>
-          <div className="mobile-footer-quick-links">
-            <Link to="/about">About</Link>
-            <Link to="/products">Products</Link>
-            <Link to="/sustainability">Our Impact</Link>
-            <Link to="/contact">Contact</Link>
-          </div>
-        </div>
-
-        <div className="footer-container">
-          <div className="footer-section">
-            <div className="footer-logo">
-              <img
-                src={process.env.PUBLIC_URL + '/images/cg-blue.png'}
-                alt="Convince Group"
-                className="footer-logo-img"
-              />
-              <h3>Convince Group</h3>
-            </div>
-            <p className="company-description">
-              A diversified industrial conglomerate in Bangladesh, focused on ready-made
-              garments (RMG) manufacturing, garments accessories and packaging, yarn dyeing
-              and information and communications technology (ICT)
-            </p>
-
-            <div className="follow-us-section">
-              <h4 className="follow-us-title">Follow Us</h4>
-              <div className="social-links">
-                <a href="https://www.facebook.com/profile.php?id=61596986434680" target="_blank" rel="noopener noreferrer" className="social-link" aria-label="Facebook"><i className="fab fa-facebook-f"></i></a>
-                <a href="https://twitter.com/convincegroup" target="_blank" rel="noopener noreferrer" className="social-link" aria-label="Twitter"><i className="fab fa-twitter"></i></a>
-                <a href="https://linkedin.com/company/convincegroup" target="_blank" rel="noopener noreferrer" className="social-link" aria-label="LinkedIn"><i className="fab fa-linkedin-in"></i></a>
-                <a href="https://instagram.com/convincegroup" target="_blank" rel="noopener noreferrer" className="social-link" aria-label="Instagram"><i className="fab fa-instagram"></i></a>
-                <a href="https://youtube.com/convincegroup" target="_blank" rel="noopener noreferrer" className="social-link" aria-label="YouTube"><i className="fab fa-youtube"></i></a>
-              </div>
-            </div>
-          </div>
-
-          <div className="footer-section">
-            <h4>Our Companies</h4>
-            <ul className="footer-links">
-              <li><Link to="/cal">Convince Apparels</Link></li>
-              <li><Link to="/cza">Convince Zipper</Link></li>
-              <li><Link to="/cdl">Convince Dyeing</Link></li>
-              <li><Link to="/ccl">Convince Computer</Link></li>
-            </ul>
-          </div>
-
-          <div className="footer-section">
-            <h4>Products</h4>
-            <ul className="footer-links">
-              <li><Link to="/products?category=apparels">Apparel Products</Link></li>
-              <li><Link to="/products?category=zipper">Zippers &amp; Accessories</Link></li>
-              <li><Link to="/products?category=dyeing">Dyeing Services</Link></li>
-              <li><Link to="/products?category=software">Software Solutions</Link></li>
-            </ul>
-          </div>
-
-          <div className="footer-section">
-            <h4>Contact Info</h4>
-            <div className="contact-info">
-              <div className="contact-item">
-                <i className="fas fa-map-marker-alt"></i>
-                <span>
-                  Plot 68-71, Block K, Road 4<br />
-                  Rupnagar C/A, Dhaka 1216, Bangladesh
+        <div className="footer-card">
+          <div className="footer-row">
+            {/* Bam: logo + wordmark, tar niche social icon */}
+            <div className="footer-brand">
+              <Link to="/" className="footer-logo" aria-label="Convince Group home">
+                <img
+                  src={process.env.PUBLIC_URL + '/images/cg-blue.png'}
+                  alt=""
+                  className="footer-logo-img"
+                />
+                <span className="footer-wordmark">
+                  <strong>Convince</strong>
+                  <small>Group</small>
                 </span>
-              </div>
-              <div className="contact-item">
-                <i className="fas fa-phone"></i>
-                <div className="contact-phone">
-                  <span>+880 1234-567890</span>
-                  <span>+880 0987-654321</span>
-                </div>
-              </div>
-              <div className="contact-item">
-                <i className="fas fa-envelope"></i>
-                <div className="contact-email">
-                  <span>info@convincebd.com</span>
-                </div>
+              </Link>
+              <div className="social-links">
+                <a href="https://www.facebook.com/profile.php?id=61596986434680" target="_blank" rel="noopener noreferrer" className="social-link" aria-label="Facebook"><i className="fab fa-facebook"></i></a>
+                <a href="https://twitter.com/convincegroup" target="_blank" rel="noopener noreferrer" className="social-link" aria-label="X (Twitter)"><i className="fab fa-x-twitter"></i></a>
+                <a href="https://linkedin.com/company/convincegroup" target="_blank" rel="noopener noreferrer" className="social-link" aria-label="LinkedIn"><i className="fab fa-linkedin"></i></a>
+                <a href="https://instagram.com/convincegroup" target="_blank" rel="noopener noreferrer" className="social-link" aria-label="Instagram"><i className="fab fa-instagram"></i></a>
               </div>
             </div>
 
-          </div>
-        </div>
+            {/* Majhe: copyright */}
+            <p className="footer-copy">Copyright © {new Date().getFullYear()} Convince Group</p>
 
-        {/* ---- Mobile Contact Quick Cards ---- */}
-        <div className="mobile-footer-contact-cards">
-          <a href="tel:+8801234567890" className="mobile-contact-card">
-            <div className="mobile-contact-icon"><i className="fas fa-phone-alt"></i></div>
-            <div>
-              <span>Call Us</span>
-              <strong>+880 1234-567890</strong>
-            </div>
-          </a>
-          <a href="mailto:info@convincebd.com" className="mobile-contact-card">
-            <div className="mobile-contact-icon"><i className="fas fa-envelope"></i></div>
-            <div>
-              <span>Email Us</span>
-              <strong>info@convincebd.com</strong>
-            </div>
-          </a>
-        </div>
-
-        <div className="footer-bottom">
-          <div className="footer-bottom-content">
-            <p>Copyright © {new Date().getFullYear()} Convince Group. All rights reserved.</p>
-            <div className="footer-bottom-links">
-              <Link to="/about">About Us</Link>
-              <span className="separator">|</span>
-              <Link to="/sustainability">Our Impact</Link>
-              <span className="separator">|</span>
-              <Link to="/contact">Contact</Link>
-            </div>
+            {/* Dan: developer credit */}
+            <p className="footer-credit">
+              Developed by <Link to="/ccl">Convince Computer Ltd.</Link>
+            </p>
           </div>
         </div>
       </footer>

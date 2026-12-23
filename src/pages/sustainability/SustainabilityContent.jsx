@@ -16,87 +16,71 @@ const INITIATIVES = [
   {
     id: 'emissions',
     icon: 'fa-solar-panel',
-    title: 'Reducing CO₂ emissions',
+    title: 'Lower CO₂ emissions',
     image: 'sus-solar.jpg',
-    text: [
-      'Energy is one of the biggest sources of emissions in textile manufacturing. We are steadily lowering our carbon footprint by investing in energy-efficient machinery, recovering heat from our processes and planning production to avoid waste.',
-      'Every upgrade is chosen to cut energy use per unit produced, while keeping the quality and reliability our buyers expect.',
-    ],
+    text: 'Efficient machinery, heat recovery and smarter planning cut the energy behind every unit we make.',
     facts: [
-      { icon: 'fa-gears', label: 'Energy-efficient, automated machinery' },
-      { icon: 'fa-fire-flame-curved', label: 'Heat recovery from production' },
+      { icon: 'fa-gears', label: 'Energy-efficient machinery' },
+      { icon: 'fa-fire-flame-curved', label: 'Process heat recovery' },
       { icon: 'fa-chart-line', label: 'Smart production planning' },
     ],
-    checks: ['Carbon footprint reduction', 'Clean technology investment', 'Efficient energy management', 'Sustainable manufacturing'],
   },
   {
     id: 'water',
     icon: 'fa-droplet',
-    title: 'Water management & recycling',
+    title: 'Responsible water use',
     image: 'sus-water.jpg',
-    text: [
-      'Dyeing is water-intensive, so responsible water use sits at the heart of our environmental work. Optimised recipes, modern dyeing machines and right-first-time shade matching in our laboratory reduce the water needed for every batch.',
-      'Wherever possible, treated water is reused in our processes, reducing groundwater extraction and protecting local water resources.',
-    ],
+    text: 'Optimised recipes and right-first-time dyeing use less water per batch, with treated water reused where possible.',
     facts: [
-      { icon: 'fa-flask', label: 'Right-first-time lab shade matching' },
-      { icon: 'fa-rotate', label: 'Reuse of treated process water' },
-      { icon: 'fa-water', label: 'Reduced groundwater extraction' },
+      { icon: 'fa-flask', label: 'Right-first-time shade matching' },
+      { icon: 'fa-rotate', label: 'Treated water reuse' },
+      { icon: 'fa-water', label: 'Less groundwater extraction' },
     ],
-    checks: ['Reduce freshwater consumption', 'Improve water resource management', 'Minimise environmental impact', 'Sustainable manufacturing'],
   },
   {
     id: 'waste',
     icon: 'fa-recycle',
-    title: 'Reuse & recycling of waste',
+    title: 'Less waste, more reuse',
     image: 'sus-recycle.jpg',
-    text: [
-      'We treat waste as a resource. Yarn and fabric off-cuts, cones, cartons and plastic packaging are collected and segregated at source so they can be reused or recycled instead of going to landfill.',
-      'Through our certified recycled material programmes, recycled fibres find their way back into new products for our buyers.',
-    ],
+    text: 'Off-cuts, cones and packaging are segregated at source and reused or recycled, not sent to landfill.',
     facts: [
-      { icon: 'fa-boxes-stacked', label: 'Segregation of waste at source' },
-      { icon: 'fa-box-open', label: 'Reuse of cones & packaging' },
-      { icon: 'fa-shirt', label: 'Recycled fibre programmes (RCS)' },
+      { icon: 'fa-boxes-stacked', label: 'Segregation at source' },
+      { icon: 'fa-box-open', label: 'Reused cones & packaging' },
+      { icon: 'fa-shirt', label: 'RCS recycled fibres' },
     ],
-    checks: ['Less waste to landfill', 'Circular use of materials', 'Recycled content in products', 'Responsible packaging'],
   },
   {
     id: 'wastewater',
     icon: 'fa-filter',
-    title: 'Improving wastewater quality',
+    title: 'Cleaner wastewater',
     image: 'sus-etp.jpg',
-    text: [
-      'Wastewater from our dyeing operations is treated before it is released into the environment. The treatment process removes dyes, chemicals and other harmful substances, protecting local rivers, groundwater and ecosystems.',
-      'Combined with controlled chemical management and regular testing, this helps us meet environmental regulations and buyer requirements, and to keep improving year after year.',
-    ],
+    text: 'All dyeing effluent is treated and regularly tested before discharge, protecting local rivers and groundwater.',
     facts: [
-      { icon: 'fa-industry', label: 'Effluent treatment before discharge' },
-      { icon: 'fa-vial', label: 'Regular water-quality testing' },
-      { icon: 'fa-hand-holding-droplet', label: 'Controlled chemical management' },
+      { icon: 'fa-industry', label: 'Effluent treatment (ETP)' },
+      { icon: 'fa-vial', label: 'Regular quality testing' },
+      { icon: 'fa-hand-holding-droplet', label: 'Controlled chemicals' },
     ],
-    checks: ['Environmental compliance', 'Safer chemical use', 'Protection of local waterways', 'Continuous improvement'],
   },
 ];
 
 const MATERIALS = [
-  { img: 'organic.png', name: 'Organic Content Standard (OCS 100)', text: 'Verifies organically grown fibre content from source to finished product.' },
-  { img: 're100.svg', name: 'Recycled Claim Standard (RCS 100)', text: 'Verifies products made with 100% recycled input materials.' },
-  { img: 'recycle1.png', name: 'Recycled Claim Standard (Blended)', text: 'Verifies products that blend recycled and virgin materials.' },
+  { img: 'organic.png', name: 'OCS 100', text: 'Certified organic fibre content.' },
+  { img: 're100.svg', name: 'RCS 100', text: '100% recycled input materials.' },
+  { img: 'recycle1.png', name: 'RCS Blended', text: 'Recycled and virgin material blends.' },
 ];
 
 const CERTIFICATIONS = [
-  { img: 'amfori.webp', name: 'amfori BSCI', text: 'Social compliance and ethical working conditions.' },
-  { img: 'iso.jpg', name: 'ISO Certified', text: 'International quality management standards.' },
-  { img: 'social.png', name: 'SLCP', text: 'Social & Labor Convergence Program assessment.' },
-  { img: 'organic.png', name: 'OCS', text: 'Organic Content Standard.' },
-  { img: 're100.svg', name: 'RCS 100', text: 'Recycled Claim Standard 100.' },
-  { img: 'recycle1.png', name: 'RCS Blended', text: 'Recycled Claim Standard (Blended).' },
+  { img: 'amfori.webp', name: 'amfori BSCI' },
+  { img: 'iso.jpg', name: 'ISO' },
+  { img: 'social.png', name: 'SLCP' },
+  { img: 'organic.png', name: 'OCS' },
+  { img: 're100.svg', name: 'RCS 100' },
+  { img: 'recycle1.png', name: 'RCS Blended' },
 ];
 
 const GROUP_CTA = {
-  title: 'Join the movement for responsible manufacturing',
-  text: 'Every product you source from Convince Group supports a cleaner, fairer world.',
+  title: 'Source responsibly with Convince Group',
+  text: 'Cleaner production, certified materials, one trusted partner.',
   primary: { to: '/contact', label: 'Source Responsibly' },
   secondary: { to: '/products', label: 'Our Products' },
 };
@@ -122,7 +106,7 @@ const SustainabilityContent = ({
         <div className="cg-head cg-head--center su-intro cg-reveal">
           <span className="cg-eyebrow">Environment</span>
           <h2 className="cg-title">
-            We believe in integrating technology, sustainability and business to protect our planet.
+            Responsible manufacturing, built into every process.
           </h2>
           {intro && <p className="cg-lead">{intro}</p>}
         </div>
@@ -131,7 +115,7 @@ const SustainabilityContent = ({
             <a key={it.id} href={`#${it.id}`} className="su-nav__item cg-reveal" style={{ '--cg-delay': `${i * 0.08}s` }}>
               <i className={`fas ${it.icon}`} />
               <strong>{it.title}</strong>
-              <span className="su-nav__go">Read more <i className="fas fa-arrow-down" /></span>
+              <span className="su-nav__go">View <i className="fas fa-arrow-down" /></span>
             </a>
           ))}
         </div>
@@ -156,9 +140,9 @@ const SustainabilityContent = ({
           </div>
 
           <div className="su-init__body cg-reveal" style={{ '--cg-delay': '0.12s' }}>
-            <span className="cg-eyebrow">Our Initiative</span>
+            <span className="cg-eyebrow">Initiative {String(i + 1).padStart(2, '0')}</span>
             <h2 className="cg-title">{it.title}</h2>
-            {it.text.map((p) => <p key={p.slice(0, 24)} className="su-init__p">{p}</p>)}
+            <p className="su-init__p">{it.text}</p>
 
             <div className="su-facts">
               {it.facts.map((f) => (
@@ -168,10 +152,6 @@ const SustainabilityContent = ({
                 </div>
               ))}
             </div>
-
-            <ul className="su-checks">
-              {it.checks.map((c) => <li key={c}><i className="fas fa-check" /> {c}</li>)}
-            </ul>
           </div>
         </div>
       </section>
@@ -183,10 +163,7 @@ const SustainabilityContent = ({
         <div className="su-materials__text cg-reveal">
           <span className="cg-eyebrow">Sustainable Materials</span>
           <h2 className="cg-title">Certified recycled &amp; organic options</h2>
-          <p className="cg-lead">
-            We help our buyers build more responsible collections with independently certified
-            organic and recycled materials, verified at every step of the supply chain.
-          </p>
+          <p className="cg-lead">Independently verified materials for more responsible collections.</p>
           <Link to={materialsLink.to} className="cg-btn cg-btn--light">
             {materialsLink.label} <i className="fas fa-arrow-right" />
           </Link>
@@ -211,14 +188,13 @@ const SustainabilityContent = ({
         <div className="cg-head cg-head--center cg-reveal">
           <span className="cg-eyebrow">Compliance</span>
           <h2 className="cg-title">Certifications &amp; standards</h2>
-          <p className="cg-lead">Ethical, safe and sustainable manufacturing, independently verified.</p>
+          <p className="cg-lead">Independently verified, ethical and safe manufacturing.</p>
         </div>
         <div className="su-certs">
           {CERTIFICATIONS.map((c, i) => (
             <div key={c.name} className="su-cert cg-reveal" style={{ '--cg-delay': `${i * 0.06}s` }}>
               <div className="su-cert__logo"><img src={IMG(c.img)} alt={c.name} loading="lazy" /></div>
               <h3>{c.name}</h3>
-              <p>{c.text}</p>
             </div>
           ))}
         </div>

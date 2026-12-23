@@ -13,7 +13,7 @@
 .abr-page img { max-width: 100%; display: block; }
 
 /* ================= STATS BAND ================= */
-.abr-stats-band { background: #000; }
+.abr-stats-band { background: var(--ap-ink); }
 .abr-stats { border-top: none; }
 
 /* ================= PARTNERS ================= */
@@ -42,7 +42,7 @@
   font-family: inherit;
   font-size: 0.88rem;
   font-weight: 500;
-  color: #000;
+  color: var(--ap-ink);
   background: transparent;
   border: none;
   border-radius: 999px;
@@ -58,7 +58,7 @@
   background: #fff;
   color: var(--ap-muted);
 }
-.abr-tab.is-active { background: #000; color: #fff; }
+.abr-tab.is-active { background: var(--ap-ink); color: #fff; }
 .abr-tab.is-active span { background: rgba(255, 255, 255, 0.18); color: #fff; }
 
 .abr-grid {
@@ -76,7 +76,7 @@
   transition: transform 0.4s var(--ap-ease), box-shadow 0.4s var(--ap-ease), border-color 0.3s ease;
 }
 .abr-buyer:hover { transform: translateY(-6px); box-shadow: var(--ap-shadow-lg); border-color: transparent; }
-.abr-buyer.is-selected { border: 2px solid #000; box-shadow: var(--ap-shadow-lg); }
+.abr-buyer.is-selected { border: 2px solid var(--ap-ink); box-shadow: var(--ap-shadow-lg); }
 .abr-buyer__logo {
   position: relative;
   height: 150px;
@@ -102,7 +102,7 @@
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #fff;
-  background: #000;
+  background: var(--ap-ink);
   padding: 5px 11px;
   border-radius: 999px;
 }
@@ -114,7 +114,7 @@
   gap: 12px;
   margin-bottom: 10px;
 }
-.abr-buyer__title h3 { font-size: 1.15rem; font-weight: 600; color: #000; letter-spacing: 0.02em; }
+.abr-buyer__title h3 { font-size: 1.15rem; font-weight: 600; color: var(--ap-ink); letter-spacing: 0.02em; }
 .abr-buyer__title span { font-size: 0.82rem; color: var(--ap-muted); white-space: nowrap; }
 .abr-buyer__title i { font-size: 0.75rem; margin-right: 3px; }
 .abr-buyer__body > p { font-size: 0.9rem; line-height: 1.7; color: var(--ap-muted); margin-bottom: 20px; }
@@ -127,8 +127,8 @@
 }
 .abr-buyer__meta > div { display: flex; justify-content: space-between; gap: 16px; font-size: 0.85rem; }
 .abr-buyer__meta dt { color: var(--ap-muted); white-space: nowrap; }
-.abr-buyer__meta dt i { width: 16px; color: #000; margin-right: 4px; }
-.abr-buyer__meta dd { color: #000; font-weight: 500; text-align: right; }
+.abr-buyer__meta dt i { width: 16px; color: var(--ap-ink); margin-right: 4px; }
+.abr-buyer__meta dd { color: var(--ap-ink); font-weight: 500; text-align: right; }
 
 /* ================= TESTIMONIALS ================= */
 .abr-testis {
@@ -147,8 +147,8 @@
 }
 .abr-testi:hover { transform: translateY(-5px); box-shadow: var(--ap-shadow-lg); }
 .abr-testi__top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
-.abr-testi__stars { display: inline-flex; gap: 3px; color: #000; font-size: 0.85rem; }
-.abr-testi__quote { font-size: 1.6rem; color: rgba(0, 0, 0, 0.12); }
+.abr-testi__stars { display: inline-flex; gap: 3px; color: var(--ap-ink); font-size: 0.85rem; }
+.abr-testi__quote { font-size: 1.6rem; color: rgba(var(--ap-ink-rgb, 0, 0, 0), 0.12); }
 .abr-testi blockquote { font-size: 0.93rem; line-height: 1.8; color: var(--ap-text); margin-bottom: 24px; }
 .abr-testi figcaption {
   margin-top: auto;
@@ -166,7 +166,7 @@
   object-fit: cover;
   filter: grayscale(1);
 }
-.abr-testi figcaption strong { display: block; font-size: 0.93rem; font-weight: 600; color: #000; }
+.abr-testi figcaption strong { display: block; font-size: 0.93rem; font-weight: 600; color: var(--ap-ink); }
 .abr-testi figcaption span { font-size: 0.78rem; color: var(--ap-muted); }
 .abr-testi time { font-size: 0.74rem; color: var(--ap-soft); white-space: nowrap; align-self: start; }
 
@@ -197,7 +197,7 @@
   padding: 30px;
   transition: transform 0.35s var(--ap-ease), box-shadow 0.35s var(--ap-ease), border-color 0.3s ease;
 }
-.abr-benefit:hover { transform: translateX(6px); box-shadow: var(--ap-shadow); border-color: #000; }
+.abr-benefit:hover { transform: translateX(6px); box-shadow: var(--ap-shadow); border-color: var(--ap-ink); }
 .abr-benefit__icon {
   width: 58px;
   height: 58px;
@@ -207,9 +207,9 @@
   place-items: center;
   font-size: 1.3rem;
   color: #fff;
-  background: #000;
+  background: var(--ap-ink);
 }
-.abr-benefit h3 { font-size: 1.12rem; font-weight: 600; color: #000; margin-bottom: 8px; }
+.abr-benefit h3 { font-size: 1.12rem; font-weight: 600; color: var(--ap-ink); margin-bottom: 8px; }
 .abr-benefit p { font-size: 0.92rem; line-height: 1.7; color: var(--ap-muted); }
 
 /* ================= RESPONSIVE ================= */

@@ -10,7 +10,7 @@ import '../corporate.css';
 import '../home/home-page.css';
 import '../reveal.css';
 import {
-  IMG, ProductsSection, CapacitySection, FourRSection, BuyersMarqueeSection, CtaSection,
+  IMG, ProductsSection, CapacitySection, FourRSection, BuyersMarqueeSection, CertStripSection, CtaSection,
 } from './sections.jsx';
 
 // At a glance (Convince Group er moto row): value number hole count-up hoy
@@ -22,9 +22,9 @@ const GLANCE = [
 ];
 
 const HIGHLIGHTS = [
-  { icon: 'fa-gears', title: 'Fully automated', text: 'Jacquard-based knitting on 200 machine sets.' },
-  { icon: 'fa-earth-europe', title: '100% export-oriented', text: 'Knitwear for international fashion brands.' },
-  { icon: 'fa-certificate', title: 'Certified & compliant', text: 'amfori BSCI, ISO and recycled / organic content standards.' },
+  { icon: 'fa-gears', title: 'Fully automated', text: '200 Jacquard knitting machine sets.' },
+  { icon: 'fa-earth-europe', title: '100% export', text: 'For brands across Europe.' },
+  { icon: 'fa-certificate', title: 'Certified', text: 'amfori BSCI, ISO, OCS and RCS.' },
 ];
 
 const Apparels = () => {
@@ -39,19 +39,19 @@ const Apparels = () => {
           slides={['pullovers.jpg', 'appreal.jpg', 'sweater2.jpg', 'tshirt2.jpg']}
           eyebrow="Convince Apparels Ltd.  ·  A Convince Group Company"
           sentence={['Premium knitwear,', 'made for global fashion brands.']}
-          lead="Fully automated, Jacquard-based production of sweaters, cardigans, pullovers and vests, 100% export-oriented."
+          lead="Automated, export-grade sweaters, cardigans and vests."
           actions={(
             <>
               <Link to="/cal/products" className="cg-btn cg-btn--light">
                 View Products <i className="fas fa-arrow-right" />
               </Link>
-              <Link to="/cal/contact" className="cg-btn cg-btn--ghost">Request a Quote</Link>
+              <Link to="/cal/contact" className="cg-btn cg-btn--ghost">Contact Us</Link>
             </>
           )}
           tags={['Sweaters', 'Cardigans', 'Pullovers', 'Vests']}
           size="full"
           interval={3000}
-          wave="#f4f4f4"
+          wave="#f2f6f4"
         />
 
         {/* ================= AT A GLANCE (hero er thik niche) ================= */}
@@ -71,12 +71,9 @@ const Apparels = () => {
         <section className="cg-section">
           <div className="cg-wrap hm-intro">
             <div className="hm-intro__text cg-reveal">
-              <span className="cg-eyebrow">Welcome to Convince Apparels</span>
-              <h2 className="cg-title">Premium knitwear, built on automation and craftsmanship</h2>
-              <p className="cg-lead">
-                Convince Apparels combines state-of-the-art production with traditional craftsmanship,
-                a trusted partner for leading fashion brands around the world.
-              </p>
+              <span className="cg-eyebrow">Convince Apparels</span>
+              <h2 className="cg-title">Automation and craftsmanship, in every piece</h2>
+              <p className="cg-lead">A trusted knitwear partner to leading fashion brands worldwide.</p>
               <ul className="hm-highlights">
                 {HIGHLIGHTS.map((h) => (
                   <li key={h.title}>
@@ -88,8 +85,8 @@ const Apparels = () => {
                   </li>
                 ))}
               </ul>
-              <Link to="/cal/about" className="cg-btn cg-btn--dark">
-                More About Us <i className="fas fa-arrow-right" />
+              <Link to="/cal/buyers" className="cg-btn cg-btn--dark">
+                Our Buyers <i className="fas fa-arrow-right" />
               </Link>
             </div>
             <div className="hm-intro__media cg-reveal" style={{ '--cg-delay': '0.15s' }}>
@@ -106,6 +103,7 @@ const Apparels = () => {
         <CapacitySection />
         <FourRSection />
         <BuyersMarqueeSection />
+        <CertStripSection />
 
         <CtaSection />
       </div>

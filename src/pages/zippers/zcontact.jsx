@@ -7,7 +7,7 @@ const CONFIG = {
   home: '/cza',
   shortName: 'Convince Zipper',
   subjectTag: 'Convince Zipper',
-  heroSlides: ['contact-hero.jpg', '1.jpg', '2.jpg'],
+  heroSlides: ['contact-hero.jpg'],
   heroSentence: "Let's put the finishing touch on your next order together",
   // Convince Group er hero design
   hero: {

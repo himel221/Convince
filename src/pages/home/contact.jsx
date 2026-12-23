@@ -48,29 +48,6 @@ const INQUIRY_TYPES = [
   'Careers',
 ];
 
-const FAQS = [
-  {
-    q: 'How can I request a quotation?',
-    a: 'Send us your product details, quantities and target delivery date using the form above or by email. Our merchandising team usually replies within one business day.',
-  },
-  {
-    q: 'What is your minimum order quantity (MOQ)?',
-    a: 'MOQ depends on the product, construction and colour requirements. Share your specifications and we will confirm the MOQ and the best options for your order.',
-  },
-  {
-    q: 'Do you provide samples before bulk production?',
-    a: 'Yes. We develop proto, fit and pre-production samples, lab dips and trim samples for approval before bulk production starts.',
-  },
-  {
-    q: 'Can we visit your factories?',
-    a: 'Of course. Buyers and partners are welcome to visit our facilities. Please contact us in advance so we can arrange a guided visit.',
-  },
-  {
-    q: 'Can I book a demo of your ERP software?',
-    a: 'Yes. Choose "Software Solutions" in the form or visit the Convince Computer Ltd. page, and our team will schedule a live demo for you.',
-  },
-];
-
 const EMPTY_FORM = { name: '', email: '', phone: '', company: '', type: INQUIRY_TYPES[0], subject: '', message: '' };
 
 const Contact = () => {
@@ -78,7 +55,6 @@ const Contact = () => {
   const [form, setForm] = useState(EMPTY_FORM);
   const [errors, setErrors] = useState({});
   const [sent, setSent] = useState(false);
-  const [openFaq, setOpenFaq] = useState(0);
 
   const onChange = (e) => {
     const { name, value } = e.target;
@@ -118,7 +94,7 @@ const Contact = () => {
   const hero = (
     <HeroSlider
       label="Contact Convince Group"
-      slides={['contact-hero.jpg', 'ccl-hero-people.jpg', 'tshirt2.jpg']}
+      slides={['contact-hero.jpg']}
       eyebrow="Contact Us  ·  Convince Group"
       sentence={["Let's work together.", 'We reply within one business day.']}
       lead="Tell us about your sourcing, order or software project and the right team will get back to you."
@@ -178,9 +154,7 @@ const Contact = () => {
             <div className="ct-form-card cg-reveal">
               <span className="cg-eyebrow">Send a Message</span>
               <h2 className="cg-title">How can we help you?</h2>
-              <p className="ct-form-card__lead">
-                Fill in the form and we&apos;ll route your message to the right company and team.
-              </p>
+              <p className="ct-form-card__lead">We&apos;ll route your message to the right team.</p>
 
               {sent && (
                 <div className="ct-alert" role="status">
@@ -238,7 +212,7 @@ const Contact = () => {
                 </div>
                 <div className="ct-field ct-field--full">
                   <label htmlFor="ct-message">Message <em>*</em></label>
-                  <textarea id="ct-message" name="message" rows="5" value={form.message} onChange={onChange} placeholder="Tell us about your requirements, quantities, timelines…" className={errors.message ? 'has-error' : ''} />
+                  <textarea id="ct-message" name="message" rows="4" value={form.message} onChange={onChange} placeholder="Tell us about your requirements, quantities, timelines…" className={errors.message ? 'has-error' : ''} />
                   {errors.message && <small>{errors.message}</small>}
                 </div>
                 <div className="ct-form__foot ct-field--full">
@@ -358,42 +332,6 @@ const Contact = () => {
           </div>
         </section>
 
-        {/* ---------- FAQ ---------- */}
-        <section className="cg-section">
-          <div className="cg-wrap ct-faq">
-            <div className="ct-faq__intro cg-reveal">
-              <span className="cg-eyebrow">FAQ</span>
-              <h2 className="cg-title">Frequently asked questions</h2>
-              <p className="cg-lead">Can&apos;t find what you are looking for? Our team is one message away.</p>
-              <a href={`mailto:${INFO.email}`} className="cg-btn cg-btn--outline">
-                Email Our Team <i className="fas fa-arrow-right" />
-              </a>
-            </div>
-            <div className="ct-faq__list">
-              {FAQS.map((f, i) => {
-                const open = openFaq === i;
-                return (
-                  <div key={f.q} className="cg-reveal" style={{ '--cg-delay': `${i * 0.06}s` }}>
-                  <div className={`ct-faq__item ${open ? 'is-open' : ''}`}>
-                    <button
-                      type="button"
-                      className="ct-faq__q"
-                      aria-expanded={open}
-                      onClick={() => setOpenFaq(open ? -1 : i)}
-                    >
-                      <span>{f.q}</span>
-                      <i className="fas fa-plus" />
-                    </button>
-                    <div className="ct-faq__a">
-                      <div><p>{f.a}</p></div>
-                    </div>
-                  </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </section>
       </div>
     </Base>
   );

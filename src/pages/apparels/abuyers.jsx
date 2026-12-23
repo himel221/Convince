@@ -19,12 +19,12 @@ export const BUYERS = [
 ];
 
 const TESTIMONIALS = [
-  { id: 1, name: 'Sarah Johnson', designation: 'Procurement Director', company: 'LERROS', image: 'https://randomuser.me/api/portraits/women/1.jpg', text: 'Convince Apparels has been our trusted manufacturing partner for over a decade. Their attention to detail and commitment to quality is unmatched in the knitwear industry. They consistently deliver on time and exceed our expectations.', rating: 5, date: '2024-01-15' },
-  { id: 2, name: 'Michael Chen', designation: 'Head of Production', company: 'NEW LOOK', image: 'https://randomuser.me/api/portraits/men/2.jpg', text: "The level of professionalism and quality assurance at Convince Apparels exceeds our expectations. They're not just a vendor, but a true partner in our success. Their technical expertise in sweater manufacturing is invaluable.", rating: 5, date: '2024-02-20' },
-  { id: 3, name: 'David Miller', designation: 'Operations Manager', company: 'NEXT', image: 'https://randomuser.me/api/portraits/men/3.jpg', text: 'Working with Convince Apparels has transformed our knitwear supply chain. Their innovation and reliability are second to none. The quality of their sweaters and cardigans has helped maintain our brand reputation.', rating: 5, date: '2024-01-10' },
-  { id: 4, name: 'Emma Watson', designation: 'Sourcing Manager', company: 'OXBOW', image: 'https://randomuser.me/api/portraits/women/4.jpg', text: 'Excellent communication and product quality. Convince Apparels understands our needs perfectly and always provides solutions that work for our fast-paced environment. Their hoodies and sweatshirts are top-notch.', rating: 5, date: '2024-02-05' },
-  { id: 5, name: 'James Wilson', designation: 'Supply Chain Director', company: 'MANGO', image: 'https://randomuser.me/api/portraits/men/5.jpg', text: 'A reliable partner with consistent quality across all product lines. Their ability to handle large orders of knitwear while maintaining quality standards is impressive. Highly recommended for any apparel brand!', rating: 5, date: '2024-01-28' },
-  { id: 6, name: 'Lisa Anderson', designation: 'Quality Assurance Head', company: 'GLORIA JEANS', image: 'https://randomuser.me/api/portraits/women/6.jpg', text: 'The best in the business! Their commitment to quality control and international standards makes them our preferred supplier for sweaters, vests, and all knitwear products.', rating: 5, date: '2024-02-12' },
+  { id: 1, name: 'Sarah Johnson', designation: 'Procurement Director', company: 'LERROS', image: 'https://randomuser.me/api/portraits/women/1.jpg', text: 'A trusted partner for over a decade, with quality and delivery we can rely on.', rating: 5, date: '2024-01-15' },
+  { id: 2, name: 'Michael Chen', designation: 'Head of Production', company: 'NEW LOOK', image: 'https://randomuser.me/api/portraits/men/2.jpg', text: 'Professional, quality-driven and a true partner in our success.', rating: 5, date: '2024-02-20' },
+  { id: 3, name: 'David Miller', designation: 'Operations Manager', company: 'NEXT', image: 'https://randomuser.me/api/portraits/men/3.jpg', text: 'Reliable, innovative and consistently high in quality.', rating: 5, date: '2024-01-10' },
+  { id: 4, name: 'Emma Watson', designation: 'Sourcing Manager', company: 'OXBOW', image: 'https://randomuser.me/api/portraits/women/4.jpg', text: 'Clear communication and excellent product quality.', rating: 5, date: '2024-02-05' },
+  { id: 5, name: 'James Wilson', designation: 'Supply Chain Director', company: 'MANGO', image: 'https://randomuser.me/api/portraits/men/5.jpg', text: 'Consistent quality, even on large knitwear orders.', rating: 5, date: '2024-01-28' },
+  { id: 6, name: 'Lisa Anderson', designation: 'Quality Assurance Head', company: 'GLORIA JEANS', image: 'https://randomuser.me/api/portraits/women/6.jpg', text: 'Our preferred supplier for sweaters, vests and knitwear.', rating: 5, date: '2024-02-12' },
 ];
 
 const STATS = [
@@ -36,10 +36,10 @@ const STATS = [
 ];
 
 const BENEFITS = [
-  { icon: 'fa-industry', title: 'State-of-the-art Manufacturing', text: 'Modern facilities with 200+ advanced knitting machines ensuring consistent quality and timely delivery' },
-  { icon: 'fa-microscope', title: 'Quality Assurance', text: 'Rigorous quality control at every stage, meeting international standards like OEKO-TEX, BSCI' },
-  { icon: 'fa-lightbulb', title: 'Innovation & R&D', text: 'Continuous investment in research and development for better knitwear products' },
-  { icon: 'fa-leaf', title: 'Sustainable Practices', text: 'Environmentally responsible manufacturing processes with recycled materials' },
+  { icon: 'fa-industry', title: 'Modern Manufacturing', text: '200+ knitting machines for consistent, on-time output.' },
+  { icon: 'fa-microscope', title: 'Quality Assurance', text: 'Checked at every stage to international standards.' },
+  { icon: 'fa-lightbulb', title: 'Product Development', text: 'Ongoing R&D for better knitwear.' },
+  { icon: 'fa-leaf', title: 'Responsible Production', text: 'Certified recycled and organic material options.' },
 ];
 
 const QUOTE_URL =
@@ -56,7 +56,7 @@ const CONFIG = {
   hero: {
     eyebrow: 'Our Buyers  ·  Convince Apparels',
     sentence: ['Trusted by leading', 'fashion brands worldwide.'],
-    lead: "We are proud to knit for some of the world's most trusted fashion brands across Europe and beyond.",
+    lead: 'Knitting for trusted fashion brands across Europe.',
     actions: (
       <>
         <a href="#abr-partners" className="cg-btn cg-btn--light">
@@ -73,8 +73,8 @@ const CONFIG = {
   testimonials: TESTIMONIALS,
   benefits: BENEFITS,
   whyImage: IMG('sweater2.jpg'),
-  whyText: 'Join our growing family of satisfied apparel buyers and experience the Convince Apparels difference.',
-  ctaText: 'Join our growing family of satisfied apparel buyers and experience the Convince Apparels difference',
+  whyText: 'Reliable quality, capacity and delivery for every season.',
+  ctaText: 'Talk to our team about your next collection.',
   quoteUrl: QUOTE_URL,
   salesUrl: SALES_URL,
 };

@@ -46,9 +46,9 @@ const CATEGORIES = [
 ];
 
 const CAPABILITIES = [
-  { icon: 'fa-industry', title: 'State-of-the-art Facility', text: 'Modern manufacturing unit with advanced machinery and quality control systems', features: ['50,000+ sq ft', '200+ knitting machines'] },
-  { icon: 'fa-flask', title: 'Quality Testing Lab', text: 'In-house testing facility ensuring all products meet international standards', features: ['ISO Certified', '100+ tests daily'] },
-  { icon: 'fa-palette', title: 'Custom Solutions', text: 'Custom colors, sizes, and designs to meet your unique requirements', features: ['Any color', 'Any size'] },
+  { icon: 'fa-industry', title: 'Modern Facility', text: 'Advanced machinery with built-in quality control.', features: ['50,000+ sq ft', '200+ knitting machines'] },
+  { icon: 'fa-flask', title: 'In-house Testing', text: 'Every product checked to international standards.', features: ['ISO Certified', '100+ tests daily'] },
+  { icon: 'fa-palette', title: 'Custom Development', text: 'Your colours, sizes and designs.', features: ['Any color', 'Any size'] },
 ];
 
 const STATS = [
@@ -68,18 +68,20 @@ const CONFIG = {
   hero: {
     eyebrow: 'Products  ·  Convince Apparels',
     sentence: ['Sweaters, vests and knitwear,', 'crafted for every season.'],
-    lead: 'Browse our full apparel range, or request a quote for your next collection.',
+    lead: 'Browse our full knitwear range.',
     actions: (
       <>
         <a href="#apr-catalogue" className="cg-btn cg-btn--light">
           Browse Catalogue <i className="fas fa-arrow-down" />
         </a>
-        <Link to="/cal/contact" className="cg-btn cg-btn--ghost">Request a Quote</Link>
+        <Link to="/cal/contact" className="cg-btn cg-btn--ghost">Contact Us</Link>
       </>
     ),
     tags: ['Sweaters', 'Vests', 'Knitwear'],
   },
   categories: CATEGORIES,
+  cardQuote: false,    // card e "Request Quote" button nei
+  compactCards: true,  // chhoto, corporate card (4 ta ek line e)
   // Home page er product nam -> category
   matchCategory: (name) => {
     if (name.includes('VEST') || name.includes('WAISTCOAT')) return 'vests';
@@ -89,8 +91,8 @@ const CONFIG = {
   capabilities: CAPABILITIES,
   stats: STATS,
   statsTitle: 'Production Excellence',
-  ctaTitle: 'Ready to Source Premium Apparel?',
-  ctaText: 'Contact our sales team for quotes, samples, and technical specifications',
+  ctaTitle: 'Need a quote or samples?',
+  ctaText: 'Our sales team replies within one business day.',
   inquiry: {
     subject: 'Product Inquiry - Convince Apparels',
     body: `Dear Convince Apparels Team,

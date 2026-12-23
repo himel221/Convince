@@ -7,13 +7,13 @@ const CONFIG = {
   home: '/cal',
   shortName: 'Convince Apparels',
   subjectTag: 'Convince Apparels',
-  heroSlides: ['contact-hero.jpg', 'pullovers.jpg', 'tshirt2.jpg'],
+  heroSlides: ['contact-hero.jpg'],
   heroSentence: "Let's create your next knitwear collection together",
   // Convince Group er hero design
   hero: {
     eyebrow: 'Contact  ·  Convince Apparels',
     sentence: ["Let's create your next", 'knitwear collection together.'],
-    lead: 'Tell us about your order and our merchandising team will get back to you.',
+    lead: 'Our merchandising team replies within one business day.',
     actions: (
       <>
         <a href="#ac-form" className="cg-btn cg-btn--light">
@@ -24,9 +24,9 @@ const CONFIG = {
     ),
     tags: ['Mirpur, Dhaka', 'Sat – Thu', 'Reply within 24 hours'],
   },
-  tagline: 'Leading Manufacturer & Exporter of Premium Apparel Products',
-  specialty: 'Excellence in Knitwear, Sweaters, Vests & Garment Accessories',
-  ctaText: "Let's discuss how we can help with your apparel manufacturing needs",
+  tagline: 'Export knitwear manufacturer',
+  specialty: 'Sweaters · Cardigans · Pullovers · Vests',
+  ctaText: 'Share your requirements and we will get back to you.',
   quote: {
     subject: 'Quote Request - Apparels',
     body: 'Hello, I would like to request a quote for apparel products:\n\nProduct Type: \nQuantity: \nSize/Color: \nSpecial Requirements: \n\nThank you!',
